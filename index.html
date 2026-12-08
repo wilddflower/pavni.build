@@ -6,21 +6,21 @@
 <title>Pavni Labade</title>
 <meta name="description" content="Pavni Labade, a second-year Business + Computer Science student at UBC. Builder, creative, dreamer &amp; doer. Open to winter &amp; summer ’27 internship opportunities.">
 <meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://pavnibuild.vercel.app/">
+<link rel="canonical" href="https://www.pavnilabade.com/">
 <!-- link previews (iMessage, LinkedIn, Slack, WhatsApp, X): the hero is the thumbnail. these need full addresses;
-     if the site moves to its own domain, change https://pavnibuild.vercel.app/ in canonical, og:url, og:image and twitter:image -->
+     if the domain ever changes, update https://www.pavnilabade.com/ in canonical, og:url, og:image and twitter:image -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pavni Labade">
-<meta property="og:url" content="https://pavnibuild.vercel.app/">
+<meta property="og:url" content="https://www.pavnilabade.com/">
 <meta property="og:title" content="Pavni Labade">
 <meta property="og:description" content="Builder, creative, dreamer &amp; doer. Business + CS @ UBC, open to winter &amp; summer ’27 internship opportunities.">
-<meta property="og:image" content="https://pavnibuild.vercel.app/assets/og.jpg?v=3">
+<meta property="og:image" content="https://www.pavnilabade.com/assets/og.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pavni’s homepage: “hi! i’m pavni” beside a collage of keepsakes held up by magnets">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pavnibuild.vercel.app/assets/og.jpg?v=3">
+<meta name="twitter:image" content="https://www.pavnilabade.com/assets/og.jpg?v=3">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -28,6 +28,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
+<!-- vercel web analytics: the script is served by vercel itself, so it only runs on the deployed site -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <style>
   :root {
     --paper: #ffffff;
@@ -42,7 +45,6 @@
     --fold-back: #d9dfff;
     --fold-front: #ebeeff;
     --edge: max(40px, calc((100vw - 1240px) / 2 + 40px));
-    --hand: "Nanum Pen Script", "Segoe Print", cursive;
     --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -66,11 +68,18 @@
   .resume-note { position: absolute; top: calc(100% + 12px); left: 50%; transform: translate(-50%, -4px); white-space: nowrap; padding: 7px 13px; border-radius: 980px; font-size: 12.5px; font-weight: 500; letter-spacing: -0.01em; color: #1f2d66;
     background: rgba(255,255,255,.92); -webkit-backdrop-filter: saturate(180%) blur(10px); backdrop-filter: saturate(180%) blur(10px);
     box-shadow: 0 0 0 .5px rgba(31,45,102,.16), 0 2px 4px rgba(31,45,102,.06), 0 10px 22px -10px rgba(31,45,102,.35); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; }
+  .resume-note { display: flex; align-items: center; gap: 4px; padding-right: 7px; }
+  .resume-note .copy { width: 26px; height: 26px; margin: -4px 0; border-radius: 50%; color: var(--blue); }
+  .resume-note .copy::after { content: ""; position: absolute; inset: -9px; }
+  .resume-note .copy:hover { background: var(--blue-100); }
   .resume-note::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
   .bar .resume-note a { color: var(--blue); text-decoration: underline; text-decoration-color: rgba(74,99,240,.4); }
   .bar .resume-note a:hover { text-decoration-color: var(--blue); }
   .resume.open .resume-note, .nav-btn:focus-visible + .resume-note, .resume-note:focus-within { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
   @media (hover: hover) and (pointer: fine) { .resume:hover .resume-note { opacity: 1; visibility: visible; transform: translate(-50%, 0); } }
+  /* a roomier tap target than the word itself */
+  .bar nav > a, .nav-btn { position: relative; }
+  .bar nav > a::after, .nav-btn::after { content: ""; position: absolute; inset: -14px -10px; }
   section, footer { scroll-margin-top: 72px; }
 
   /* hero */
@@ -110,9 +119,8 @@
 
   /* sections */
   .section { max-width: 1240px; margin: 0 auto; padding: 120px 40px; }
-  .label { font-size: 14px; font-weight: 500; color: var(--mute); letter-spacing: -0.01em; }
-  /* section headings: big like a new slide, same style as the giant name */
-  .heading { margin: 0 0 0 -0.04em; font-size: clamp(64px, min(11vw, 18vh), 160px); font-weight: 600; letter-spacing: -0.055em; line-height: .95; color: var(--peri); }
+  /* section headings: quiet lowercase labels, so the name stays the one giant word on the page */
+  .heading { margin: 0; font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; color: var(--peri); }
 
   /* works: a sideways shelf of folders */
   .works { padding: 120px 0 100px; }
@@ -148,6 +156,8 @@
   .xp::before { width: 150px; height: 150px; left: -40px; bottom: -50px; }
   .xp::after { width: 64px; height: 64px; left: 84px; bottom: 60px; }
   .xp.on { flex-grow: 2.3; background: #f1f3fa; cursor: default; }
+  /* a card with no picture doesn't need as much room when it opens */
+  .xp.on:not(:has(.xp-pic)) { flex-grow: 1.5; }
   .xp.on::before { transform: scale(1.25); }
   /* on laptops the small bubble drifts down as a card opens, clear of the last line */
   @media (min-width: 1101px) { .xp.on::after { transform: translateY(12px); } }
@@ -163,17 +173,19 @@
   .xp-text:has(> .xp-logo) > .xp-title { margin-top: 12px; }
   .xp-org { margin-top: 8px; font-size: 14px; line-height: 1.4; color: #46508f; }
   /* the resume lines show on the card that's open (all of them on phones) */
-  .xp-desc { margin: 14px 0 0; padding-left: 18px; display: none; gap: 6px; }
-  .xp.on .xp-desc { display: grid; animation: xp-in .4s ease .28s both; }
+  .xp-desc { margin: 14px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+  /* on laptops a closed card tucks its lines out of sight, but a screen reader can still read them */
+  @media (min-width: 1101px) { .xp:not(.on) .xp-desc { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+  .xp.on .xp-desc { animation: xp-in .4s ease .28s both; }
   @keyframes xp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .xp-desc li { padding-left: 2px; font-size: 15px; line-height: 1.45; color: #46508f; }
   .xp-desc li::marker { color: var(--peri); }
   .xp-desc b { font-weight: 600; color: #1f2d66; }
-  .xp-foot { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 500; color: #1f2d66; }
+  .xp-foot { position: absolute; left: 0; bottom: 0; width: max-content; display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 500; color: #1f2d66; text-decoration: none; border-radius: 980px; }
   .xp-go { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #1f2d66; box-shadow: 0 1px 2px rgba(0,0,0,.08); transition: background-color .3s, color .3s, transform .3s; }
   .xp.on .xp-go { background: #1f2d66; color: #fff; }
-  .xp-go:hover { transform: rotate(45deg); }
-  .xp-go:focus-visible { outline: 2px solid #1f2d66; outline-offset: 3px; }
+  .xp-foot:hover .xp-go { transform: rotate(45deg); }
+  .xp-foot:focus-visible { outline: 2px solid #1f2d66; outline-offset: 4px; }
   .xp-pic { position: absolute; top: 18px; right: 18px; bottom: 18px; width: calc(46% - 18px); border-radius: 18px; overflow: hidden; background: #fff; opacity: 0; transform: translateX(24px) scale(.96); transition: opacity .35s, transform .5s cubic-bezier(.3,.7,.3,1); }
   .xp.on .xp-pic { opacity: 1; transform: none; transition-delay: .18s; }
   .xp-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -294,6 +306,11 @@
   .paper-sec li::marker { color: var(--peri); }
   .paper-sec li b { color: var(--ink); font-weight: 600; }
   .paper .todo { font-style: italic; color: #8a93bb; }
+  /* a way back at the end of the page, where your thumb already is on a phone */
+  .paper-end { margin-top: clamp(48px, 6vw, 72px); text-align: center; }
+  .paper-back { font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.015em; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 22px 0 16px; border: 0; border-radius: 980px; background: var(--blue-50); color: #1f2d66; cursor: pointer; transition: background-color .2s; }
+  .paper-back:hover { background: var(--blue-100); }
+  .paper-back:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .paper > * { transition: opacity .25s; }
   .paper.flying > * { opacity: 0; }
 
@@ -320,7 +337,10 @@
   .folder.cornflower { --fold-back: #9fb2ff; --fold-front: #b8c7ff; --fold-sub: #2f3a73; }
   .folder.royal      { --fold-back: #3d56e6; --fold-front: #4a63f0; --fold-ink: #fff; --fold-sub: #fff; }
   .folder.navy       { --fold-back: #16224f; --fold-front: #1f2d66; --fold-ink: #fff; --fold-sub: #c9d3ff; }
-  .folder:focus-visible .front { box-shadow: 0 0 0 3px var(--blue); }
+  /* the ring sits outside the folder, on the white page, so it shows on every shade of blue */
+  .folder:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; border-radius: 16px; }
+  /* phones: small dots under the shelf show how many folders there are and which one you're on */
+  .dots { display: none; }
 
   /* stand-in until a real screenshot goes in the folder */
   .shot-empty { height: 100%; background: var(--blue-50); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
@@ -329,11 +349,9 @@
   .shot-empty i:nth-child(2) { width: 85%; }
   .shot-empty i:nth-child(3) { width: 65%; }
 
-  .today { margin-top: 40px; font-size: clamp(24px, 2.8vw, 36px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.3; color: var(--mute); max-width: 30ch; }
-  .today b { color: var(--ink); font-weight: 500; }
   /* about: one centred column, big friendly type, blue links */
   .about-col { max-width: 990px; }
-  .about-body { margin-top: 36px; }
+  .about-body { margin-top: 24px; }
   .about-body p { margin: 0; font-size: clamp(21px, 2.15vw, 31px); line-height: 1.38; font-weight: 400; letter-spacing: -0.022em; color: var(--ink); }
   .about-body p + p { margin-top: 1.05em; }
   .about-body a { color: var(--blue); text-decoration: none; transition: color .2s; }
@@ -377,28 +395,6 @@
   .item.pressed > img, .item.pressed:hover > img { filter: drop-shadow(0 1px .5px rgba(0,0,0,.2)); }
 
   .item.cut img { display: block; width: 100%; height: auto; }
-  .ph { aspect-ratio: 1; overflow: hidden; background: var(--blue-50); color: #9aa3cc; display: grid; place-items: center; font-size: calc(2.6 * var(--u)); }
-  .ph.tall { aspect-ratio: 4 / 5; }
-  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hand { font-family: var(--hand); font-weight: 500; font-size: calc(4.6 * var(--u)); line-height: calc(5.6 * var(--u)); color: #1f2d66; letter-spacing: 0; }
-  .board .polaroid { background: #fff; padding: calc(2 * var(--u)) calc(2 * var(--u)) 0; }
-  .board .polaroid figcaption { font-family: var(--hand); font-weight: 500; font-size: calc(4.4 * var(--u)); line-height: 1; text-align: center; color: #1f2d66; padding: calc(1.8 * var(--u)) 0 calc(2.6 * var(--u)); letter-spacing: 0; }
-  .board .photo { background: #fff; padding: calc(1.4 * var(--u)); }
-  .booth { background: #fff; padding: calc(1.4 * var(--u)); display: flex; flex-direction: column; gap: calc(1.2 * var(--u)); }
-  .booth img { filter: grayscale(1) contrast(1.05); }
-  .pin { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: calc(6.4 * var(--u)); line-height: 1; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.55), rgba(255,255,255,0) 42%), #4a63f0; border: calc(.7 * var(--u)) solid #fff; }
-  .check { background: #fdfdfb; padding: calc(2.2 * var(--u)) calc(2.6 * var(--u)) calc(3 * var(--u)); }
-  .check-head { font-size: calc(2.6 * var(--u)); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #4a63f0; border-bottom: 1px solid var(--blue-200); padding-bottom: calc(1 * var(--u)); margin-bottom: calc(.8 * var(--u)); }
-  .check .hand { font-size: calc(4.1 * var(--u)); line-height: calc(5.2 * var(--u)); background: repeating-linear-gradient(180deg, transparent 0 calc(calc(5.2 * var(--u)) - 1px), var(--blue-100) calc(calc(5.2 * var(--u)) - 1px) calc(5.2 * var(--u))); }
-  .ticket { background: #e8ecff; padding: calc(1.2 * var(--u)); }
-  .ticket > span { display: flex; flex-direction: column; align-items: center; gap: calc(.4 * var(--u)); border: 1px dashed #9fb2ff; padding: calc(1.6 * var(--u)) calc(1.4 * var(--u)); white-space: nowrap; }
-  .t-small { font-size: calc(1.9 * var(--u)); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4a63f0; }
-  .t-big { font-size: calc(4.4 * var(--u)); font-weight: 700; letter-spacing: -0.04em; color: #1f2d66; }
-  .sticky { background: #dfe6ff; padding: calc(3 * var(--u)); aspect-ratio: 1; }
-  .sticky .hand { font-size: calc(5 * var(--u)); line-height: calc(6 * var(--u)); }
-  .postcard { background: #fff; padding: calc(2.4 * var(--u)) calc(2.6 * var(--u)); aspect-ratio: 3 / 2; display: flex; align-items: flex-end; background-image: linear-gradient(90deg, transparent 60%, var(--blue-100) 60%, var(--blue-100) calc(60% + 1px), transparent calc(60% + 1px)); }
-  .postcard .hand { width: 56%; }
-  .stamp { position: absolute; top: calc(2.4 * var(--u)); right: calc(2.6 * var(--u)); width: calc(7 * var(--u)); height: calc(8.6 * var(--u)); background: #4a63f0; border: calc(.8 * var(--u)) solid #fff; outline: 1px dashed #9fb2ff; }
   .hint { margin-top: 16px; text-align: center; font-size: 13px; color: var(--mute); }
 
   /* footer: contact + sign-off */
@@ -406,7 +402,20 @@
   .contact { margin-top: 40px; background: var(--peri); color: #fff; border-radius: 40px 40px 0 0; }
   .contact-in { max-width: 1240px; margin: 0 auto; padding: 96px 40px 40px; }
   .contact ::selection { background: #fff; color: var(--peri); }
-  .heading.connect { color: #fff; }
+  /* the sign-off gets a step more than the other headings: it's the last thing you read */
+  .heading.connect { color: #fff; font-size: clamp(38px, 5vw, 64px); }
+  /* the address written out, with a button that copies it (an email link does nothing on a computer with no mail app) */
+  .mail { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: clamp(17px, 1.6vw, 20px); font-weight: 500; letter-spacing: -0.015em; }
+  .mail a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.5); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s; }
+  .mail a:hover { text-decoration-color: #fff; }
+  .mail a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+  .copy { position: relative; flex: none; width: 44px; height: 44px; margin: -10px 0; padding: 0; border: 0; border-radius: 12px; display: grid; place-items: center; background: none; color: inherit; cursor: pointer; transition: background-color .2s; }
+  .copy:hover { background: rgba(255,255,255,.16); }
+  .copy:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+  .copy svg { display: block; }
+  .copy .tick, .copy.done .sheets { display: none; }
+  .copy.done .tick { display: block; }
+  .copy-said { font-size: 13px; font-weight: 500; letter-spacing: 0; }
   .connect-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px 40px; }
   .links { display: flex; flex-wrap: wrap; gap: 14px; margin-right: -10px; }
   .links a { width: 52px; height: 52px; display: grid; place-items: center; color: #fff; text-decoration: none; border-radius: 12px; transition: opacity .2s, transform .3s cubic-bezier(.34,1.56,.64,1); }
@@ -463,6 +472,9 @@
     .oc-row { grid-template-columns: 1fr; }
     .arrows { display: none; }
     .shelf { gap: 18px; }
+    .dots:not([hidden]) { display: flex; justify-content: center; gap: 8px; padding-top: 6px; }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--blue-200); transition: background-color .25s; }
+    .dots i.on { background: var(--peri); }
     .folder { width: min(78vw, 340px); height: 310px; }
     .fine { margin-top: 56px; }
     .links { margin: 0 0 0 -10px; }
@@ -500,7 +512,7 @@
     <a href="#about">about</a>
     <span class="resume">
       <button class="nav-btn" type="button" aria-expanded="false" aria-controls="resume-note">resume</button>
-      <span class="resume-note" id="resume-note"><a href="mailto:pavnilabade07@gmail.com?subject=Resume%20request" target="_blank" rel="noopener">email me</a> for my resume!</span>
+      <span class="resume-note" id="resume-note"><span><a href="mailto:pavnilabade07@gmail.com?subject=Resume%20request" target="_blank" rel="noopener">email me</a> for my resume!</span><button class="copy" type="button" data-copy="pavnilabade07@gmail.com" aria-label="Copy my email address"><svg class="sheets" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.2A1.8 1.8 0 0 0 9 2.5H4.5a2 2 0 0 0-2 2V9c0 .6.3 1.2.7 1.5"/></svg><svg class="tick" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button><span class="sr copy-said" role="status"></span></span>
     </span>
   </nav>
 </header>
@@ -550,12 +562,6 @@
   <div class="works-head">
     <h2 class="heading reveal">works</h2>
   </div>
-  <!--
-    TODO for each folder:
-    - swap href="#" for the project link
-    - experience + other (further down) are drafts: check the wording, add dates, add anything else
-    - swap the .shot-empty block for a screenshot, e.g. <img src="assets/works/filo.png" alt="">
-  -->
   <div class="seg-row">
     <div class="seg" role="tablist" aria-label="Kinds of work" data-active="projects">
       <button role="tab" id="tab-projects" aria-selected="true" aria-controls="panel-projects" data-seg="projects">projects</button>
@@ -601,10 +607,11 @@
       <span class="front">
         <span class="row"><span class="title">This Site!</span><span class="yr">2026</span></span>
         <span class="sum">My personal website.</span>
-        <span class="go">You’re here ✦</span>
+        <span class="go">You’re here</span>
       </span>
     </a>
   </div>
+  <div class="dots" aria-hidden="true"></div>
   <div class="panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
     <!-- straight from my resume. to add a picture to a card, put this right after its xp-text div: <div class="xp-pic"><img src="assets/works/withe.png" alt=""></div> -->
     <div class="xp-row">
@@ -619,7 +626,7 @@
             <li>Debug and ship <b>fixes and new features</b> to the live product.</li>
             <li>Growing distribution for <b>Talent Sync</b>, Withe’s second product.</li>
           </ul>
-          <p class="xp-foot">Read more <a class="xp-go" href="https://withe.co" target="_blank" rel="noopener" aria-label="withe.co"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></p>
+          <a class="xp-foot" href="https://withe.co" target="_blank" rel="noopener" aria-label="Read more at withe.co (opens in a new tab)">Read more <span class="xp-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11L11 5M6 5h5v5"/></svg></span></a>
         </div>
       </article>
       <article class="xp">
@@ -631,7 +638,7 @@
           <ul class="xp-desc">
             <li>Ran Althra’s social media, including a <b>zero-cost UGC campaign</b> that drove <b>60K+ impressions</b> and <b>300+ new followers.</b></li>
           </ul>
-          <p class="xp-foot">Read more <a class="xp-go" href="https://althra.ca" target="_blank" rel="noopener" aria-label="althra.ca"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></p>
+          <a class="xp-foot" href="https://althra.ca" target="_blank" rel="noopener" aria-label="Read more at althra.ca (opens in a new tab)">Read more <span class="xp-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11L11 5M6 5h5v5"/></svg></span></a>
         </div>
       </article>
     </div>
@@ -684,7 +691,10 @@
 <footer class="contact" id="contact">
   <div class="contact-in">
     <div class="connect-row">
-      <h2 class="heading connect reveal">let’s connect!</h2>
+      <div class="reveal">
+        <h2 class="heading connect">let’s connect!</h2>
+        <p class="mail"><a href="mailto:pavnilabade07@gmail.com" target="_blank" rel="noopener">pavnilabade07@gmail.com</a><button class="copy" type="button" data-copy="pavnilabade07@gmail.com" aria-label="Copy my email address"><svg class="sheets" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.2A1.8 1.8 0 0 0 9 2.5H4.5a2 2 0 0 0-2 2V9c0 .6.3 1.2.7 1.5"/></svg><svg class="tick" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button><span class="copy-said" role="status"></span></p>
+      </div>
       <div class="links">
         <a href="mailto:pavnilabade07@gmail.com" aria-label="email pavnilabade07@gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
         <a href="https://www.linkedin.com/in/pavnilabade" target="_blank" rel="noopener" aria-label="linkedin"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
@@ -769,7 +779,15 @@
     // nothing to scroll (every folder fits): hide the arrows
     prev.parentElement.classList.toggle("idle", shelf.scrollWidth - shelf.clientWidth < 24);
   };
-  shelf.addEventListener("scroll", ends, { passive: true });
+  const dots = document.querySelector(".dots");
+  dots.innerHTML = folders.map(() => "<i></i>").join("");
+  const spot = () => {
+    const far = shelf.scrollWidth - shelf.clientWidth;
+    const at = far > 0 ? Math.round(shelf.scrollLeft / far * (folders.length - 1)) : 0;
+    [...dots.children].forEach((d, k) => d.classList.toggle("on", k === at));
+  };
+  shelf.addEventListener("scroll", () => { ends(); spot(); }, { passive: true });
+  spot();
   // tabbing to a folder that sits past the edge slides the shelf over to it
   shelf.addEventListener("focusin", e => {
     const f = e.target.closest(".folder");
@@ -781,7 +799,9 @@
   const tabs = [...seg.querySelectorAll("[role=tab]")];
   // the swap-in animation lets go once it's done, so it doesn't hold the cards' own transforms (the community tilt)
   const unswap = e => { if (e.target === e.currentTarget && e.animationName === "swap") e.currentTarget.classList.remove("swap"); };
+  let shelfAt = 0;
   const pick = tab => {
+    if (!shelf.hidden) shelfAt = shelf.scrollLeft;
     tabs.forEach(t => {
       const on = t === tab;
       t.setAttribute("aria-selected", String(on));
@@ -800,8 +820,11 @@
     });
     seg.dataset.active = tab.dataset.seg;
     prev.parentElement.classList.toggle("off", tab.dataset.seg !== "projects");
-    shelf.scrollLeft = 0;
+    dots.hidden = tab.dataset.seg !== "projects";
+    // the shelf keeps its place while you look at another tab
+    shelf.scrollLeft = shelfAt;
     ends();
+    spot();
   };
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => pick(t));
@@ -849,6 +872,30 @@
   resumeBtn.addEventListener("click", () => setResume(!resume.classList.contains("open")));
   document.addEventListener("click", e => { if (!resume.contains(e.target)) setResume(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") setResume(false); });
+
+  // copy buttons: put the email address on the clipboard, then show a tick for a moment
+  const toClipboard = async text => {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+    const box = Object.assign(document.createElement("textarea"), { value: text });
+    box.style.cssText = "position:fixed;opacity:0";
+    document.body.append(box);
+    box.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch {}
+    box.remove();
+    return ok;
+  };
+  document.querySelectorAll(".copy").forEach(btn => {
+    const said = btn.parentElement.querySelector(".copy-said");
+    let back;
+    btn.addEventListener("click", async () => {
+      if (!await toClipboard(btn.dataset.copy)) return;
+      btn.classList.add("done");
+      said.textContent = "copied";
+      clearTimeout(back);
+      back = setTimeout(() => { btn.classList.remove("done"); said.textContent = ""; }, 1800);
+    });
+  });
 
   // experience: the card you point at, tap or tab into opens up
   const xps = [...document.querySelectorAll(".xp")];
@@ -1209,7 +1256,8 @@
           ${c.features && c.features.length ? `<section class="paper-sec"><h3>Features</h3>${list(c.features)}</section>` : ""}
           ${c.stack && c.stack.length ? `<section class="paper-sec"><h3>Tech Stack</h3>${list(c.stack)}</section>` : ""}
         </div>
-      </div>`;
+      </div>
+      <p class="paper-end"><button class="paper-back" type="button"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2L4 7l5 5"/></svg>back to works</button></p>`;
     paperDlg.scrollTop = 0;
   }
 
@@ -1225,12 +1273,13 @@
     return { dx, dy, s, clipSmall, clipScreen };
   }
 
-  function openPaper(slug, folder) {
+  function openPaper(slug, folder, quiet) {
     if (!papers[slug]) return;
     fillPaper(slug);
     paperDlg.showModal();
     document.documentElement.classList.add("paper-open");
-    history.replaceState(null, "", `#work-${slug}`);
+    // opening adds a step to the browser's history, so Back (or a swipe back on a phone) closes the page instead of leaving the site
+    if (!quiet) history.pushState({ paper: slug }, "", `#work-${slug}`);
     fromSheet = folder ? folder.querySelector(".sheet") : null;
     paperBody.focus({ preventScroll: true });
     if (still || !fromSheet) return;
@@ -1275,12 +1324,23 @@
   paperDlg.addEventListener("cancel", e => { e.preventDefault(); closePaper(); });
   paperDlg.addEventListener("close", () => {
     document.documentElement.classList.remove("paper-open");
-    history.replaceState(null, "", location.pathname + location.search);
+    const at = history.state;
+    if (at && at.paper && !at.first) history.back();
+    else if (location.hash.startsWith("#work-")) history.replaceState(null, "", location.pathname + location.search);
+  });
+  // Back closes the page; Forward opens it again
+  addEventListener("popstate", () => {
+    const at = history.state;
+    if (!at || !at.paper) return closePaper();
+    if (paperDlg.open) return;
+    const folder = document.querySelector(`[data-case="${at.paper}"]`);
+    openPaper(at.paper, folder && folder.offsetParent ? folder : null, true);
   });
   paperDlg.addEventListener("click", e => { if (e.target === paperDlg) closePaper(); });
   paper.querySelector(".paper-close").addEventListener("click", closePaper);
   // the moving screenshot strip has its own pause button (hovering over it pauses it too)
   paperBody.addEventListener("click", e => {
+    if (e.target.closest(".paper-back")) return closePaper();
     const b = e.target.closest(".pg-toggle");
     if (!b) return;
     const paused = b.parentElement.classList.toggle("paused");
@@ -1292,7 +1352,10 @@
   }));
   // pavni.build/#work-mochi opens straight to that project
   const startPaper = location.hash.match(/^#work-(.+)$/);
-  if (startPaper && papers[startPaper[1]]) openPaper(startPaper[1], null);
+  if (startPaper && papers[startPaper[1]]) {
+    history.replaceState({ paper: startPaper[1], first: true }, "", location.href);
+    openPaper(startPaper[1], null, true);
+  }
 
   // ease sections in as they scroll into view
   const reveals = document.querySelectorAll(".reveal");
