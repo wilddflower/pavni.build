@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Filo · pavni labade</title>
+    <link rel="stylesheet" href="site.css?v=158" />
+  </head>
+  <body>
+    <a class="skip" href="#content">skip to content</a>
+
+    <header class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="me" href="index.html" aria-label="Home"
+          ><canvas class="flower" aria-hidden="true"></canvas
+        ></a>
+        <div class="nav-r">
+          <ul>
+            <li><a href="index.html#work" aria-current="true">works</a></li>
+            <li><a href="about.html">about</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <span id="content"></span>
+    <main class="cs flat">
+<div class="cs-side"><div class="cs-title"><p class="back"><a href="index.html#work">← works</a> · project</p><h1>Filo</h1><p class="sum">An AI agent that finds people on X who are ready to buy, and drafts the reply for you.</p></div><dl class="cs-meta"><div><dt>role</dt><dd>Designer &amp; Developer</dd></div><div class="n"><dt>team</dt><dd><mark>[ADD: solo, or who else]</mark></dd></div><div class="n"><dt>tools</dt><dd><mark>[ADD: design tools you used]</mark></dd></div><div><dt>built with</dt><dd>Next.js, TypeScript, CSS Modules, Node.js, Express, Playwright, Supabase, Groq</dd></div><div><dt>code</dt><dd><a href="https://github.com/wilddflower/filo" target="_blank" rel="noopener">github.com/wilddflower/filo</a></dd></div></dl><p class="n"><mark>[ADD: timeline, e.g. Dec 2025 – Apr 2026. It shows at the top of the page once it is more than a year]</mark></p></div>
+<article class="cs-body">
+<div class="lead"><p class="tag">how it works</p><div class="mo" data-mo="filo"></div></div><section id="about"><div class="claim"><h2 class="big">Startups waste hours scrolling X for their first customers.</h2><ul class="plain big"><li>The best leads are already asking. A post where someone asks for a tool, or complains about a competitor, is a buying signal.</li><li>Filo looks for those posts and nothing else. Each one is scored for buying intent from 1 to 10 and lined up on a dashboard, best first.</li><li>It never posts on its own. Filo drafts a reply in the tone you choose, and you copy it over yourself.</li></ul></div><div class="pics"><figure><p class="tag">dashboard</p><div class="pic"><img src="../assets/works/filo-dashboard.webp" alt="Dashboard with total signals, high-intent leads, average score and a chart of signals this week" width="1400" height="800" loading="lazy"></div></figure><figure><p class="tag">live signals</p><div class="pic"><img src="../assets/works/filo-signals.webp" alt="Live signals: a post scored 8 out of 10 with a drafted promotional DM ready to copy" width="1400" height="800" loading="lazy"></div></figure><figure><p class="tag">keywords</p><div class="pic"><img src="../assets/works/filo-keywords.webp" alt="Picking the keywords Filo should look for, grouped by lead finding, competitor analysis and market research" width="1400" height="800" loading="lazy"></div></figure><figure><p class="tag">onboarding</p><div class="pic"><img src="../assets/works/filo-onboard.webp" alt="Onboarding: a company tells Filo what it sells and who its competitors are" width="1400" height="800" loading="lazy"></div></figure></div></section>
+<div class="cs-end">
+<p class="cs-hi">want the longer story? <a href="mailto:pavnilabade07@gmail.com">say hi</a></p>
+<p class="cs-next"><span>next</span><a href="mochi.html" style="--tone: #a84a72">Mochi →</a></p>
+</div>
+</article>
+</main>
+<script>
+/* ?notes on the address shows the notes for pavni. the list in the sidebar marks the section you are reading */
+if (new URLSearchParams(location.search).has("notes")) document.documentElement.classList.add("notes");
+(() => { const links = [...document.querySelectorAll(".cs-toc a[href^='#']")];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }), { rootMargin: "-20% 0px -65% 0px" });
+  document.querySelectorAll(".cs-body section").forEach(s => io.observe(s)); })();
+</script>
+                <script src="motion.js?v=158"></script>
+<script src="fun.js?v=158"></script>
+    <script src="edit.js?v=158"></script>
+  </body>
+</html>

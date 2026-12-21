@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>chess business · pavni labade</title>
+    <link rel="stylesheet" href="site.css?v=158" />
+  </head>
+  <body>
+    <a class="skip" href="#content">skip to content</a>
+
+    <header class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="me" href="index.html" aria-label="Home"
+          ><canvas class="flower" aria-hidden="true"></canvas
+        ></a>
+        <div class="nav-r">
+          <ul>
+            <li><a href="index.html#work" aria-current="true">works</a></li>
+            <li><a href="about.html">about</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <span id="content"></span>
+    <main class="cs">
+<div class="cs-side"><p class="back"><a href="index.html#work">← works</a> · case study</p><h1>chess business</h1><p class="sum">A chess homework tool that grew into a learning platform, and grew my coaching business to 25 paying users and $10K in revenue in under 5 months.</p><nav class="cs-toc" aria-label="On this page"><a href="#problem">the problem</a><a href="#decisions">design decisions</a><a href="#built">built it myself</a><a href="#outcome">outcome</a></nav><dl class="cs-meta"><div><dt>role</dt><dd>Founder, Designer &amp; Developer</dd></div><div class="n"><dt>team</dt><dd><mark>[ADD: solo, or who else helped]</mark></dd></div><div class="n"><dt>tools</dt><dd><mark>[ADD: design tools you used, e.g. Figma]</mark></dd></div><div><dt>built with</dt><dd>React, TypeScript, Vite, Tailwind CSS, Supabase (Postgres, Auth, Realtime), chess.js, Vercel</dd></div><div class="n"><dt>see it live</dt><dd><mark>[ADD: live link or demo login for BrainyChamps]</mark></dd></div></dl><p class="n"><mark>[ADD: timeline, e.g. Dec 2025 – Apr 2026. It shows in the sidebar once it is more than a year]</mark></p><p class="n"><mark>[ADD: the demo video. Put the file in assets/works and add "video": "file.mp4" to this case study in cases.json. It replaces the picture at the top and the one on the home page]</mark></p></div>
+<article class="cs-body">
+<div class="lead"><p class="tag">student home</p><div class="pic"><img src="../assets/works/brainychamps-home.webp" alt="A student&#x27;s home screen with their rating, streak, gems and daily quests" width="1440" height="810"></div></div><ul class="nums"><li><b>25</b><span>paying users</span></li><li><b>$10K</b><span>revenue in under 5 months</span></li></ul>
+<section id="problem"><h2 class="big">Every homework worksheet took me 2–3 hours to make.</h2><ul class="plain big"><li>I coach chess, and making homework after every lesson was the most tedious part of my job.</li><li>Over winter break I built a homework generator. It slowly grew into a platform where students do homework, practise against bots, compete with each other and track their progress.</li><li>I redesigned the app around what my 6-year-old self and my students would actually enjoy using.</li></ul></section>
+<section id="decisions"><h2 class="lab">design decisions</h2><p class="n"><mark>[ADD: the redesign story. What you didn't like about the first design, what you changed, and how it helped. To show a before/after pair, add "after": "new-file.webp" next to a picture in cases.json]</mark></p><p class="n"><mark>[ADD: short screen recordings of the redesigned app for three of these: solving a puzzle, spending gems on a board, joining a game with a code. They replace the still pictures, which show the old design]</mark></p><div class="dec"><div class="txt"><h3>Puzzles matched to each student's level</h3><p>A database of 1.5M Lichess puzzles, filtered by tactic theme and rated by level, so I pick a type and difficulty and get a worksheet in seconds.</p><ul class="n notes"><li>instead of: Carrying on by hand: choosing puzzles from chess books and laying them out in Canva, 2–3 hours per worksheet.</li><li>because: <mark>[ADD: why a generated set beat hand-picked puzzles for your students, not only for your time]</mark></li><li>to move: <mark>[ADD: e.g. homework completion, or students per coach]</mark></li></ul></div><figure><p class="tag">review mode</p><div class="pic"><img src="../assets/works/brainychamps-review.webp" alt="Review mode showing a solved puzzle and its solution moves" width="1440" height="810" loading="lazy"></div></figure></div><div class="dec"><div class="txt"><h3>Rewards kids can spend</h3><p>Streaks, daily quests, and gems that students spend in a rewards store on boards, pieces and frames.</p><ul class="n notes"><li>instead of: <mark>[ADD: what you considered, e.g. points only, badges, no rewards]</mark></li><li>because: I studied emotional design and picked apart platforms like Duolingo. <mark>[ADD: the specific thing you took from them]</mark></li><li>to move: <mark>[ADD: e.g. retention, puzzles solved per day]</mark></li></ul></div><figure><p class="tag">rewards vault</p><div class="pic"><img src="../assets/works/brainychamps-rewards.webp" alt="Rewards vault where students spend gems on boards, pieces and frames" width="1440" height="810" loading="lazy"></div></figure></div><div class="dec"><div class="txt"><h3>A class leaderboard with a podium</h3><p>Students compete with their classmates and track progress on a leaderboard, with a podium for the top three.</p><ul class="n notes"><li>instead of: <mark>[ADD: what you considered, e.g. private progress only, a global leaderboard]</mark></li><li>because: <mark>[ADD: why class-level competition fit your students]</mark></li><li>to move: <mark>[ADD: e.g. retention, weekly active students]</mark></li></ul></div><figure><p class="tag">class leaderboard</p><div class="pic"><img src="../assets/works/brainychamps-leaderboard.webp" alt="Class leaderboard with a podium for the top three" width="1440" height="810" loading="lazy"></div></figure></div><div class="dec"><div class="txt"><h3>Live games joined with a short code</h3><p>Classmates play each other in real time by typing a 6-character code.</p><ul class="n notes"><li>instead of: <mark>[ADD: what you considered, e.g. friend lists, invites by link]</mark></li><li>because: <mark>[ADD: why a code suited kids]</mark></li><li>to move: <mark>[ADD: e.g. activation, games played per student]</mark></li></ul></div><figure><p class="tag">play menu</p><div class="pic"><img src="../assets/works/brainychamps-play.webp" alt="Play menu: play vs bot, play vs friend, or puzzle practice" width="1440" height="810" loading="lazy"></div></figure></div></section>
+<section id="built"><h2>What I built in code.</h2><ul class="plain"><li>Real-time games between classmates, synced instantly with Supabase Realtime.</li><li>A custom minimax engine on top of chess.js, so students can practise against bots.</li><li>Homework assigned by tactic and level, with each student's progress showing on my teacher dashboard.</li><li>Sign-in and row-level security in Supabase.</li><li class="n"><mark>[ADD: interaction details you built and are proud of, e.g. piece movement, states, responsive behaviour, performance]</mark></li><li class="n"><mark>[ADD: link to the code or a prototype, if you can share one]</mark></li></ul><figure><p class="tag">a game against the easy bot</p><div class="pic"><img src="../assets/works/brainychamps-bot.webp" alt="A game against the easy bot on a custom orange board" width="1440" height="810" loading="lazy"></div></figure></section>
+<section id="outcome"><h2 class="lab">outcome</h2><ul class="nums"><li><b>25</b><span>paying users</span></li><li><b>$10K</b><span>revenue in under 5 months</span></li></ul><p>Shipped and in use by my students. They started solving hundreds of puzzles daily, looked forward to unlocking new rewards, and kept telling me how excited they were to play chess on the app.</p><p class="n"><mark>[ADD: a quote from a student or parent]</mark></p><p class="n"><mark>[ADD: a retention or activity number, e.g. students active each week]</mark></p></section>
+<p class="cs-hi">want the longer story? <a href="mailto:pavnilabade07@gmail.com">say hi</a></p>
+<p class="cs-next"><span>next</span><a href="filo.html" style="--tone: #c4411f">Filo →</a></p>
+</article>
+</main>
+<script>
+/* ?notes on the address shows the notes for pavni. the list in the sidebar marks the section you are reading */
+if (new URLSearchParams(location.search).has("notes")) document.documentElement.classList.add("notes");
+(() => { const links = [...document.querySelectorAll(".cs-toc a[href^='#']")];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }), { rootMargin: "-20% 0px -65% 0px" });
+  document.querySelectorAll(".cs-body section").forEach(s => io.observe(s)); })();
+</script>
+                <script src="fun.js?v=158"></script>
+    <script src="edit.js?v=158"></script>
+  </body>
+</html>

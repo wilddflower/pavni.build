@@ -1,0 +1,117 @@
+/* ---- case studies. one layout for all of them, built by _build/build_cases.py from _build/cases.json.
+   the case study has a sidebar on the left that stays put: what the project is, role, built with, and the list of sections.
+   the two projects (.flat) have no sidebar: one page, see "a project page" below.
+   a page opens with its demo or its walkthrough in motion, then one claim with three points under it.
+   pictures are plain, with a hairline edge and a small label above. a decision is its words on the left and its picture on the right.
+   type scale 14 / 16 / 20 / 28 / 40. spacing in steps of 8. no shadows or gradients ---- */
+.cs { display: grid; grid-template-columns: 288px minmax(0, 880px); gap: 0 72px; justify-content: center; align-items: start; padding: 24px 40px 48px; font-size: 16px; line-height: 28px; }
+.cs .n, .cs mark { display: none; }
+.notes .cs .n { display: block; } .notes .cs mark { display: inline; }
+.cs mark, .cs .notes { background: none; color: var(--green); font-family: var(--mono); font-size: 14px; line-height: 24px; }
+.cs .back, .cs-toc, .cs dt, .cs figcaption, .cs .nums span, .cs .cs-next span, .cs .slot { font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; font-weight: 400; color: var(--mute); }
+.cs-side { position: sticky; top: 32px; max-height: calc(100vh - 64px); overflow-y: auto; scrollbar-width: none; }
+.cs .back { display: block; margin-bottom: 40px; } .cs .back a { color: var(--ink); }
+.cs h1 { font-size: 40px; line-height: 48px; font-weight: 500; letter-spacing: -0.03em; }
+.cs .sum { margin-top: 8px; text-wrap: pretty; }
+.cs-meta { display: grid; gap: 16px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.cs-meta dd { font-size: 14px; line-height: 24px; text-wrap: balance; overflow-wrap: anywhere; }
+.cs-meta dd a, .cs .cs-hi a { color: var(--ink); font-weight: 500; }
+.cs-toc { display: grid; gap: 4px; justify-items: start; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.cs-toc a:hover, .cs-toc a[aria-current] { color: var(--ink); }
+.cs-toc a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+.cs figure { margin: 0; }
+.cs section figure, .cs section .duo { margin-top: 32px; }
+.cs .pic img, .cs .pic video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0; }
+.cs .tag { font-family: var(--mono); font-size: 12px; line-height: 20px; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); margin-bottom: 8px; }
+.cs .vid-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }   /* a product video: its label, and a pause link at the other end of the line */
+.cs .mo { border: 1px solid var(--line); border-radius: 0; overflow: hidden; min-height: 400px; }
+.cs .crop { overflow: hidden; border-radius: 6px; } .cs .crop img { height: 100%; object-fit: cover; border-radius: 0; }   /* zoomed in on the part that matters */
+.cs .pic.px { padding: 28px 24px; border: 1px solid var(--line); border-radius: 0; } .cs .pic.px img { max-width: 520px; margin: 0 auto; border: 0; border-radius: 0; image-rendering: pixelated; }
+.cs figcaption { margin-top: 8px; } .cs figcaption b { font-weight: 500; color: var(--ink); margin-right: 8px; }
+.cs .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cs .duo figure { display: flex; flex-direction: column; margin: 0; }
+.cs .duo .pic { flex: 1; display: grid; place-items: center; padding: 4%; }
+.cs .slot { display: grid; place-items: center; min-height: 160px; text-align: center; }
+.cs section { margin-top: 112px; scroll-margin-top: 32px; }
+.cs section > p, .cs section > ul, .cs .dec > p { max-width: 36em; text-wrap: pretty; }
+.cs figcaption, .cs li { text-wrap: pretty; }
+.cs h2 { font-family: var(--sans); font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); max-width: 24em; text-wrap: balance; }
+.cs h2.lab { font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; font-weight: 400; color: var(--mute); }   /* a label, where a section has no sentence of its own */
+.cs h2.big { font-size: 36px; line-height: 44px; letter-spacing: -0.03em; max-width: 20em; }   /* the one claim a page makes */
+.cs h2 + p, .cs h2 + ul { margin-top: 16px; }
+.cs ul.plain.big { gap: 12px; margin-top: 24px; max-width: 38em; font-size: 17px; }
+.cs p + p, .cs ul + p { margin-top: 16px; }
+.cs .dec { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 56px; }
+.cs h2 + .dec, .cs h2 + .n + .dec, .cs h2 + .n + .n + .dec { margin-top: 16px; }
+.cs .dec .txt { padding-top: 28px; }   /* level with the picture, which has its label above it */
+.cs .dec .txt > p { font-size: 15px; line-height: 24px; color: var(--text); text-wrap: pretty; }
+.cs section .dec figure { margin-top: 0; }
+.cs .pics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 64px; } .cs .pics.one { grid-template-columns: 1fr; } .cs section .pics figure { margin: 0; }
+.cs h3 { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
+.cs h3 + p { margin-top: 4px; }
+.cs ul.plain { display: grid; gap: 8px; margin-top: 16px; }
+.cs ul.plain li { padding-left: 24px; position: relative; }
+.cs ul.plain li::before { content: "–"; position: absolute; left: 0; color: var(--mute); }
+.cs .nums { display: flex; flex-wrap: wrap; gap: 24px 72px; margin-top: 40px; }
+.cs .nums b { display: block; font-size: 32px; line-height: 40px; font-weight: 500; letter-spacing: -0.03em; }
+.cs h2 + .nums { margin-top: 16px; } .cs .nums + p { margin-top: 24px; }
+.cs .cs-hi { margin-top: 112px; font-size: 20px; line-height: 32px; }
+.cs .cs-next { display: flex; justify-content: space-between; align-items: baseline; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 20px; line-height: 32px; }
+.cs li a { color: var(--ink); font-weight: 500; }
+/* a project page (.flat: Filo and Mochi), from her Paper frame "Mochi v3 · one page". no sidebar: the title on the left and the details on the right in one row,
+   the walkthrough across the full width, the claim and its three points with the pictures beside them, and one last line. narrower than this it stacks, as below */
+@media (min-width: 1101px) {
+  .cs.flat { display: block; max-width: 1440px; margin: 0 auto; padding: 8px 80px 64px; }
+  .cs.flat .cs-side { position: static; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; max-height: none; overflow: visible; }
+  .cs.flat .cs-title { flex: 0 1 440px; min-width: 0; }
+  .cs.flat .back { margin-bottom: 24px; }
+  .cs.flat .cs-meta { flex: none; display: flex; gap: 48px; margin: 0; padding: 0 0 4px; border: 0; }
+  .cs.flat .cs-meta dd { max-width: clamp(190px, 18vw, 260px); }
+  .cs.flat .lead { margin-top: 28px; }
+  .cs.flat .mo { min-height: 360px; }
+  .cs.flat section { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; margin-top: 40px; }
+  .cs.flat .claim { flex: 0 1 760px; min-width: 0; }
+  .cs.flat h2.big { max-width: none; font-size: 28px; line-height: 36px; letter-spacing: -0.02em; }
+  .cs.flat ul.plain.big { gap: 8px; max-width: 720px; margin-top: 16px; font-size: 16px; line-height: 26px; }
+  .cs.flat .pics { flex: 0 0 min(480px, 40%); grid-template-columns: 1fr 1fr; margin: 0; }
+  .cs.flat .walk { flex: 0 0 min(480px, 40%); margin: 0; }   /* the walkthrough, when a video has taken its place at the top */
+  .cs.flat .cs-end { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .cs.flat .cs-hi, .cs.flat .cs-next { margin: 0; font-size: 18px; line-height: 28px; }
+  .cs.flat .cs-next { gap: 16px; padding: 0; border: 0; }
+}
+/* narrower than the sidebar layout: the picture comes straight after the title and summary, then the numbers, then role and built with */
+@media (max-width: 1100px) {
+  .cs { grid-template-columns: minmax(0, 880px); }
+  .cs-side, .cs-body { display: contents; }
+  .cs-toc { display: none; }
+  .cs-body > * { order: 3; } .cs-body > .lead, .cs-body > .nums { order: 1; } .cs-meta, .cs-side > p.n { order: 2; }
+  .cs .back { margin-bottom: 24px; } .cs-body > .lead { margin-top: 32px; }
+  .cs-meta { grid-template-columns: 1fr 1fr; margin-top: 40px; }
+  .cs.flat .cs-meta > div:last-child { grid-column: 1 / -1; }   /* the code link gets a full row, so it never breaks in the middle of a name */
+  .cs .duo { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .cs { padding: 16px 20px 96px; }
+  .cs h1 { font-size: 32px; line-height: 40px; }
+  .cs h2 { font-size: 20px; line-height: 32px; } .cs h2.lab { font-size: 14px; line-height: 24px; }
+  .cs h2.big { font-size: 26px; line-height: 34px; letter-spacing: -0.025em; } .cs ul.plain.big { font-size: 16px; }
+  .cs section { margin-top: 72px; } .cs .dec { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 48px; } .cs .dec figure { order: -1; } .cs .dec .txt { padding-top: 0; }
+  .cs .pics { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 48px; } .cs .mo { min-height: 0; }
+  .cs .nums { gap: 16px 40px; margin-top: 32px; } .cs .nums b { font-size: 28px; line-height: 40px; }
+  .cs .cs-hi { margin-top: 72px; }
+}
+
+/* the garden page: every planted flower, newest first, each on its own small square of grass */
+.gd { max-width: 1216px; margin: 0 auto; padding: 40px 24px 96px; }
+.gd h1 { font-size: 34px; line-height: 44px; font-weight: 500; letter-spacing: -0.03em; margin-top: 24px; }
+.gd .back, .gd-note, .gd-empty, .gd-grid span { font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; color: var(--mute); }
+.gd-note { margin-top: 8px; } .gd-note a, .gd .back a { color: var(--ink); }
+.gd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 24px 16px; margin: 40px 0 0; padding: 0; list-style: none; }
+.gd-grid canvas { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; image-rendering: crisp-edges; background: #9bd348; }
+.gd-grid span { display: block; margin-top: 6px; }
+.gd-empty { margin-top: 40px; }
+/* links: never underlined. the green square of the nav links on hover, ink while pressed (the same rule as in the main part of site.css) */
+.cs .back a, .cs-meta dd a, .cs .cs-hi a, .cs .cs-next a, .cs li a, .gd-note a, .gd .back a { padding: 1px 4px; margin-inline: -4px; transition: background-color .1s ease-out, color .1s ease-out; }
+.cs-meta dd a, .cs .cs-hi a, .cs li a, .gd-note a { padding-inline: 2px; margin-inline: -2px; }   /* inside a sentence the square reaches only half as far, so it never swallows the space before the link */
+.cs .back a:hover, .cs-meta dd a:hover, .cs .cs-hi a:hover, .cs .cs-next a:hover, .cs li a:hover, .gd-note a:hover, .gd .back a:hover { background: var(--tone, var(--green)); color: #fff; }
+.cs .back a:active, .cs-meta dd a:active, .cs .cs-hi a:active, .cs .cs-next a:active, .cs li a:active, .gd-note a:active, .gd .back a:active { background: var(--ink); color: #fff; }

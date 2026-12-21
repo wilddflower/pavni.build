@@ -1,0 +1,476 @@
+[
+  {
+    "slug": "brainychamps",
+    "tone": "#5a55d6",
+    "title": "chess business",
+    "outcome": "A chess homework tool that grew into a learning platform, and grew my coaching business to 25 paying users and $10K in revenue in under 5 months.",
+    "hero": {
+      "img": "brainychamps-home.webp",
+      "alt": "A student's home screen with their rating, streak, gems and daily quests",
+      "cap": "The student home screen: rating, streak, gems and daily quests.",
+      "before": true,
+      "tag": "student home"
+    },
+    "meta": [
+      [
+        "Role",
+        "Founder, Designer & Developer"
+      ],
+      [
+        "Team",
+        "[ADD: solo, or who else helped]"
+      ],
+      [
+        "Tools",
+        "[ADD: design tools you used, e.g. Figma]"
+      ]
+    ],
+    "built": "React, TypeScript, Vite, Tailwind CSS, Supabase (Postgres, Auth, Realtime), chess.js, Vercel",
+    "problem": [
+      "I coach chess, and making homework after every lesson was the most tedious part of my job. I found puzzles that matched each student's level, checked they came from trusted chess books, and put it all together piece by piece in Canva.",
+      "[ADD: which growth metric this was hurting, and how you knew. Possibly retention (homework keeps students practising between lessons) or how many students you could take on at 2–3 hours per worksheet]"
+    ],
+    "insight": [
+      "I redesigned the app around what my 6-year-old self and my students would actually enjoy using.",
+      "AI helped me build faster, but it could not replace taste and empathy.",
+      "[ADD: the moment that told you this, e.g. something a student said or did with the first version]"
+    ],
+    "decisions": [
+      {
+        "title": "Puzzles matched to each student's level",
+        "chose": "A database of 1.5M Lichess puzzles, filtered by tactic theme and rated by level, so I pick a type and difficulty and get a worksheet in seconds.",
+        "instead": "Carrying on by hand: choosing puzzles from chess books and laying them out in Canva, 2–3 hours per worksheet.",
+        "why": "[ADD: why a generated set beat hand-picked puzzles for your students, not only for your time]",
+        "metric": "[ADD: e.g. homework completion, or students per coach]",
+        "fig": {
+          "img": "brainychamps-review.webp",
+          "alt": "Review mode showing a solved puzzle and its solution moves",
+          "cap": "Review mode: a solved puzzle with its solution moves.",
+          "before": true,
+          "tag": "review mode"
+        }
+      },
+      {
+        "title": "Rewards kids can spend",
+        "chose": "Streaks, daily quests, and gems that students spend in a rewards store on boards, pieces and frames.",
+        "instead": "[ADD: what you considered, e.g. points only, badges, no rewards]",
+        "why": "I studied emotional design and picked apart platforms like Duolingo. [ADD: the specific thing you took from them]",
+        "metric": "[ADD: e.g. retention, puzzles solved per day]",
+        "fig": {
+          "img": "brainychamps-rewards.webp",
+          "alt": "Rewards vault where students spend gems on boards, pieces and frames",
+          "cap": "The rewards vault: gems buy boards, pieces and frames.",
+          "before": true,
+          "tag": "rewards vault"
+        }
+      },
+      {
+        "title": "A class leaderboard with a podium",
+        "chose": "Students compete with their classmates and track progress on a leaderboard, with a podium for the top three.",
+        "instead": "[ADD: what you considered, e.g. private progress only, a global leaderboard]",
+        "why": "[ADD: why class-level competition fit your students]",
+        "metric": "[ADD: e.g. retention, weekly active students]",
+        "fig": {
+          "img": "brainychamps-leaderboard.webp",
+          "alt": "Class leaderboard with a podium for the top three",
+          "cap": "The class leaderboard. Student names are blurred.",
+          "before": true,
+          "tag": "class leaderboard"
+        }
+      },
+      {
+        "title": "Live games joined with a short code",
+        "chose": "Classmates play each other in real time by typing a 6-character code.",
+        "instead": "[ADD: what you considered, e.g. friend lists, invites by link]",
+        "why": "[ADD: why a code suited kids]",
+        "metric": "[ADD: e.g. activation, games played per student]",
+        "fig": {
+          "img": "brainychamps-play.webp",
+          "alt": "Play menu: play vs bot, play vs friend, or puzzle practice",
+          "cap": "The play menu: a bot, a friend, or puzzle practice.",
+          "before": true,
+          "tag": "play menu"
+        }
+      }
+    ],
+    "explorations": {
+      "text": [
+        "Over winter break I built a homework generator that searched for puzzles and organised them into a database. That slowly grew into a platform where students do homework, practise against bots, compete with each other and track their progress."
+      ],
+      "figs": [
+        {
+          "img": "brainychamps-bot.webp",
+          "alt": "A game against the easy bot on a custom orange board",
+          "cap": "A game against the easy bot, on a board bought with gems.",
+          "before": true,
+          "tag": "a game against the easy bot"
+        },
+        {
+          "todo": "[ADD: one of the old Canva worksheets]",
+          "cap": "Before: a worksheet made by hand."
+        },
+        {
+          "todo": "[ADD: the first homework generator, or the teacher dashboard]",
+          "cap": "The first version: pick a tactic and a level, get a worksheet."
+        },
+        {
+          "todo": "[ADD: an earlier design of the student app, before the redesign for kids]",
+          "cap": "Before the redesign."
+        }
+      ],
+      "after": [
+        "[ADD: any A/B tests or launch experiments, and what they showed. Delete this line if there were none]"
+      ]
+    },
+    "built_myself": {
+      "items": [
+        "Real-time games between classmates, synced instantly with Supabase Realtime.",
+        "A custom minimax engine on top of chess.js, so students can practise against bots.",
+        "Homework assigned by tactic and level, with each student's progress showing on my teacher dashboard.",
+        "Sign-in and row-level security in Supabase.",
+        "[ADD: interaction details you built and are proud of, e.g. piece movement, states, responsive behaviour, performance]",
+        "[ADD: link to the code or a prototype, if you can share one]"
+      ],
+      "figs": [
+        {
+          "img": "brainychamps-bot.webp",
+          "alt": "A game against the easy bot on a custom orange board",
+          "cap": "A game against the easy bot, on a board bought with gems.",
+          "before": true,
+          "tag": "a game against the easy bot"
+        }
+      ]
+    },
+    "result": {
+      "label": "outcome",
+      "nums": [
+        [
+          "25",
+          "paying users"
+        ],
+        [
+          "$10K",
+          "revenue in under 5 months"
+        ]
+      ],
+      "text": [
+        "Shipped and in use by my students. They started solving hundreds of puzzles daily, looked forward to unlocking new rewards, and kept telling me how excited they were to play chess on the app.",
+        "[ADD: a quote from a student or parent]",
+        "[ADD: a retention or activity number, e.g. students active each week]"
+      ]
+    },
+    "heads": {
+      "problem": "Every homework worksheet took me 2–3 hours to make.",
+      "explorations": "It started as an internal tool.",
+      "built": "What I built in code.",
+      "decisions_label": "Design decisions"
+    },
+    "notes": [
+      "[ADD: timeline, e.g. Dec 2025 – Apr 2026. It shows in the sidebar once it is more than a year]",
+      "[ADD: the demo video. Put the file in assets/works and add \"video\": \"file.mp4\" to this case study in cases.json. It replaces the picture at the top and the one on the home page]"
+    ],
+    "decision_notes": [
+      "[ADD: the redesign story. What you didn't like about the first design, what you changed, and how it helped. To show a before/after pair, add \"after\": \"new-file.webp\" next to a picture in cases.json]",
+      "[ADD: short screen recordings of the redesigned app for three of these: solving a puzzle, spending gems on a board, joining a game with a code. They replace the still pictures, which show the old design]"
+    ],
+    "tint": "#e2dbee",
+    "link": "[ADD: live link or demo login for BrainyChamps]",
+    "link_label": "see it live",
+    "bullets": [
+      "I coach chess, and making homework after every lesson was the most tedious part of my job.",
+      "Over winter break I built a homework generator. It slowly grew into a platform where students do homework, practise against bots, compete with each other and track their progress.",
+      "I redesigned the app around what my 6-year-old self and my students would actually enjoy using."
+    ]
+  },
+  {
+    "slug": "filo",
+    "tone": "#c4411f",
+    "title": "Filo",
+    "outcome": "An AI agent that finds people on X who are ready to buy, and drafts the reply for you.",
+    "hero": {
+      "img": "filo-dashboard.webp",
+      "alt": "Dashboard with total signals, high-intent leads, average score and a chart of signals this week",
+      "cap": "The dashboard: total signals, high-intent leads, average score, and signals this week.",
+      "tag": "dashboard"
+    },
+    "meta": [
+      [
+        "Role",
+        "Designer & Developer"
+      ],
+      [
+        "Team",
+        "[ADD: solo, or who else]"
+      ],
+      [
+        "Tools",
+        "[ADD: design tools you used]"
+      ]
+    ],
+    "built": "Next.js, TypeScript, CSS Modules, Node.js, Express, Playwright, Supabase, Groq",
+    "problem": [
+      "That is an acquisition problem: the people who want the product are out there, but finding them by hand does not scale.",
+      "[ADD: who you built this for and how you saw the problem, e.g. your own outreach work, founders you talked to]"
+    ],
+    "insight": [
+      "The best leads are already asking. A post where someone asks for a tool, or complains about a competitor, is a buying signal, so Filo looks for those posts and nothing else.",
+      "[ADD: where this observation came from]"
+    ],
+    "decisions": [
+      {
+        "title": "It never posts on its own",
+        "chose": "Filo drafts a reply in the tone you choose, and you copy it over yourself.",
+        "instead": "[ADD: confirm what you considered, e.g. sending replies automatically]",
+        "why": "[ADD: why a person stays in the loop, e.g. trust, tone, account safety]",
+        "metric": "[ADD: e.g. reply rate, conversion from reply to conversation]",
+        "fig": {
+          "img": "filo-signals.webp",
+          "alt": "Live signals: a post scored 8 out of 10 with a drafted promotional DM ready to copy",
+          "cap": "A post scored 8 out of 10, with a drafted message ready to copy."
+        }
+      },
+      {
+        "title": "Every post gets a score from 1 to 10",
+        "chose": "Posts are scored for buying intent and lined up on a dashboard, best first.",
+        "instead": "[ADD: what you considered, e.g. an unranked feed, a simple yes or no]",
+        "why": "[ADD: why a score helps someone decide where to spend their time]",
+        "metric": "[ADD: e.g. time to first qualified lead]"
+      },
+      {
+        "title": "You pick the keywords, grouped by goal",
+        "chose": "Keywords are grouped by lead finding, competitor analysis and market research.",
+        "instead": "[ADD: what you considered, e.g. one free-text search box]",
+        "why": "[ADD: why grouping by goal]",
+        "metric": "[ADD: e.g. activation, share of users who finish setup]",
+        "fig": {
+          "img": "filo-keywords.webp",
+          "alt": "Picking the keywords Filo should look for, grouped by lead finding, competitor analysis and market research",
+          "cap": "Choosing keywords, grouped by what you want to find."
+        }
+      },
+      {
+        "title": "Onboarding asks two things",
+        "chose": "A company tells Filo what it sells and who its competitors are.",
+        "instead": "[ADD: what you considered, e.g. a longer setup form, connecting an account first]",
+        "why": "[ADD: why these two questions are enough to start]",
+        "metric": "[ADD: e.g. activation, time to first signal]",
+        "fig": {
+          "img": "filo-onboard.webp",
+          "alt": "Onboarding: a company tells Filo what it sells and who its competitors are",
+          "cap": "Onboarding: what you sell, and who you compete with."
+        }
+      }
+    ],
+    "explorations": {
+      "text": [
+        "[ADD: earlier versions and directions you dropped, in a sentence or two]"
+      ],
+      "figs": [
+        {
+          "todo": "[ADD: an early sketch, wireframe or first version of the dashboard]",
+          "cap": "An earlier version."
+        }
+      ],
+      "after": [
+        "[ADD: any experiments you ran, e.g. different scoring rules or reply tones. Delete this line if there were none]"
+      ]
+    },
+    "built_myself": {
+      "items": [
+        "A Playwright script that reads X for posts matching the keywords.",
+        "Leads stored in Supabase, served by a Node.js and Express backend.",
+        "Reply drafting with Groq, in the tone the user picks.",
+        "The interface in Next.js and TypeScript, styled with CSS Modules.",
+        "[ADD: interaction details you built, e.g. states, loading, responsive behaviour]",
+        "<a href=\"https://github.com/wilddflower/filo\" target=\"_blank\" rel=\"noopener\">The code is on GitHub</a>."
+      ],
+      "figs": []
+    },
+    "result": {
+      "label": "what i learned and what i'd test next",
+      "nums": [],
+      "text": [
+        "[ADD: Filo lives as a repository. Has anyone used it, and what happened]",
+        "[ADD: what you learned building it]",
+        "[ADD: what you would test next, e.g. whether scored leads convert better than unscored ones]"
+      ]
+    },
+    "heads": {
+      "problem": "Startups waste hours scrolling X for their first customers.",
+      "explorations": "",
+      "built": "What I built in code.",
+      "decisions_label": "Design decisions"
+    },
+    "notes": [
+      "[ADD: timeline, e.g. Dec 2025 – Apr 2026. It shows at the top of the page once it is more than a year]"
+    ],
+    "tint": "#f7edd8",
+    "short": true,
+    "code": "https://github.com/wilddflower/filo",
+    "lines": [
+      "Startups waste hours scrolling X for their first customers.",
+      "The best leads are already asking. A post where someone asks for a tool, or complains about a competitor, is a buying signal, so Filo looks for those posts and nothing else.",
+      "It never posts on its own. Filo drafts a reply in the tone you choose, and you copy it over yourself."
+    ],
+    "more": [
+      {
+        "img": "filo-signals.webp",
+        "alt": "Live signals: a post scored 8 out of 10 with a drafted promotional DM ready to copy",
+        "cap": "A post scored 8 out of 10, with a drafted message ready to copy.",
+        "tag": "live signals"
+      },
+      {
+        "img": "filo-keywords.webp",
+        "alt": "Picking the keywords Filo should look for, grouped by lead finding, competitor analysis and market research",
+        "cap": "Choosing keywords, grouped by what you want to find.",
+        "tag": "keywords"
+      },
+      {
+        "img": "filo-onboard.webp",
+        "alt": "Onboarding: a company tells Filo what it sells and who its competitors are",
+        "cap": "Onboarding: what you sell, and who you compete with.",
+        "tag": "onboarding"
+      }
+    ],
+    "motion": "filo",
+    "bullets": [
+      "The best leads are already asking. A post where someone asks for a tool, or complains about a competitor, is a buying signal.",
+      "Filo looks for those posts and nothing else. Each one is scored for buying intent from 1 to 10 and lined up on a dashboard, best first.",
+      "It never posts on its own. Filo drafts a reply in the tone you choose, and you copy it over yourself."
+    ]
+  },
+  {
+    "slug": "mochi",
+    "tone": "#a84a72",
+    "title": "Mochi",
+    "outcome": "A pixel productivity bunny who lives on my taskbar and gets upset when I am off task.",
+    "hero": {
+      "img": "mochi-line.webp",
+      "alt": "Mochi in five moods: cheering me on, proud, sad, angry, and celebrating with a crown",
+      "cap": "Mochi in five moods: cheering, proud, sad, angry, and celebrating.",
+      "px": true,
+      "tag": "mochi in five moods"
+    },
+    "meta": [
+      [
+        "Role",
+        "Designer & Developer"
+      ],
+      [
+        "Team",
+        "[ADD: solo?]"
+      ],
+      [
+        "Tools",
+        "[ADD: what you drew Mochi in]"
+      ]
+    ],
+    "built": "Electron, HTML, CSS, JavaScript, PowerShell, Jest",
+    "problem": [
+      "I wanted one built around my own study and work habits, with no loopholes for me to find.",
+      "[ADD: the metric this maps to. For a personal tool it is closest to retention: do you keep using it instead of turning it off]"
+    ],
+    "insight": [
+      "A blocker I can switch off is not a blocker. It is harder to walk away from a character who reacts to what I do than from a setting.",
+      "[ADD: confirm this is your reasoning, and where it came from]"
+    ],
+    "decisions": [
+      {
+        "title": "A character with moods before any blocking",
+        "chose": "When I work, Mochi is happy and cheers me on. When I drift, she gets sad, then angry, and after 5 minutes a full-screen blocker steps in.",
+        "instead": "[ADD: what you considered, e.g. blocking straight away]",
+        "why": "[ADD: why a warning that escalates]",
+        "metric": "[ADD: e.g. focused minutes per session]"
+      },
+      {
+        "title": "Ending early takes effort",
+        "chose": "If I try to end a session early, I have to get past her first two excuses.",
+        "instead": "[ADD: what you considered, e.g. a confirm button, a password]",
+        "why": "This is the loophole most blockers leave open.",
+        "metric": "[ADD: e.g. sessions finished versus abandoned]"
+      },
+      {
+        "title": "Name the task first",
+        "chose": "Before a session I tell her which task I am doing.",
+        "instead": "[ADD: what you considered, e.g. a plain timer]",
+        "why": "[ADD: why naming the task matters]",
+        "metric": "[ADD]"
+      },
+      {
+        "title": "Carrots and outfits",
+        "chose": "Staying focused earns carrots I can spend on little outfits for her.",
+        "instead": "[ADD: what you considered]",
+        "why": "[ADD: why a reward tied to the character]",
+        "metric": "[ADD: e.g. days used in a row]"
+      }
+    ],
+    "explorations": {
+      "text": [
+        "I gave Mochi a spot on my taskbar and built a desktop app around her. [ADD: earlier drawings or versions]"
+      ],
+      "figs": [
+        {
+          "todo": "[ADD: early sketches of Mochi, or a screen recording of her on the taskbar]",
+          "cap": "Early drawings."
+        },
+        {
+          "todo": "[ADD: the full-screen blocker]",
+          "cap": "The blocker that steps in after 5 minutes off task."
+        }
+      ],
+      "after": []
+    },
+    "built_myself": {
+      "items": [
+        "A Windows desktop app in Electron, with plain HTML, CSS and JavaScript.",
+        "A PowerShell script that checks which app I am in every 2.5 seconds.",
+        "Everything stays on my laptop. There are no accounts.",
+        "64 tests in Jest.",
+        "[ADD: animation and state details, e.g. how her moods change]",
+        "<a href=\"https://github.com/wilddflower/mochi\" target=\"_blank\" rel=\"noopener\">The code is on GitHub</a>."
+      ],
+      "figs": []
+    },
+    "result": {
+      "label": "what i learned and what i'd test next",
+      "nums": [],
+      "text": [
+        "[ADD: do you still use it, and has it changed how you work]",
+        "[ADD: what you learned]",
+        "[ADD: what you would test next]"
+      ]
+    },
+    "heads": {
+      "problem": "Website blockers are easy to switch off.",
+      "explorations": "I drew her first, then built the app around her.",
+      "built": "What I built in code.",
+      "decisions_label": "Design decisions"
+    },
+    "notes": [
+      "[ADD: timeline, e.g. Dec 2025 – Apr 2026. It shows at the top of the page once it is more than a year]"
+    ],
+    "tint": "#dcedec",
+    "short": true,
+    "pictures": false,
+    "code": "https://github.com/wilddflower/mochi",
+    "lines": [
+      "Website blockers are easy to switch off.",
+      "I wanted one built around my own study and work habits, with no loopholes for me to find. When I work, Mochi is happy and cheers me on. When I drift, she gets sad, then angry, and after 5 minutes a full-screen blocker steps in.",
+      "If I try to end a session early, I have to get past her first two excuses."
+    ],
+    "more": [],
+    "motion": "mochi",
+    "video": {
+      "file": "mochi-demo.mp4",
+      "still": "mochi-demo.jpg",
+      "color": "#f2b5b0",
+      "tag": "demo",
+      "alt": "Mochi, a pixel bunny, opens her pop-up. I add the task write essay intro, start working, tick it off and take a break"
+    },
+    "bullets": [
+      "I wanted one built around my own study and work habits, with no loopholes for me to find.",
+      "When I work, Mochi is happy and cheers me on. When I drift, she gets sad, then angry, and after 5 minutes a full-screen blocker steps in.",
+      "If I try to end a session early, I have to get past her first two excuses."
+    ]
+  }
+]

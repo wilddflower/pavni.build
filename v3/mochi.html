@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Mochi · pavni labade</title>
+    <link rel="stylesheet" href="site.css?v=158" />
+  </head>
+  <body>
+    <a class="skip" href="#content">skip to content</a>
+
+    <header class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="me" href="index.html" aria-label="Home"
+          ><canvas class="flower" aria-hidden="true"></canvas
+        ></a>
+        <div class="nav-r">
+          <ul>
+            <li><a href="index.html#work" aria-current="true">works</a></li>
+            <li><a href="about.html">about</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <span id="content"></span>
+    <main class="cs flat">
+<div class="cs-side"><div class="cs-title"><p class="back"><a href="index.html#work">← works</a> · project</p><h1>Mochi</h1><p class="sum">A pixel productivity bunny who lives on my taskbar and gets upset when I am off task.</p></div><dl class="cs-meta"><div><dt>role</dt><dd>Designer &amp; Developer</dd></div><div class="n"><dt>team</dt><dd><mark>[ADD: solo?]</mark></dd></div><div class="n"><dt>tools</dt><dd><mark>[ADD: what you drew Mochi in]</mark></dd></div><div><dt>built with</dt><dd>Electron, HTML, CSS, JavaScript, PowerShell, Jest</dd></div><div><dt>code</dt><dd><a href="https://github.com/wilddflower/mochi" target="_blank" rel="noopener">github.com/wilddflower/mochi</a></dd></div></dl><p class="n"><mark>[ADD: timeline, e.g. Dec 2025 – Apr 2026. It shows at the top of the page once it is more than a year]</mark></p></div>
+<article class="cs-body">
+<div class="lead vid"><div class="vid-top"><p class="tag">demo</p><button class="mo-pause" type="button">pause</button></div><div class="pic"><video src="../assets/works/mochi-demo.mp4" data-still="../assets/works/mochi-demo.jpg" width="1920" height="1080" style="background:#f2b5b0" muted loop playsinline preload="metadata" aria-label="Mochi, a pixel bunny, opens her pop-up. I add the task write essay intro, start working, tick it off and take a break"></video></div></div><section id="about"><div class="claim"><h2 class="big">Website blockers are easy to switch off.</h2><ul class="plain big"><li>I wanted one built around my own study and work habits, with no loopholes for me to find.</li><li>When I work, Mochi is happy and cheers me on. When I drift, she gets sad, then angry, and after 5 minutes a full-screen blocker steps in.</li><li>If I try to end a session early, I have to get past her first two excuses.</li></ul></div><figure class="walk"><p class="tag">how it works</p><div class="mo" data-mo="mochi"></div></figure></section>
+<div class="cs-end">
+<p class="cs-hi">want the longer story? <a href="mailto:pavnilabade07@gmail.com">say hi</a></p>
+<p class="cs-next"><span>next</span><a href="brainychamps.html" style="--tone: #5a55d6">chess business →</a></p>
+</div>
+</article>
+</main>
+<script>
+/* ?notes on the address shows the notes for pavni. the list in the sidebar marks the section you are reading */
+if (new URLSearchParams(location.search).has("notes")) document.documentElement.classList.add("notes");
+(() => { const links = [...document.querySelectorAll(".cs-toc a[href^='#']")];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }), { rootMargin: "-20% 0px -65% 0px" });
+  document.querySelectorAll(".cs-body section").forEach(s => io.observe(s)); })();
+</script>
+<script>
+/* the video plays only while it is on screen, until you pause it. with motion turned off (or ?still on the address) it waits on its still picture until you press play */
+(() => { const v = document.querySelector(".vid video"), b = document.querySelector(".vid .mo-pause"); let seen = false, paused = false;
+  const wait = () => { paused = true; if (!v.currentTime) v.poster = v.dataset.still; b.textContent = "play"; };
+  const sync = () => { b.textContent = paused ? "play" : "pause"; if (paused || !seen) v.pause(); else v.play().catch(e => { if (e.name === "NotAllowedError") wait(); }); };   // a phone on low power can refuse to autoplay
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).has("still")) wait();
+  b.addEventListener("click", () => { paused = !paused; sync(); });
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: .25 }).observe(v); })();
+</script>
+                <script src="motion.js?v=158"></script>
+<script src="fun.js?v=158"></script>
+    <script src="edit.js?v=158"></script>
+  </body>
+</html>
