@@ -1,0 +1,539 @@
+/* local preview of the home and about pages.
+   two voices: Inter Tight in near-black for text (names, headlines, paragraphs), Commit Mono for every short grey label and section header.
+   one scale: 13 meta · 15 small · 18 body · 34 about lead, plus the name */
+/* both fonts are hosted here in fonts/ (latin, 400 and 500), so no page waits on another site */
+@font-face { font-family: "Inter Tight"; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/inter-tight-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/inter-tight-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Commit Mono"; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/commit-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Commit Mono"; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/commit-mono-latin-500-normal.woff2) format("woff2"); }
+:root { --ink: #121212; --text: #4a4a4a; --mute: #6b6b6b; --slot: #ececec; --green: #456650; --line: #e3e3e3; --tint: #f1f5f2; --hover: #b5c4ba;
+  --soft: #f6f6f6; --rule: #c9c9c9; --select: #d5e3d8; --sky: #149fe3; --on-ink: #bdbdbd; --on-grass: #e3efe0;   /* soft: quiet panels. rule: underlines at rest. on-ink / on-grass: small text over the dark block and over the meadow */
+  --meta: 13px; --small: 15px; --body: 18px; --gap: 56px;
+  --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "Commit Mono", ui-monospace, "SF Mono", Consolas, monospace; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: #fff; color-scheme: light; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; color: var(--ink); font-family: var(--sans); font-size: var(--body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--select); color: var(--ink); }
+a { color: inherit; text-decoration: none; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+/* links: never underlined. a link in the words, or a name that links, gets the green square of the nav links behind it on hover, and ink while pressed. the padding and the matching negative margin give the square room without moving the words */
+.ab-top p a, .ab .job p a, .job h3 a, .who b a, .jobs a b, .more-head .see, .bush-note a { padding: 1px 4px; margin-inline: -4px; transition: background-color .1s ease-out, color .1s ease-out; }
+.ab-top p a, .ab .job p a, .bush-note a { padding-inline: 2px; margin-inline: -2px; }   /* inside a sentence the square reaches only half as far, so it never swallows the space before the link */
+.ab-top p a:hover, .ab .job p a:hover, .job h3 a:hover, .who b a:hover, .jobs a:hover b, .more-head .see:hover, .bush-note a:hover { background: var(--tone, var(--green)); color: #fff; }   /* --tone: a link can carry its own colour (a logo's, a project's) in its style attribute; without one the square is the site's green */
+.ab-top p a:active, .ab .job p a:active, .job h3 a:active, .who b a:active, .jobs a:active b, .more-head .see:active, .bush-note a:active { background: var(--ink); color: #fff; }
+/* first thing a keyboard reaches: jumps past the nav. off screen until it has focus */
+.skip { position: absolute; left: 16px; top: -64px; z-index: 20; padding: 8px 12px; border-radius: 6px; background: #fff; color: var(--ink); font-family: var(--mono); font-size: 14px; line-height: 24px; }
+.skip:focus { top: 16px; }
+#content { scroll-margin-top: 16px; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+.wrap { max-width: 1440px; margin: 0 auto; padding-inline: 80px; }
+.rule { height: 1px; background: var(--line); border: 0; margin: 0; }
+.nb { white-space: nowrap; }
+
+/* the mono voice: one style for every label, note and section header */
+.label, h2, .nav ul a, .jobs dt, .jobs span, .sec-head p, .cap span, .x-head h3, .x-head span, .com li, .photos figcaption, .foot, .bush-note {
+  font-family: var(--mono); font-size: var(--meta); line-height: 20px; letter-spacing: -0.015em; font-weight: 400; color: var(--mute); }
+h2 { font-size: var(--small); line-height: 24px; font-weight: 500; color: var(--ink); }
+
+/* small drawn arrows, so they look the same in every font */
+.out::after, .go::after { content: ""; display: inline-block; width: .6em; height: .6em; margin-left: .4em; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.out::after { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 9.5l7-7M4 2.5h5.5V8' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* navigation: a flower that blooms, then two links */
+.nav { height: 103px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.nav .me { display: block; line-height: 0; padding: 6px 6px 6px 0; background: none; border: 0; cursor: pointer; }
+.nav .me canvas, .bush canvas, #pad { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.nav-r { display: flex; align-items: center; gap: 24px; }
+.nav ul { display: flex; gap: 20px; align-items: center; }
+/* everything you can press behaves like the cursor: a small solid square in the site's green. pointing at a link fills it in dark with white words, pressing takes it darker still,
+   and the page you are on is marked by a small green square in front of its name */
+.nav ul a { display: block; padding: 2px 6px; color: var(--ink); font-size: var(--small); white-space: nowrap; transition: background-color .1s ease-out, color .1s ease-out; }   /* nowrap: the small square for the page you are on never drops onto its own line */
+.nav ul a:hover { background: var(--green); color: #fff; text-decoration: none; }
+.nav ul a:active, .roll-ctl button:not(:disabled):active { background: var(--ink); color: #fff; }
+.nav ul:not(.icos) a[aria-current]::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; vertical-align: 2px; background: var(--green); }
+.nav ul:not(.icos) a[aria-current]:hover::before { background: #fff; }
+/* the socials are no longer in the bar at the top (her ask, 2026-12): they live only on the about page, under "open to internships" (styles there) */
+
+/* little speech labels that pop up over the pixel scenes */
+.say { position: absolute; z-index: 2; transform: translate(-50%, -100%); padding: 3px 8px; background: var(--ink); color: #fff; font-family: var(--mono); font-size: 12px; line-height: 18px; white-space: nowrap; pointer-events: none; animation: say 2.7s ease-out forwards; }
+@keyframes say { 0% { opacity: 0; margin-top: 6px; } 8%, 80% { opacity: 1; margin-top: 0; } 100% { opacity: 0; margin-top: -4px; } }
+@media (prefers-reduced-motion: reduce) { .say { animation: none; } }
+
+/* home: the name, its line and the two jobs on the left, centred against the pixel scene on the right */
+.hero { display: grid; grid-template-columns: minmax(0, 560fr) minmax(0, 640fr); gap: 48px; align-items: center; padding-block: 56px 104px; }
+.hero h1 { font-size: clamp(54px, 7.2vw, 104px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; margin-left: -0.045em; white-space: nowrap; }
+.hero-words { width: fit-content; }   /* as wide as the name, so the line under it can be measured against it */
+.hero .is { font-size: 20px; line-height: 30px; margin-top: 20px; contain: inline-size; text-align: center; }   /* contain: the line does not widen the block, so it runs as wide as the name, wraps there, and both lines sit centred under the name */
+.jobs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 40px; margin-top: 36px; }   /* centred under the name, like the line above it */
+.jobs li, .jobs a { display: flex; align-items: center; gap: 10px; }
+.jobs span { font-size: 14px; line-height: 24px; }
+.jobs a { font-size: 16px; line-height: 24px; }
+.jobs img { display: block; width: 20px; height: 20px; border-radius: 5px; }
+.jobs b { font-weight: 500; }
+.jobs a.out::after { margin-left: 0; }
+.scene canvas { display: block; width: 100%; aspect-ratio: 16 / 9; image-rendering: pixelated; image-rendering: crisp-edges; background: var(--sky); touch-action: pan-y; }
+
+/* work: her layout from Paper (Home v2 B). the case study big on the left, the two projects stacked on the right at half its height each.
+   every tile is a still picture until you point at it, then its walkthrough plays (motion.js, data-play="hover").
+   with a mouse the name rides on the cursor's pill, so nothing sits under the pictures; on a touch screen or a narrow window the names sit under them */
+.sec { padding-block: var(--gap); }
+main > .sec:last-child { padding-bottom: 56px; }   /* the meadow follows straight on, so the last section does not leave its full gap above it */
+#work { padding-top: 0; scroll-margin-top: 16px; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+.sec-head h2 { font-family: var(--mono); font-size: 14px; line-height: 24px; font-weight: 400; color: var(--mute); }
+.sec-head p { font-size: 14px; line-height: 24px; }
+.feat { display: grid; grid-template-columns: minmax(0, 712fr) minmax(0, 552fr); grid-template-rows: 1fr 1fr; gap: 10px 16px; }
+.feat .tile { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.feat .big { grid-row: 1 / 3; }
+.feat .pic { position: relative; flex: 1; min-height: 0; overflow: hidden; border: 1px solid var(--line); background: #f1f5f2; }
+.feat .big .pic { flex: none; aspect-ratio: 16 / 10; }   /* the big tile sets the height of the whole layout */
+.feat .pic.still { display: grid; place-items: center; padding: 20px; }   /* a screenshot sits whole in a window on the soft green, like the walkthroughs */
+.feat .pic.still img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 1px 2px rgba(18, 18, 18, .04), 0 18px 40px -18px rgba(38, 53, 46, .32); }
+.feat .pic video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* a video tile: the video is as tall as the tile and centred, so nothing in it is cut off. in a wide tile its own colour carries on to both sides, and its edges fade into it */
+.feat .pic.vid { background: #f2b5b0; }
+.feat .pic.vid video { position: absolute; left: 50%; top: 0; width: auto; max-width: none; translate: -50% 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+/* a walkthrough is laid out bigger than its tile and shrunk to fit (motion.js sets --z from the tile's size), so the whole little app shows, like a screen recording */
+.feat .pic .mo { position: absolute; left: 0; top: 0; width: calc(100% / var(--z, .5)); height: calc(100% / var(--z, .5)); transform: scale(var(--z, .5)); transform-origin: 0 0; }
+/* the name and line. with a mouse they are only read out by screen readers (the cursor's pill shows them) */
+.feat .tile-cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.feat .nm { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.feat .nm b { font-size: 22px; line-height: 30px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+.feat .nm i, .feat .ln { font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; font-style: normal; color: var(--mute); }
+.feat .nm i { flex: none; }
+.feat .nm i::after { content: " →"; }
+/* a touch screen (no cursor to carry the name) or a narrow window: the big tile across the top, the two projects side by side under it, each name under its picture */
+@media (max-width: 1100px), (hover: none) {
+  .feat { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 40px 16px; }
+  .feat .big { grid-row: auto; grid-column: 1 / 3; }
+  .feat .pic { flex: none; aspect-ratio: 16 / 10; }
+  .feat .tile-cap { position: static; display: flex; flex-direction: column; gap: 2px; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; padding-top: 12px; }
+}
+@media (max-width: 760px) { .feat { grid-template-columns: minmax(0, 1fr); } .feat .big { grid-column: auto; } }   /* phones: one under another */
+
+/* graphics and other things: a row of small pictures, each with its year as a small tag in the top right corner and a caption under it */
+#more { padding-top: 48px; }   /* with the work section's 56px below it, 104px of space: the same as between the hero and "work" */
+.more-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.more-head h2 { font-family: var(--sans); font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0; color: var(--ink); }
+.more-head p, .more p, .more .slot span { font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; color: var(--mute); }
+.more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.more img, .more .slot { display: block; width: 100%; height: auto; aspect-ratio: 308 / 200; object-fit: cover; border: 1px solid var(--line); border-radius: 0; }
+.more .slot { display: grid; place-content: center; justify-items: center; padding: 12px; background: var(--slot); font-size: 16px; line-height: 24px; font-weight: 500; text-align: center; }
+.more .slot span { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.more p { margin-top: 8px; }
+.more .yr { position: absolute; top: 0; right: 0; z-index: 1; padding: 2px 8px; background: #fff; border: 1px solid var(--line); font-family: var(--mono); font-size: 12px; line-height: 20px; letter-spacing: -0.015em; color: var(--mute); }
+.more-head .see { margin-left: auto; font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; color: var(--ink); }
+/* the tiles are glossy: a soft light across the top, and a shine that sweeps over the one you point at */
+.more .tile { position: relative; overflow: hidden; display: block; }
+.more .tile::before, .more .tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.more .tile::before { background: linear-gradient(to bottom, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 46%); }
+.more .tile::after { background: linear-gradient(115deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .7) 50%, rgba(255, 255, 255, 0) 62%); translate: -100% 0; }
+.more .tile:hover::after { translate: 100% 0; transition: translate .7s cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .more .tile::after { display: none; } }
+
+/* "how it works" in motion (motion.js): a walkthrough that plays on its own, with its steps and a pause link along the bottom.
+   it lays itself out by the width of its own box, so the same one fits the home page, a project page and a phone */
+.mo { display: grid; grid-template-rows: 1fr auto; container-type: inline-size; background: #fff; font-family: var(--sans); color: var(--ink); text-align: left; }
+/* the stage is a soft green desk, and each walkthrough plays inside a small app window that floats on it */
+.mo-stage { position: relative; overflow: hidden; display: grid; padding: 14px; background: #f1f5f2; }
+.mo-win { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px rgba(18, 18, 18, .04), 0 18px 40px -18px rgba(38, 53, 46, .32); }
+.mo-top { display: flex; align-items: center; gap: 5px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.mo-top i { width: 6px; height: 6px; background: var(--line); }
+.mo-top span { margin-left: 8px; }
+/* the pointer that does the clicking: the same small dark square as the site's own cursor. it glides to what it presses and leaves a ring where it clicks */
+.mo-cur { position: absolute; left: 0; top: 0; z-index: 5; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--ink); box-shadow: 0 0 0 1.5px #fff; opacity: 0; pointer-events: none; transition: transform .7s cubic-bezier(.45, 0, .15, 1), opacity .25s ease-out; }
+.mo-cur.in { opacity: 1; }
+.mo-cur::after { content: ""; position: absolute; inset: -1px; border: 1.5px solid var(--ink); opacity: 0; }
+.mo-cur.tap::after { animation: mo-tap .45s ease-out; }
+@keyframes mo-tap { 0% { opacity: .7; transform: none; } 100% { opacity: 0; transform: scale(3.4); } }
+.mo-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 20px; border-top: 1px solid var(--line); background: #fff; position: relative; }
+.mo-bar::before { content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: var(--green); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }   /* fills as the steps go by */
+.mo-steps { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; list-style: none; }
+.mo-steps li, .mo-pause, .mo-top span, .f-chip, .f-hint, .f-score small, .m-say, .m-block span, .m-vid span { font-family: var(--mono); font-size: 13px; line-height: 20px; letter-spacing: -0.015em; color: var(--mute); }
+.mo-top span { font-size: 12px; line-height: 16px; }
+.mo-steps li { transition: color .3s ease-out; }
+.mo-steps li.on { color: var(--ink); }
+.mo-pause { flex: none; color: var(--ink); background: none; border: 0; padding: 12px 0; margin-block: -12px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+/* filo: posts arrive, each is read and scored, the best one opens, its reply is written, and the pointer copies it */
+.mo-stage.filo { --filo: #e8502f; --filo-soft: #fde6df; }
+.f-body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 0; }
+.f-feed { margin: 0; padding: 0; list-style: none; }
+.f-feed li { position: relative; overflow: hidden; display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-bottom: 1px solid var(--line); border-left: 2px solid transparent; font-size: 13px; line-height: 19px; opacity: 0; transform: translateY(10px); transition: opacity .45s ease-out, transform .55s cubic-bezier(.2, .9, .2, 1), border-color .3s, background-color .3s, color .3s; }
+.f-feed li.in { opacity: 1; transform: none; }
+.f-feed li.f-skip { color: var(--mute); }
+.f-feed li.pick { border-left-color: var(--filo); background: var(--soft); }
+.f-feed li::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, rgba(232, 80, 47, 0), rgba(232, 80, 47, .14), rgba(232, 80, 47, 0)); transform: translateX(-110%); pointer-events: none; }   /* a band of light that passes over a post while it is being read */
+.f-feed li.scan::after { animation: f-scan .7s cubic-bezier(.4, 0, .2, 1); }
+@keyframes f-scan { to { transform: translateX(260%); } }
+.f-av { flex: none; width: 18px; height: 18px; margin-top: 1px; background: var(--line); }
+.f-feed li:nth-child(2) .f-av { background: #c9d6ce; } .f-feed li:nth-child(3) .f-av { background: #d8d2c6; }
+.f-tx { flex: 1; min-width: 0; }
+.f-chip { flex: none; min-width: 22px; text-align: center; line-height: 19px; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .3s, color .3s, background-color .3s; }
+.f-chip.in { opacity: 1; } .pick .f-chip { color: #fff; background: var(--filo); }
+.f-card { padding: 14px; display: grid; align-content: start; gap: 10px; min-width: 0; opacity: 0; transform: translateX(14px); transition: opacity .45s ease-out, transform .55s cubic-bezier(.2, .9, .2, 1); }
+.f-card.in { opacity: 1; transform: none; }
+.f-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.f-post { font-size: 15px; line-height: 22px; text-wrap: pretty; }
+.f-post em { font-style: normal; background: linear-gradient(var(--filo-soft), var(--filo-soft)) no-repeat 0 60% / 0% 80%; color: inherit; border-radius: 3px; padding: 0 2px; transition: background-size .7s cubic-bezier(.2, .8, .2, 1); }
+.f-post em + em, .f-post em:last-child { transition-delay: .25s; }
+.f-card.lit .f-post em { background-size: 100% 80%; }
+.f-score { flex: none; font-size: 34px; line-height: 34px; font-weight: 500; letter-spacing: -0.03em; color: var(--filo); font-variant-numeric: tabular-nums; }
+.f-score b { font-weight: inherit; } .f-score small { font-weight: 400; }
+.f-hint { opacity: 0; transform: translateY(4px); transition: opacity .4s, transform .4s; } .f-card.lit .f-hint { opacity: 1; transform: none; transition-delay: .35s; }
+.f-draft { display: grid; font-size: 13px; line-height: 20px; background: var(--soft); border-radius: 6px; padding: 10px 12px; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .45s cubic-bezier(.2, .9, .2, 1); }
+.f-draft.in { opacity: 1; transform: none; }
+.f-draft span { grid-area: 1 / 1; } .f-ghost { visibility: hidden; }
+.f-draft.typing .f-live::after { content: ""; display: inline-block; width: 1.5px; height: 14px; background: var(--filo); margin-left: 2px; vertical-align: -2px; animation: f-caret .8s steps(1) infinite; }
+@keyframes f-caret { 50% { opacity: 0; } }
+.f-foot { display: flex; justify-content: flex-end; opacity: 0; transition: opacity .3s; } .f-foot.in { opacity: 1; }
+.f-copy { font-size: 13px; line-height: 20px; font-weight: 500; color: #fff; background: var(--ink); border-radius: 0; padding: 5px 14px; transition: transform .15s cubic-bezier(.2, .8, .2, 1), background-color .2s; }
+.f-copy.press { transform: scale(.94); } .f-copy.done { background: var(--green); }
+@container (min-width: 520px) {
+  .f-body { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); align-content: stretch; }
+  .f-feed { border-right: 1px solid var(--line); }
+}
+@container (min-width: 760px) {
+  .mo-stage { padding: 24px 28px; }
+  .f-feed li { padding: 14px 16px; font-size: 14px; line-height: 21px; } .f-chip { line-height: 21px; }
+  .f-card { padding: 22px 24px; gap: 14px; } .f-post { font-size: 18px; line-height: 27px; } .f-score { font-size: 44px; line-height: 44px; } .f-draft { font-size: 15px; line-height: 23px; padding: 13px 16px; }
+}
+/* mochi: a small desktop. a window to work in, a taskbar along the bottom, and mochi sitting on the taskbar. one sprite sheet holds her five moods; the mood changes by moving the sheet, with a small squash so it reads as her reacting */
+.mo-stage.mochi { grid-template-rows: minmax(0, 1fr) auto; min-height: 300px; padding: 0; }
+.m-win { margin: 14px 96px 14px 14px; }
+.m-view { position: relative; min-height: 0; }
+.m-doc { display: grid; align-content: start; gap: 9px; padding: 16px; }
+.m-doc b, .m-doc i { display: block; height: 7px; background: var(--line); transform-origin: 0 50%; transform: scaleX(0); }
+.m-doc b { height: 11px; width: 46%; background: #c5cdc8; margin-bottom: 4px; }
+.m-doc i:nth-of-type(1) { width: 92%; } .m-doc i:nth-of-type(2) { width: 84%; } .m-doc i:nth-of-type(3) { width: 96%; } .m-doc i:nth-of-type(4) { width: 61%; } .m-doc i:nth-of-type(5) { width: 88%; } .m-doc i:nth-of-type(6) { width: 40%; }
+.m-doc.typing b, .m-doc.typing i { transform: none; transition: transform .5s linear; transition-delay: calc(var(--i) * .36s); }   /* the lines write themselves one after another */
+.m-doc.full b, .m-doc.full i { transform: none; }
+.m-vid { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) 30%; gap: 12px; padding: 14px; background: #fff; opacity: 0; transform: translateY(8px); visibility: hidden; transition: opacity .35s ease-out, transform .45s cubic-bezier(.2, .9, .2, 1), visibility 0s .45s; }
+.off .m-vid { opacity: 1; transform: none; visibility: visible; transition: opacity .35s ease-out, transform .45s cubic-bezier(.2, .9, .2, 1); }
+.m-play { position: relative; background: #1d2421; display: grid; place-items: center; min-height: 0; }
+.m-play::before { content: ""; border: 9px solid transparent; border-left: 15px solid #fff; margin-left: 9px; }
+.m-play::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #e8502f; transform-origin: 0 50%; transform: scaleX(0); }
+.off .m-play::after { transform: scaleX(.8); transition: transform 5s linear; }
+.m-vid ul { display: grid; align-content: start; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.m-vid li { aspect-ratio: 16 / 9; background: var(--soft); }
+.m-task { position: relative; display: flex; align-items: center; gap: 8px; padding: 9px 96px 9px 14px; background: #fff; border-top: 1px solid var(--line); }
+.m-app { flex: none; width: 14px; height: 14px; background: var(--line); transition: background-color .3s; }
+.m-app.a { background: var(--green); } .off .m-app.a { background: var(--line); } .off .m-app.b { background: #e8502f; }
+.m-say { margin: 0 0 0 6px; min-width: 0; } .m-say b { font-weight: 400; color: var(--ink); }
+.m-line { position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: #e8502f; transform: scaleX(0); transform-origin: 0 50%; }   /* how long she has been off task */
+.off .m-line { transform: scaleX(1); transition: transform 5s linear; }
+.m-bun { aspect-ratio: 170 / 226; background: url(../assets/works/mochi-line.webp) calc(var(--x, 0) / 678 * 100%) 0 / calc(848 / 170 * 100%) 100% no-repeat; image-rendering: pixelated; image-rendering: crisp-edges; transform-origin: 50% 100%; animation: m-bob 2.4s steps(2, jump-none) infinite; }
+.m-task .m-bun { position: absolute; right: 18px; bottom: calc(100% - 3px); width: 64px; }   /* she sits on the top edge of the taskbar */
+.m-bun.react { animation: m-squash .28s cubic-bezier(.2, .8, .2, 1); }
+@keyframes m-bob { 50% { transform: translateY(-3px); } }
+@keyframes m-squash { 0% { transform: scale(1.08, .88); } 60% { transform: scale(.97, 1.04); } 100% { transform: none; } }
+.m-block { position: absolute; inset: 0; z-index: 3; background: var(--ink); color: #fff; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 20px; text-align: center; transform: translateY(101%); visibility: hidden; transition: transform .55s cubic-bezier(.2, .9, .2, 1), visibility 0s .55s; }
+.blocked .m-block { transform: none; visibility: visible; transition: transform .55s cubic-bezier(.2, .9, .2, 1); }
+.m-block .m-bun { width: 84px; --x: 504; margin-bottom: 4px; }
+.m-block p { font-size: 28px; line-height: 36px; font-weight: 500; letter-spacing: -0.02em; }
+.m-block > * { opacity: 0; transform: translateY(8px); transition: opacity .4s ease-out, transform .5s cubic-bezier(.2, .9, .2, 1); }
+.blocked .m-block > * { opacity: 1; transform: none; transition-delay: .3s; } .blocked .m-block > p { transition-delay: .4s; } .blocked .m-block > span { transition-delay: .5s; }
+.m-block span { color: var(--on-ink); }
+@container (min-width: 760px) { .m-win { margin: 24px 132px 24px 28px; } .m-task { padding: 11px 132px 11px 28px; } .m-task .m-bun { right: 36px; width: 76px; } .m-doc { padding: 22px 24px; gap: 11px; } .m-vid { padding: 20px; } }
+@media (prefers-reduced-motion: reduce) { .mo *, .mo *::after { transition: none !important; animation: none !important; } }
+
+/* the last thing on the page: a meadow that runs edge to edge, half a screen tall, and rises into place as you reach it. the footer line rides on the dark grass */
+.bush { --pull: calc(min(150px, 17vh) + var(--pad, 0px)); position: relative; margin-top: calc(48px - var(--pull)); padding-top: calc(var(--pull) - 20px); overflow: hidden; }   /* --pull: how far the meadow comes up around the line above it. the section itself starts where the meadow's top is, so the tops of the bushes are never cut off */
+.plot { position: relative; will-change: transform; margin-top: calc(0px - var(--pull)); }   /* the meadow comes up around the line above it, so its edges flank the words and the page runs into it */
+.bush canvas { width: 100%; cursor: pointer; touch-action: manipulation; will-change: transform; }
+.bush-note a { color: var(--ink); }
+.bush-note { position: relative; top: calc(var(--crest, calc(var(--pull) + 28px)) - var(--pull) - 28px); z-index: 1; pointer-events: none; text-align: center; margin-bottom: 8px; padding-inline: 24px; text-wrap: balance; }   /* sits in the open sky of the dip, always a little above the grass (--crest, set by fun.js, is how far down the grass starts in the middle); only its links take clicks, so the bushes beside it still do */
+.bush-note a, .bush-note button { pointer-events: auto; }
+@media (max-width: 700px) { .bush { --pull: calc(44px + var(--pad, 0px)); } }   /* --pad is set by fun.js: the empty rows it leaves above the meadow for the bush tops */
+.bush canvas:focus-visible { outline: 2px solid var(--green); outline-offset: -4px; }
+.bush-note button, dialog button { font: inherit; letter-spacing: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.bush .foot { position: absolute; left: 0; right: 0; bottom: 0; border: 0; padding: 0 80px 12px; color: var(--on-grass); pointer-events: none; }
+.bush .foot a, .bush .foot button { color: var(--ink); pointer-events: auto; }
+dialog { border: 1px solid var(--line); padding: 20px; background: #fff; color: var(--ink); font-family: var(--mono); font-size: var(--meta); box-shadow: 0 24px 60px -20px rgba(38, 53, 46, .35); }
+dialog::backdrop { background: transparent; }   /* nothing dims: the meadow stays in view while you draw */
+/* the drawing sheet: a low panel along the bottom of the screen, the board on the left and the tools beside it */
+#draw { position: fixed; inset: auto 0 0 0; margin: 0 auto; width: min(100%, 480px); max-width: none; max-height: none; border-width: 1px 1px 0; padding: 16px; box-shadow: 0 -16px 40px -24px rgba(38, 53, 46, .4); }
+#draw[open] { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (prefers-reduced-motion: no-preference) { #draw[open] { animation: sheet .25s cubic-bezier(.2, .8, .2, 1); } }
+@keyframes sheet { from { transform: translateY(100%); } }
+#pad { width: 176px; height: 176px; cursor: crosshair; touch-action: none; background: conic-gradient(var(--tint) 25%, #fff 0 50%, var(--tint) 0 75%, #fff 0) 0 0 / 22px 22px; outline: 1px solid var(--line); }
+#draw .label { margin-bottom: 12px; }
+#draw .row { justify-content: flex-start; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; }
+#pad-plant { background: var(--green); color: #fff; padding: 6px 14px; text-decoration: none; }
+#inks { display: flex; flex-wrap: wrap; gap: 6px; max-width: 140px; }
+#inks button { width: 22px; height: 22px; outline: 1px solid var(--line); text-decoration: none; line-height: 1; }
+#inks button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+dialog .row { display: flex; gap: 18px; justify-content: flex-end; margin-top: 16px; }
+.foot { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 18px 40px; border-top: 1px solid var(--line); }
+.foot a, .foot button { color: var(--ink); }
+.foot button { font: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.foot a:hover, .foot button:hover, .links a:hover { text-decoration: underline; }
+.foot.plain { border-top: 0; padding-top: 40px; }
+/* the social links, at the bottom of every page: a row of outline icons in the bottom right corner */
+.foot.social { justify-content: flex-end; border-top: 0; margin-inline: auto; padding: 0 80px 32px; }
+.foot.social .icos { margin-right: -10px; }   /* each icon has 10px of air round its drawing; this puts the last drawing, not its air, on the content's right edge */
+.bush .foot.social { padding-bottom: 6px; justify-content: center; }   /* in the meadow the icons sit in the middle of the dark strip, clear of the bushes at the edges */
+.bush .foot.social .icos { margin-right: 0; }
+.ab-end { padding: 40px 24px 48px; text-align: center; font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; color: var(--mute); }   /* the last line on the about page */
+.foot.ab-foot { max-width: 1440px; padding-inline: 80px; }   /* the same right edge as the about page's column */
+.foot.cs-foot { max-width: 1320px; padding-inline: 40px; }   /* and as a project page's column */
+@media (max-width: 1100px) { .foot.social, .bush .foot.social { padding-inline: 24px; } }
+.foot .icos { display: flex; gap: 4px; }
+.foot .icos a { display: grid; place-items: center; width: 40px; height: 44px; color: var(--ink); transition: transform .2s ease-out; }
+.foot .icos a:hover { transform: translateY(-2px); text-decoration: none; }
+.bush .foot .icos a { color: var(--ink); }
+.bush.band .foot a, .bush.band .foot .icos a { color: #fff; }   /* white icons when the meadow has its dark strip along the bottom */
+@media (prefers-reduced-motion: reduce) { .foot .icos a { transition: none; } .foot .icos a:hover { transform: none; } }
+
+/* about: a portrait beside the introduction, then rows with a small label on the left and the content on the right */
+.ab { max-width: 1440px; margin: 0 auto; padding: 40px 80px 0; }   /* nothing under the camera roll: the bees and butterflies fly right below the photos */
+.ab .n, .ab mark { display: none; }
+.notes .ab .n { display: block; } .notes .ab mark { display: inline; background: none; color: var(--green); font-family: var(--mono); font-size: 14px; }
+.ab-top, .ab-row { display: grid; grid-template-columns: 368px minmax(0, 1fr); align-items: start; }
+.ab .portrait { display: grid; place-content: center; width: 328px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0; padding: 12px; background: var(--slot); font-family: var(--mono); font-size: 14px; color: var(--mute); text-align: center; }   /* a grey place for the photo until she picks one; the same rule fits an <img> */
+.ab img.portrait { display: block; padding: 0; background: none; }
+.ab-top > div.pwrap { position: relative; flex: none; line-height: 0; text-align: left; }   /* the portrait, with three bugs that sit on its edge and move only their wings */
+.pwrap canvas { position: absolute; inset: -28px; width: calc(100% + 56px); height: calc(100% + 56px); pointer-events: none; image-rendering: pixelated; image-rendering: crisp-edges; }
+.ab h1 { font-size: 28px; line-height: 36px; font-weight: 400; letter-spacing: -0.02em; max-width: 20em; text-wrap: balance; }   /* the first line is the page's heading, one clear step above the paragraphs, as on the reference about pages */
+.ab-top .in { white-space: nowrap; }
+.ab-top .in img { display: inline-block; width: 20px; height: 20px; margin-right: 6px; border-radius: 5px; vertical-align: -4px; }   /* a small logo in front of a name in the text */
+.ab-top .fold { white-space: nowrap; }   /* communities / projects: the word and a small folder after it, both part of one link to that part of the site */
+.ab-top .fold svg { display: inline-block; width: .9em; height: .9em; margin-left: .2em; vertical-align: -.15em; }
+.ab-top { align-items: start; }   /* the words start level with the top of the portrait */
+.ab-top { grid-template-rows: auto 1fr; }   /* row one is the portrait, row two the line and socials under it; the words span both, and any extra height goes to row two so they stay snug under the photo */
+.ab-top > div:not(.pwrap, .ab-contact) { grid-column: 2; grid-row: 1 / 3; }
+@media (min-width: 1101px) { .ab-top > div.pwrap { width: 328px; } }   /* the portrait fills the label column and the words start on the same line as everything in the rows below, so the whole page shares two edges with the bar at the top */
+.ab-top p { max-width: 46em; margin-top: 16px; font-size: 16px; line-height: 26px; color: var(--text); text-wrap: pretty; }   /* a wide text column beside the portrait, in the softer text colour */
+.ab-top h1 + p { margin-top: 20px; }
+.ab p a { color: var(--ink); font-weight: 500; }   /* a link in the words is the same ink as the names in the rows below, a step darker than the text around it */
+/* under the portrait, centred on it: one green line saying she is open to work, then the socials */
+.ab-top > .ab-contact { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 328px; margin-top: 20px; text-align: center; }
+.ab .open, .ab-row > h2, .job .role, .job .when, .who span, .roll-ctl, .roll figcaption { font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; font-weight: 400; color: var(--mute); }
+.ab .icos { display: flex; justify-content: center; gap: 6px; }
+.ab .icos a { display: grid; place-items: center; width: 36px; height: 36px; color: var(--ink); transition: background-color .1s ease-out, color .1s ease-out; }
+.ab .icos svg { width: 20px; height: 20px; }
+/* each social fills its square with the colour people know it by when pointed at (gmail red for mail); the cursor's square takes the same colour */
+.icos a[data-ico="mail"] { --tone: #d93025; } .icos a[data-ico="in"] { --tone: #0a66c2; } .icos a[data-ico="git"] { --tone: #6e5494; } .icos a[data-ico="x"] { --tone: #121212; } .icos a[data-ico="ig"] { --tone: #d62976; }
+.ab .icos a:hover { background: var(--tone, var(--green)); color: #fff; }
+.ab .icos a:active { background: var(--ink); color: #fff; }
+.ab .open { color: var(--green); margin: 0; }
+@media (prefers-reduced-motion: reduce) { .ab .icos a { transition: none; } }
+.ab-row { padding-top: 72px; }
+/* experience: logo, name with the role beside it, the dates on the right, one line under */
+.job { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; }
+.job + .job { margin-top: 32px; }
+.job img, .who img { display: block; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; object-fit: cover; background: #fff; }   /* every logo sits in the same tile, so a wide or see-through mark lines up with the full squares */
+.job img.fit, .who img.fit { object-fit: contain; padding: 5px; }
+.ab .lg { display: block; flex: none; line-height: 0; }   /* the logo is a second way into the same link as the name beside it, so it is left out of the tab order */
+.job img { width: 40px; height: 40px; }
+.job .name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.job h3 { font-size: 18px; line-height: 28px; font-weight: 500; }
+.job p { grid-column: 2 / 4; max-width: 36em; font-size: 16px; line-height: 26px; color: var(--text); text-wrap: pretty; }
+/* community and education: logo, then name and role, set side by side so they take little room */
+.whos { display: grid; grid-template-columns: repeat(3, auto); gap: 24px 40px; }   /* three groups, one even row */
+.who { display: flex; align-items: center; gap: 12px; }
+.who img { width: 32px; height: 32px; }
+.who b { display: block; font-size: 16px; line-height: 24px; font-weight: 500; }
+.who span { display: block; }
+/* camera roll: three photos at a time. the arrows, a swipe or the arrow keys move it along */
+.ab-roll { padding-top: 96px; }
+.roll-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
+.roll-head h2 { font-family: var(--mono); font-size: 14px; line-height: 24px; font-weight: 400; color: var(--mute); }
+.roll-ctl { display: flex; align-items: center; gap: 4px; color: var(--ink); }
+.roll-ctl span { margin-right: 8px; font-variant-numeric: tabular-nums; }
+.roll-ctl button { width: 28px; height: 28px; margin-block: -2px; display: grid; place-items: center; font: inherit; color: var(--ink); background: none; border: 0; border-radius: 0; cursor: pointer; transition: background-color .1s ease-out, color .1s ease-out, opacity .15s ease-out; }
+.roll-ctl button:not(:disabled):hover { background: var(--green); color: #fff; }
+.roll-ctl button:disabled { opacity: .3; cursor: default; background: none; }
+.roll { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 32px) / 3); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.roll::-webkit-scrollbar { display: none; }
+.roll figure { scroll-snap-align: start; }
+.roll img, .roll .slot { display: block; width: 100%; height: 340px; object-fit: cover; border-radius: 0; }
+.roll .slot { display: grid; place-content: center; padding: 12px; text-align: center; background: var(--slot); font-family: var(--mono); font-size: 14px; color: var(--mute); }
+.roll figcaption { margin-top: 8px; }
+.roll:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) { .roll { scroll-behavior: smooth; } }
+
+@media (max-width: 1100px) {
+  :root { --gap: 44px; }
+  .wrap { padding-inline: 24px; }
+  .nav { height: 84px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 28px 72px; }
+  .hero h1 { font-size: clamp(46px, 16.4vw, 96px); }
+  .hero .is { font-size: 18px; line-height: 28px; margin-top: 16px; }
+  .jobs { gap: 8px 20px; margin-top: 20px; }
+  .more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .nav ul { gap: 20px; }
+  .nav-r { gap: 16px; }
+  .bush .foot { padding-inline: 24px; }
+  /* about: one column. the portrait first, then the words */
+  .ab { padding-top: 24px; padding-inline: 24px; }
+  .ab-top, .ab-row { grid-template-columns: minmax(0, 1fr); }
+  .ab-top { display: flex; flex-direction: column; }
+  .ab-top > div:not(.pwrap, .ab-contact) { display: contents; }   /* the words join the column; the portrait keeps its own box, so the bugs stay on its edges and not on her face */
+  .ab h1 { font-size: 24px; line-height: 32px; margin-top: 32px; align-self: stretch; }   /* full width, so the heading starts at the left edge like the paragraphs under it */
+  .ab .portrait { width: 100%; aspect-ratio: 5 / 6; }
+  .pwrap { order: -1; width: 100%; max-width: 420px; }
+  .pwrap canvas { inset: -16px; width: calc(100% + 32px); height: calc(100% + 32px); }
+  .ab-top h1 + p { margin-top: 16px; }   /* on a phone the portrait comes first, then all the words together */
+  .ab-top > .ab-contact { width: 100%; max-width: 420px; margin-top: 16px; }   /* on a phone too they come right after the portrait, centred under it, before the words */
+  .ab-top p { font-size: 17px; line-height: 28px; }
+  .ab-row { padding-top: 64px; }
+  .ab-row > h2 { margin-bottom: 16px; }
+  .job { grid-template-columns: 36px minmax(0, 1fr); }
+  .job img { width: 36px; height: 36px; }
+  .job .when { grid-column: 2; }
+  .job p { grid-column: 1 / 3; margin-top: 4px; font-size: 15px; line-height: 24px; }
+  .whos { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ab-roll { padding-top: 72px; }
+  .roll { grid-auto-columns: 78%; gap: 12px; }
+  .roll img, .roll .slot { height: 380px; }
+}
+@media (max-width: 760px) {
+  .sec-head p { display: none; }
+  .jobs { gap: 8px 14px; } .jobs li, .jobs a { gap: 7px; } .jobs a.out::after { display: none; }
+  .foot { flex-direction: column; gap: 0; }
+  .bush .foot { padding-bottom: 8px; }
+}
+
+/* background: plain white, as in her Paper file */
+
+/* ---- the bees and butterflies at the bottom of the about page (strip.js) ---- */
+.strip { display: block; position: relative; width: 100%; height: 96px; margin: -84px 0 0; pointer-events: none; image-rendering: pixelated; image-rendering: crisp-edges; }   /* pulled up so the bugs cross the bottom edge of the photos */
+@media (max-width: 699px) { .strip { margin-top: -60px; } }   /* the canvas is 72px tall on a phone */
+@media (max-width: 760px) { .foot.social { flex-direction: row; } }   /* keep the icons on the right on a phone too */
+@media (max-width: 760px) { .nav { gap: 12px; } .nav-r { gap: 8px; } .nav ul:not(.icos) { gap: 4px; } .nav ul:not(.icos) a[aria-current]::before { margin-right: 6px; } }   /* phones: tighter gaps, so the flower, both links and all five icons fit on one line */
+
+/* ---- the cursor (fun.js): a small green square in place of the pointer. over a link it grows; over anything with data-cur it opens into a straight-edged box with a few words ---- */
+html[data-cur], html[data-cur] * { cursor: none !important; }
+.cur { position: fixed; top: 0; left: 0; z-index: 1000; pointer-events: none; opacity: 0; }
+html[data-cur] .cur { opacity: 1; }
+.cur b { display: block; position: relative; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 0; background: var(--green); overflow: hidden; transition: width .18s cubic-bezier(.2, .8, .2, 1), height .18s cubic-bezier(.2, .8, .2, 1), margin .18s cubic-bezier(.2, .8, .2, 1), border-radius .18s cubic-bezier(.2, .8, .2, 1), scale .12s ease-out; }
+.cur[data-on="link"] b { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: var(--tone, var(--green)); }   /* over a link with its own colour, the square takes that colour too */
+.cur[data-on="pill"] b { width: var(--w, 16px); height: 28px; margin: 10px 0 0 10px; background: var(--tone, var(--green)); }   /* hangs just below and right of the pointer, so it does not cover the words you are pointing at */
+.cur[data-down] b { scale: .9; }
+.cur span { position: absolute; top: 0; left: 0; padding: 0 12px; font-family: var(--mono); font-size: 13px; line-height: 28px; font-weight: 400; letter-spacing: -0.015em; white-space: nowrap; color: #fff; opacity: 0; transition: opacity .08s linear; }
+.cur[data-on="pill"] span { opacity: 1; transition: opacity .15s ease-out .08s; }
+@media (pointer: fine) { .roll figcaption, .more p { display: none; } }   /* with a mouse the caption shows in the cursor's pill. on a touch screen there is no cursor, so it stays under the photo */
+@media (prefers-reduced-motion: reduce) { .cur b, .cur span, .cur[data-on="pill"] span { transition: none; } }
+
+/* RECORDING: hides the edit bar and the meadow options button while pavni records the site. delete this rule to bring them back */
+.ed-ui, .mp-open, .mp { display: none !important; }
+
+/* ---- case studies. one layout for all of them, built by _build/build_cases.py from _build/cases.json.
+   the case study has a sidebar on the left that stays put: what the project is, role, built with, and the list of sections.
+   the two projects (.flat) have no sidebar: one page, see "a project page" below.
+   a page opens with its demo or its walkthrough in motion, then one claim with three points under it.
+   pictures are plain, with a hairline edge and a small label above. a decision is its words on the left and its picture on the right.
+   type scale 14 / 16 / 20 / 28 / 40. spacing in steps of 8. no shadows or gradients ---- */
+.cs { display: grid; grid-template-columns: 288px minmax(0, 880px); gap: 0 72px; justify-content: center; align-items: start; padding: 24px 40px 48px; font-size: 16px; line-height: 28px; }
+.cs .n, .cs mark { display: none; }
+.notes .cs .n { display: block; } .notes .cs mark { display: inline; }
+.cs mark, .cs .notes { background: none; color: var(--green); font-family: var(--mono); font-size: 14px; line-height: 24px; }
+.cs .back, .cs-toc, .cs dt, .cs figcaption, .cs .nums span, .cs .cs-next span, .cs .slot { font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; font-weight: 400; color: var(--mute); }
+.cs-side { position: sticky; top: 32px; max-height: calc(100vh - 64px); overflow-y: auto; scrollbar-width: none; }
+.cs .back { display: block; margin-bottom: 40px; } .cs .back a { color: var(--ink); }
+.cs h1 { font-size: 40px; line-height: 48px; font-weight: 500; letter-spacing: -0.03em; }
+.cs .sum { margin-top: 8px; text-wrap: pretty; }
+.cs-meta { display: grid; gap: 16px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.cs-meta dd { font-size: 14px; line-height: 24px; text-wrap: balance; overflow-wrap: anywhere; }
+.cs-meta dd a, .cs .cs-hi a { color: var(--ink); font-weight: 500; }
+.cs-toc { display: grid; gap: 4px; justify-items: start; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.cs-toc a:hover, .cs-toc a[aria-current] { color: var(--ink); }
+.cs-toc a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+.cs figure { margin: 0; }
+.cs section figure, .cs section .duo { margin-top: 32px; }
+.cs .pic img, .cs .pic video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0; }
+.cs .tag { font-family: var(--mono); font-size: 12px; line-height: 20px; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); margin-bottom: 8px; }
+.cs .vid-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }   /* a product video: its label, and a pause link at the other end of the line */
+.cs .mo { border: 1px solid var(--line); border-radius: 0; overflow: hidden; min-height: 400px; }
+.cs .crop { overflow: hidden; border-radius: 6px; } .cs .crop img { height: 100%; object-fit: cover; border-radius: 0; }   /* zoomed in on the part that matters */
+.cs .pic.px { padding: 28px 24px; border: 1px solid var(--line); border-radius: 0; } .cs .pic.px img { max-width: 520px; margin: 0 auto; border: 0; border-radius: 0; image-rendering: pixelated; }
+.cs figcaption { margin-top: 8px; } .cs figcaption b { font-weight: 500; color: var(--ink); margin-right: 8px; }
+.cs .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cs .duo figure { display: flex; flex-direction: column; margin: 0; }
+.cs .duo .pic { flex: 1; display: grid; place-items: center; padding: 4%; }
+.cs .slot { display: grid; place-items: center; min-height: 160px; text-align: center; }
+.cs section { margin-top: 112px; scroll-margin-top: 32px; }
+.cs section > p, .cs section > ul, .cs .dec > p { max-width: 36em; text-wrap: pretty; }
+.cs figcaption, .cs li { text-wrap: pretty; }
+.cs h2 { font-family: var(--sans); font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); max-width: 24em; text-wrap: balance; }
+.cs h2.lab { font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; font-weight: 400; color: var(--mute); }   /* a label, where a section has no sentence of its own */
+.cs h2.big { font-size: 36px; line-height: 44px; letter-spacing: -0.03em; max-width: 20em; }   /* the one claim a page makes */
+.cs h2 + p, .cs h2 + ul { margin-top: 16px; }
+.cs ul.plain.big { gap: 12px; margin-top: 24px; max-width: 38em; font-size: 17px; }
+.cs p + p, .cs ul + p { margin-top: 16px; }
+.cs .dec { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 56px; }
+.cs h2 + .dec, .cs h2 + .n + .dec, .cs h2 + .n + .n + .dec { margin-top: 16px; }
+.cs .dec .txt { padding-top: 28px; }   /* level with the picture, which has its label above it */
+.cs .dec .txt > p { font-size: 15px; line-height: 24px; color: var(--text); text-wrap: pretty; }
+.cs section .dec figure { margin-top: 0; }
+.cs .pics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 64px; } .cs .pics.one { grid-template-columns: 1fr; } .cs section .pics figure { margin: 0; }
+.cs h3 { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
+.cs h3 + p { margin-top: 4px; }
+.cs ul.plain { display: grid; gap: 8px; margin-top: 16px; }
+.cs ul.plain li { padding-left: 24px; position: relative; }
+.cs ul.plain li::before { content: "–"; position: absolute; left: 0; color: var(--mute); }
+.cs .nums { display: flex; flex-wrap: wrap; gap: 24px 72px; margin-top: 40px; }
+.cs .nums b { display: block; font-size: 32px; line-height: 40px; font-weight: 500; letter-spacing: -0.03em; }
+.cs h2 + .nums { margin-top: 16px; } .cs .nums + p { margin-top: 24px; }
+.cs .cs-hi { margin-top: 112px; font-size: 20px; line-height: 32px; }
+.cs .cs-next { display: flex; justify-content: space-between; align-items: baseline; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 20px; line-height: 32px; }
+.cs li a { color: var(--ink); font-weight: 500; }
+/* a project page (.flat: Filo and Mochi), from her Paper frame "Mochi v3 · one page". no sidebar: the title on the left and the details on the right in one row,
+   the walkthrough across the full width, the claim and its three points with the pictures beside them, and one last line. narrower than this it stacks, as below */
+@media (min-width: 1101px) {
+  .cs.flat { display: block; max-width: 1440px; margin: 0 auto; padding: 8px 80px 64px; }
+  .cs.flat .cs-side { position: static; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; max-height: none; overflow: visible; }
+  .cs.flat .cs-title { flex: 0 1 440px; min-width: 0; }
+  .cs.flat .back { margin-bottom: 24px; }
+  .cs.flat .cs-meta { flex: none; display: flex; gap: 48px; margin: 0; padding: 0 0 4px; border: 0; }
+  .cs.flat .cs-meta dd { max-width: clamp(190px, 18vw, 260px); }
+  .cs.flat .lead { margin-top: 28px; }
+  .cs.flat .mo { min-height: 360px; }
+  .cs.flat section { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; margin-top: 40px; }
+  .cs.flat .claim { flex: 0 1 760px; min-width: 0; }
+  .cs.flat h2.big { max-width: none; font-size: 28px; line-height: 36px; letter-spacing: -0.02em; }
+  .cs.flat ul.plain.big { gap: 8px; max-width: 720px; margin-top: 16px; font-size: 16px; line-height: 26px; }
+  .cs.flat .pics { flex: 0 0 min(480px, 40%); grid-template-columns: 1fr 1fr; margin: 0; }
+  .cs.flat .walk { flex: 0 0 min(480px, 40%); margin: 0; }   /* the walkthrough, when a video has taken its place at the top */
+  .cs.flat .cs-end { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .cs.flat .cs-hi, .cs.flat .cs-next { margin: 0; font-size: 18px; line-height: 28px; }
+  .cs.flat .cs-next { gap: 16px; padding: 0; border: 0; }
+}
+/* narrower than the sidebar layout: the picture comes straight after the title and summary, then the numbers, then role and built with */
+@media (max-width: 1100px) {
+  .cs { grid-template-columns: minmax(0, 880px); }
+  .cs-side, .cs-body { display: contents; }
+  .cs-toc { display: none; }
+  .cs-body > * { order: 3; } .cs-body > .lead, .cs-body > .nums { order: 1; } .cs-meta, .cs-side > p.n { order: 2; }
+  .cs .back { margin-bottom: 24px; } .cs-body > .lead { margin-top: 32px; }
+  .cs-meta { grid-template-columns: 1fr 1fr; margin-top: 40px; }
+  .cs.flat .cs-meta > div:last-child { grid-column: 1 / -1; }   /* the code link gets a full row, so it never breaks in the middle of a name */
+  .cs .duo { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .cs { padding: 16px 20px 96px; }
+  .cs h1 { font-size: 32px; line-height: 40px; }
+  .cs h2 { font-size: 20px; line-height: 32px; } .cs h2.lab { font-size: 14px; line-height: 24px; }
+  .cs h2.big { font-size: 26px; line-height: 34px; letter-spacing: -0.025em; } .cs ul.plain.big { font-size: 16px; }
+  .cs section { margin-top: 72px; } .cs .dec { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 48px; } .cs .dec figure { order: -1; } .cs .dec .txt { padding-top: 0; }
+  .cs .pics { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 48px; } .cs .mo { min-height: 0; }
+  .cs .nums { gap: 16px 40px; margin-top: 32px; } .cs .nums b { font-size: 28px; line-height: 40px; }
+  .cs .cs-hi { margin-top: 72px; }
+}
+
+/* the garden page: every planted flower, newest first, each on its own small square of grass */
+.gd { max-width: 1216px; margin: 0 auto; padding: 40px 24px 96px; }
+.gd h1 { font-size: 34px; line-height: 44px; font-weight: 500; letter-spacing: -0.03em; margin-top: 24px; }
+.gd .back, .gd-note, .gd-empty, .gd-grid span { font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; color: var(--mute); }
+.gd-note { margin-top: 8px; } .gd-note a, .gd .back a { color: var(--ink); }
+.gd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 24px 16px; margin: 40px 0 0; padding: 0; list-style: none; }
+.gd-grid canvas { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; image-rendering: crisp-edges; background: #9bd348; }
+.gd-grid span { display: block; margin-top: 6px; }
+.gd-empty { margin-top: 40px; }
+/* links: never underlined. the green square of the nav links on hover, ink while pressed (the same rule as in the main part of site.css) */
+.cs .back a, .cs-meta dd a, .cs .cs-hi a, .cs .cs-next a, .cs li a, .gd-note a, .gd .back a { padding: 1px 4px; margin-inline: -4px; transition: background-color .1s ease-out, color .1s ease-out; }
+.cs-meta dd a, .cs .cs-hi a, .cs li a, .gd-note a { padding-inline: 2px; margin-inline: -2px; }   /* inside a sentence the square reaches only half as far, so it never swallows the space before the link */
+.cs .back a:hover, .cs-meta dd a:hover, .cs .cs-hi a:hover, .cs .cs-next a:hover, .cs li a:hover, .gd-note a:hover, .gd .back a:hover { background: var(--tone, var(--green)); color: #fff; }
+.cs .back a:active, .cs-meta dd a:active, .cs .cs-hi a:active, .cs .cs-next a:active, .cs li a:active, .gd-note a:active, .gd .back a:active { background: var(--ink); color: #fff; }

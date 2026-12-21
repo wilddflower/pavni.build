@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>pavni labade</title>
+<meta name="description" content="pavni labade is a design engineer who likes to build products end to end.">
+<link rel="stylesheet" href="site.css?v=158">
+</head>
+<body>
+<a class="skip" href="#content">skip to content</a>
+
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="me" href="#" aria-label="Home" aria-current="page"><canvas class="flower" aria-hidden="true"></canvas></a>
+    <div class="nav-r">
+      <ul>
+        <li><a href="#work" aria-current="page">works</a></li>
+        <li><a href="about.html">about</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<span id="content"></span>
+<main>
+<section class="wrap hero">
+  <div class="hero-words">
+    <h1>pavni labade</h1>
+    <p class="is">is a gtm + design engineer who likes to build products end to end</p>
+    <ul class="jobs">
+      <li><span>currently</span><a style="--tone: #495996" class="out" data-cur="visit site" href="https://withe.co" target="_blank" rel="noopener"><img src="../assets/works/withe-logo.svg" width="20" height="20" alt=""><b>Withe</b></a></li>
+      <li><span>previously</span><a style="--tone: #874d1c" class="out" data-cur="visit site" href="https://althra.ca" target="_blank" rel="noopener"><img src="../assets/works/althra-logo.png" width="20" height="20" alt=""><b>Althra</b></a></li>
+    </ul>
+  </div>
+  <figure class="scene">
+    <canvas id="scene" width="160" height="90" role="img" aria-label="Pixel art: snow-capped mountains seen from a hilltop between tall pine trees."></canvas>
+  </figure>
+</section>
+
+<section class="wrap sec" id="work">
+  <div class="sec-head"><h2>works</h2></div>
+  <!-- her layout from Paper (Home v2 B): the case study big on the left, the two projects stacked on the right. each whole tile is the link.
+       every picture is still until you point at it (or tab to it); then its walkthrough plays from the start, and it goes still again when you leave.
+       the name and line ride on the cursor with a mouse, and sit under each picture on a touch screen or a narrow window -->
+  <div class="feat">
+    <a class="tile big" href="brainychamps.html" data-cur="chess business · case study" data-tone="#5a55d6">
+      <div class="pic still" aria-hidden="true"><img src="../assets/works/brainychamps-home.webp" width="1440" height="810" alt=""></div>
+      <span class="tile-cap"><span class="nm"><b>chess business</b><i>case study</i></span><span class="ln">25 paying users · $10K in &lt;5 months</span></span>
+    </a>
+    <a class="tile" href="filo.html" data-cur="Filo · project" data-tone="#c4411f">
+      <div class="pic" aria-hidden="true"><div class="mo" data-mo="filo" data-play="hover"></div></div>
+      <span class="tile-cap"><span class="nm"><b>Filo</b><i>project</i></span><span class="ln">AI outreach agent · repository only</span></span>
+    </a>
+    <a class="tile" href="mochi.html" data-cur="Mochi · project" data-tone="#a84a72">
+      <div class="pic vid" aria-hidden="true"><video src="../assets/works/mochi-tile.mp4" poster="../assets/works/mochi-tile.jpg" width="1104" height="518" muted loop playsinline preload="none"></video></div>
+      <span class="tile-cap"><span class="nm"><b>Mochi</b><i>project</i></span><span class="ln">a tiny bunny for your taskbar</span></span>
+    </a>
+  </div>
+</section>
+
+<!--DRAFT: nothing in this section is real yet. the build leaves it out with --live until it has pictures and captions-->
+<section class="wrap sec" id="more">
+  <div class="more-head"><h2>graphics &amp; other things</h2><!-- see more: put back once its page exists: <a class="see" href="#more">see more →</a> --></div>
+  <ul class="more">
+    <li><a class="tile" href="../old/" target="_blank" rel="noopener"><img src="../assets/works/this-site.webp" width="1200" height="675" alt="The earlier design of this site: the name pavni on the left and a collage of keepsakes held up by magnets on the right" loading="lazy"><span class="yr">2026</span></a><p><span>the site before this one. click to visit</span></p></li>
+    <li><a class="tile" href="https://www.instagram.com/pavnibuilds/" target="_blank" rel="noopener"><img src="../assets/works/pavnibuilds-instagram.jpg" width="1080" height="675" alt="The pavnibuilds Instagram profile: a profile photo above three day-in-my-life reels" loading="lazy"><span class="yr">2026</span></a><p><span>my instagram: design, uni life, tech yap</span></p></li>
+    <!-- 3: posts she made for all threads. needs the account's link for the href, and a screenshot -->
+    <li><div class="tile"><div class="slot"><span>screenshot + link to add</span>all threads posts</div><span class="yr">[year]</span></div><p><span>[caption]</span></p></li>
+    <!-- 4: not decided yet. EMGirls instagram only if she designed those posts herself; otherwise something that is not instagram -->
+    <li><div class="tile"><div class="slot"><span>not decided yet</span>EMGirls instagram?</div><span class="yr">[year]</span></div><p><span>[caption]</span></p></li>
+  </ul>
+</section>
+<!--/DRAFT-->
+</main>
+
+<section class="bush" aria-label="A meadow to play with">
+  <p class="bush-note">plant a flower before you go!</p>
+  <div class="plot"><canvas id="bush" role="button" tabindex="0" aria-label="A pixel meadow with bushes and flowers. Click it, or press Enter, to grow a flower. Bees, butterflies and dragonflies visit, and a pixel Pavni potters about."></canvas></div>
+</section>
+<!-- the shared garden is switched off for now. to bring it back: restore the dialog below, and the two links in the line above the meadow (a button with id draw-open, and a link to garden.html)
+<dialog id="draw" aria-label="Draw a flower">
+  <canvas id="pad" width="16" height="16" aria-label="A 16 by 16 grid to draw on"></canvas>
+  <div><p class="label">draw a flower for the garden</p>
+  <div id="inks"></div>
+  <div class="row"><button id="pad-clear" type="button">clear</button><button id="pad-close" type="button">close</button><button id="pad-plant" type="button">plant it</button></div></div>
+</dialog>
+-->
+
+<script>
+/* work: a demo video in a tile plays the same way as the walkthroughs: still until pointed at, from the start each time (motion.js does the walkthroughs). load() puts its still picture back */
+document.querySelectorAll(".feat .tile").forEach(t => { const v = t.querySelector("video"); if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const on = () => { v.currentTime = 0; v.play().catch(() => {}); }, off = () => { v.pause(); v.load(); };
+  t.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") on(); }); t.addEventListener("pointerleave", off); t.addEventListener("focus", on); t.addEventListener("blur", off); });
+
+/* the hero scene. every pixel is a palette slot, redrawn a dozen times a second so the clouds drift, and the mouse pushes the wind */
+(() => {
+"use strict";
+const CFG = /*CFG*/;
+const PH = { pre: CFG.preset, stars: CFG.P.stars, ff: CFG.P.fireflies, sy: CFG.P.sunY };
+let S = { W: CFG.W, H: CFG.H, seed: CFG.seed, P: Object.assign({}, CFG.P, { stars: PH.stars, fireflies: PH.ff, sunY: PH.sy }) }, base = new Uint8Array(S.W * S.H), CL = 1e5;
+/*ENGINE*/
+const A = CFG.adj;
+function adjust(hex) { let [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0, l = (mx + mn) / 2;
+  if (mx !== mn) { const dd = mx - mn; s = l > .5 ? dd / (2 - mx - mn) : dd / (mx + mn); h = mx === r ? (g - b) / dd + (g < b ? 6 : 0) : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4; h /= 6; }
+  h = (h + A.hue / 360 + 1) % 1; s = clamp(s * A.sat, 0, 1); l = clamp((l - .5) * A.con + .5 + A.lit, 0, 1);
+  const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+  const f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+  return [f(h + 1 / 3) * 255, f(h) * 255, f(h - 1 / 3) * 255]; }
+const lut = PRESETS[PH.pre].pal.map(adjust);
+for (const k in VIRT) { const [a, b, f] = VIRT[k]; lut[k] = lut[a].map((v, i) => v + (lut[b][i] - v) * f); }
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv = document.getElementById("scene"), ctx = cv.getContext("2d"), im = ctx.createImageData(S.W, S.H), d = im.data;
+
+/* the scene has residents, not surprises: three birds live in the sky. they drift on their own,
+   follow your mouse while it is over the picture, and fly to wherever you click. clicking the grass grows a flower.
+   everything is drawn in the scene's own palette, on its own pixel grid */
+let tick = 0, aim = null, call = null;
+const blooms = [], birds = [0, 1, 2].map(i => ({ x: S.W * (.38 + .09 * i), y: 15 + 4 * i, vx: .4, vy: 0, o: i }));
+const px = (c, x, y, i, behind) => { x = Math.round(x); y = Math.round(y); if (x < 0 || x >= S.W || y < 0 || y >= S.H) return; const k = y * S.W + x; if (behind && front[k] !== 255) return; c[k] = i; };
+const wing = (c, x, y, t) => { const up = (t >> 1) & 1 ? -1 : 0; px(c, x, y, 18); px(c, x - 1, y + up, 18); px(c, x + 1, y + up, 18); if (up) { px(c, x - 2, y - 1, 18); px(c, x + 2, y - 1, 18); } };
+function fly(t) { const fresh = call && t - call.t < 70, T = fresh ? call : aim || { x: S.W * .5 + Math.cos(t * .021) * S.W * .3, y: 16 + Math.sin(t * .034) * 7 }, sp = fresh ? 1.3 : aim ? .9 : .55;
+  for (const b of birds) { const tx = T.x + Math.cos(t * .09 + b.o * 2.1) * (6 + b.o * 2), ty = Math.min(T.y, S.H - 24) + Math.sin(t * .11 + b.o * 2.1) * 3 - b.o * 2, dx = tx - b.x, dy = ty - b.y, dist = Math.hypot(dx, dy) || 1;
+    b.vx += (dx / dist * sp - b.vx) * .12; b.vy += (dy / dist * sp * .7 - b.vy) * .12; b.x += b.vx; b.y += b.vy; } }
+function extras(c, t) {
+  for (let i = blooms.length - 1; i >= 0; i--) { const f = blooms[i], a = still ? 99 : t - f.t, w = still ? 0 : clamp((a - 300) / 50, 0, 1), h = Math.min(3, 1 + ((a / 3) | 0)); if (w >= 1) { blooms.splice(i, 1); continue; }
+    if (a < 5) { px(c, f.x, f.y - 1, 19, 1); continue; } for (let k = 1; k <= h; k++) px(c, f.x, f.y - k, w > .3 ? 21 : 19, 1);
+    if (a > 12) { [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy], q) => { if (w * 4 < q + .01) px(c, f.x + dx, f.y - h - 1 + dy, f.c, 1); }); px(c, f.x, f.y - h - 1, w > .5 ? 21 : 27, 1); } else if (a > 8) px(c, f.x, f.y - h - 1, f.c, 1); }
+  birds.forEach(b => wing(c, b.x, b.y, t + b.o * 3)); }
+function draw(t) { const c = gen(t); extras(c, t); for (let i = 0; i < S.W * S.H; i++) { const p = lut[c[i]]; d[i * 4] = p[0]; d[i * 4 + 1] = p[1]; d[i * 4 + 2] = p[2]; d[i * 4 + 3] = 255; } ctx.putImageData(im, 0, 0); }
+const at = e => { const r = cv.getBoundingClientRect(); return { x: clamp(Math.floor((e.clientX - r.left) / r.width * S.W), 0, S.W - 1), y: clamp(Math.floor((e.clientY - r.top) / r.height * S.H), 0, S.H - 1) }; };
+function poke(p) { const k = p.y * S.W + p.x, g = terr[k];
+  if (front[k] === 255 && (g === 16 || g === 17 || g === 24)) { blooms.push({ x: p.x, y: p.y, c: [24, 28, 29][(Math.random() * 3) | 0], t: tick }); if (blooms.length > 60) blooms.shift(); }
+  else call = { x: p.x, y: p.y, t: tick }; }
+cv.addEventListener("pointermove", e => { if (e.pointerType !== "touch") aim = at(e); });
+cv.addEventListener("pointerleave", () => { aim = null; });
+cv.addEventListener("click", e => { poke(at(e)); if (still) draw(tick); });
+let last = 0, seen = true; draw(0);
+if (new URLSearchParams(location.search).has("demo")) { for (let x = 50; x < 110; x += 9) for (let y = S.H - 1; y > 40; y--) { const g = terr[y * S.W + x]; if (front[y * S.W + x] === 255 && (g === 16 || g === 17)) { poke({ x, y: y - 2 }); break; } } for (let i = 0; i < 30; i++) { fly(++tick); draw(tick); } }
+if (!still) {
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(cv);
+  const loop = now => { if (seen && !document.hidden && now - last > 83) { last = now; CL += S.P.wind * .66; fly(++tick); draw(tick); } requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+})();
+</script>
+<script src="motion.js?v=158"></script>
+<script src="fun.js?v=158"></script>
+<!--DRAFT: the meadow playground, for choosing a style. not part of the site--><script src="playground.js?v=158"></script><!--/DRAFT-->
+<script src="edit.js?v=158"></script>
+</body>
+</html>
