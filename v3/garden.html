@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>garden · pavni labade</title>
+    <link rel="stylesheet" href="site.css?v=158" />
+  </head>
+  <body>
+    <a class="skip" href="#content">skip to content</a>
+
+    <header class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="me" href="index.html" aria-label="Home"
+          ><canvas class="flower" aria-hidden="true"></canvas
+        ></a>
+        <div class="nav-r">
+          <ul>
+            <li><a href="index.html#work">works</a></li>
+            <li><a href="about.html">about</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <span id="content"></span>
+    <main class="gd" id="content">
+<p class="back"><a href="index.html">← home</a></p>
+<h1>the garden</h1>
+<p class="gd-note">every flower someone has drawn and planted. <a href="index.html">draw yours</a></p>
+<ul class="gd-grid" id="garden"></ul>
+<p class="gd-empty" id="garden-empty" hidden>nothing planted yet. yours could be the first.</p>
+</main>
+<script>
+/* loads the planted flowers and draws each one on a 16 by 16 canvas. flowers still waiting in this browser to be sent are shown too */
+(() => { const N = 16, INK = ["#ffb3a0", "#ff7a6b", "#ffe08a", "#ffffff", "#c3b3dc", "#a9dcec", "#4c9a3f", "#2b2440"], list = document.getElementById("garden"), none = document.getElementById("garden-empty");
+  const ok = f => f && typeof f.g === "string" && f.g.length === N * N && /^[0-8]+$/.test(f.g);
+  const show = fs => { list.textContent = ""; none.hidden = fs.length > 0; fs.forEach(f => { const li = document.createElement("li"), c = document.createElement("canvas"), when = f.t ? new Date(f.t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "in this browser";
+    c.width = c.height = N; c.setAttribute("role", "img"); c.setAttribute("aria-label", "A drawn flower, planted " + when); const x = c.getContext("2d"); [...f.g].forEach((v, i) => { if (v === "0") return; x.fillStyle = INK[v - 1]; x.fillRect(i % N, (i / N) | 0, 1, 1); });
+    const s = document.createElement("span"); s.textContent = when; li.append(c, s); list.appendChild(li); }); };
+  let mine = []; try { mine = (JSON.parse(localStorage.getItem("v3-meadow-5") || "[]") || []).filter(ok); } catch (e) {}
+  show(mine); fetch("/api/garden").then(r => r.ok ? r.json() : Promise.reject()).then(rows => { if (Array.isArray(rows)) show(mine.concat(rows.filter(ok))); }).catch(() => {}); })();
+</script>
+                <script src="fun.js?v=158"></script>
+    <script src="edit.js?v=158"></script>
+  </body>
+</html>
