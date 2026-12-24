@@ -18,10 +18,10 @@ body { margin: 0; color: var(--ink); font-family: var(--sans); font-size: var(--
 a { color: inherit; text-decoration: none; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 /* links: never underlined. a link in the words, or a name that links, gets the green square of the nav links behind it on hover, and ink while pressed. the padding and the matching negative margin give the square room without moving the words */
-.ab-top p a, .ab .job p a, .job h3 a, .who b a, .jobs a b, .more-head .see, .bush-note a { padding: 1px 4px; margin-inline: -4px; transition: background-color .1s ease-out, color .1s ease-out; }
+.ab-top p a, .ab .job p a, .job h3 a, .who b a, .who span a, .jobs a b, .more-head .see, .bush-note a { padding: 1px 4px; margin-inline: -4px; transition: background-color .1s ease-out, color .1s ease-out; }
 .ab-top p a, .ab .job p a, .bush-note a { padding-inline: 2px; margin-inline: -2px; }   /* inside a sentence the square reaches only half as far, so it never swallows the space before the link */
-.ab-top p a:hover, .ab .job p a:hover, .job h3 a:hover, .who b a:hover, .jobs a:hover b, .more-head .see:hover, .bush-note a:hover { background: var(--tone, var(--green)); color: #fff; }   /* --tone: a link can carry its own colour (a logo's, a project's) in its style attribute; without one the square is the site's green */
-.ab-top p a:active, .ab .job p a:active, .job h3 a:active, .who b a:active, .jobs a:active b, .more-head .see:active, .bush-note a:active { background: var(--ink); color: #fff; }
+.ab-top p a:hover, .ab .job p a:hover, .job h3 a:hover, .who b a:hover, .who span a:hover, .jobs a:hover b, .more-head .see:hover, .bush-note a:hover { background: var(--tone, var(--green)); color: #fff; }   /* --tone: a link can carry its own colour (a logo's, a project's) in its style attribute; without one the square is the site's green */
+.ab-top p a:active, .ab .job p a:active, .job h3 a:active, .who b a:active, .who span a:active, .jobs a:active b, .more-head .see:active, .bush-note a:active { background: var(--ink); color: #fff; }
 /* first thing a keyboard reaches: jumps past the nav. off screen until it has focus */
 .skip { position: absolute; left: 16px; top: -64px; z-index: 20; padding: 8px 12px; border-radius: 6px; background: #fff; color: var(--ink); font-family: var(--mono); font-size: 14px; line-height: 24px; }
 .skip:focus { top: 16px; }
@@ -67,12 +67,14 @@ h2 { font-size: var(--small); line-height: 24px; font-weight: 500; color: var(--
 .hero-words { width: fit-content; }   /* as wide as the name, so the line under it can be measured against it */
 .hero .is { font-size: 20px; line-height: 30px; margin-top: 20px; contain: inline-size; text-align: center; }   /* contain: the line does not widen the block, so it runs as wide as the name, wraps there, and both lines sit centred under the name */
 .jobs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 40px; margin-top: 36px; }   /* centred under the name, like the line above it */
-.jobs li, .jobs a { display: flex; align-items: center; gap: 10px; }
+.jobs li { display: flex; align-items: center; gap: 14px; }   /* the label sits a little apart from the first job */
+.jobs a { display: flex; align-items: center; gap: 8px; }   /* logo, then name */
 .jobs span { font-size: 14px; line-height: 24px; }
 .jobs a { font-size: 16px; line-height: 24px; }
 .jobs img { display: block; width: 20px; height: 20px; border-radius: 5px; }
 .jobs b { font-weight: 500; }
-.jobs a.out::after { margin-left: 0; }
+.jobs a.out::after { margin-left: -4px; }   /* the arrow belongs to its name: 4px after it (the link gap of 8, less 4) */
+.jobs a + a { margin-left: 14px; }   /* two jobs on one line, after one label: 28px apart in all (this, plus the 14 above) */
 .scene canvas { display: block; width: 100%; aspect-ratio: 16 / 9; image-rendering: pixelated; image-rendering: crisp-edges; background: var(--sky); touch-action: pan-y; }
 
 /* work: her layout from Paper (Home v2 B). the case study big on the left, the two projects stacked on the right at half its height each.
@@ -85,16 +87,74 @@ main > .sec:last-child { padding-bottom: 56px; }   /* the meadow follows straigh
 .sec-head h2 { font-family: var(--mono); font-size: 14px; line-height: 24px; font-weight: 400; color: var(--mute); }
 .sec-head p { font-size: 14px; line-height: 24px; }
 .feat { display: grid; grid-template-columns: minmax(0, 712fr) minmax(0, 552fr); grid-template-rows: 1fr 1fr; gap: 10px 16px; }
-.feat .tile { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.feat .tile { position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }   /* z-index: above the meadow, which rises ~150px behind the last section (.bush --pull); without it the bottom of a tile there is the meadow's canvas, so a click plants a flower and the caption never shows */
 .feat .big { grid-row: 1 / 3; }
 .feat .pic { position: relative; flex: 1; min-height: 0; overflow: hidden; border: 1px solid var(--line); background: #f1f5f2; }
 .feat .big .pic { flex: none; aspect-ratio: 16 / 10; }   /* the big tile sets the height of the whole layout */
 .feat .pic.still { display: grid; place-items: center; padding: 20px; }   /* a screenshot sits whole in a window on the soft green, like the walkthroughs */
 .feat .pic.still img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 1px 2px rgba(18, 18, 18, .04), 0 18px 40px -18px rgba(38, 53, 46, .32); }
 .feat .pic video { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* a video tile: the video is as tall as the tile and centred, so nothing in it is cut off. in a wide tile its own colour carries on to both sides, and its edges fade into it */
-.feat .pic.vid { background: #f2b5b0; }
-.feat .pic.vid video { position: absolute; left: 50%; top: 0; width: auto; max-width: none; translate: -50% 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+/* the moving tiles (thumbs.js): the field fills the picture and the name sits in the middle in white. every colour in a field is dark enough for white type at this size */
+.feat .pic.flow canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.feat .pic.flow .name { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; color: #fff; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; text-align: center; pointer-events: none; }
+.feat .big .pic.flow .name { font-size: clamp(32px, 3.4vw, 48px); }
+.feat .pic.flow { border-color: rgb(18 18 18 / .06); }
+.feat .pic.vid { background: #f3f4f1; }   /* the demo film's own grey as Chrome draws it, so the film sits whole in the tile with no seam at its edges */
+.feat .pic.vid video { position: absolute; inset: 0; object-fit: contain; }   /* out of the flow, so the film never sets the tile's height and the right column stays level with the big tile */
+/* Filo (her ask): its logo, and its dashboard's own pieces (the Signal Volume chart, two stat cards, values and styles from the Filo app) coming in on a pale peach haze.
+   sizes are in --u, one Filo-app pixel when the tile is 600u wide, so it scales with the tile. the pieces run off the right and bottom edges like the chess window.
+   thumbs.js plays the build (rise, count up, lines draw), holds, fades and repeats while on screen; without it, or with motion off, it is the finished picture */
+.feat .pic.fa-pic { container-type: size; border-color: rgb(18 18 18 / .06); }
+.fa { --u: calc(100cqw / 600); position: absolute; inset: 0; font-family: var(--sans); color: #111; line-height: 1.2; }
+.fa-logo { position: absolute; left: calc(44 * var(--u)); top: 50%; translate: 0 -50%; display: flex; align-items: center; gap: .16em; margin: 0; font-size: calc(40 * var(--u)); line-height: 1; font-weight: 500; letter-spacing: -0.03em; -webkit-text-stroke: .022em currentColor; }
+.fa-logo { left: calc(28 * var(--u)); padding: calc(14 * var(--u)) calc(20 * var(--u)); border-radius: calc(18 * var(--u)); color: #111; background: rgb(255 255 255 / .82); box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) calc(-8 * var(--u)) rgb(17 17 17 / .18); }   /* her ask: the real logo (black wordmark, orange dot) on a slight white backing, so it reads on the tile's first deep orange haze. a little see-through, so it takes the haze's warmth and stays a backing rather than a fourth app card */
+.fa-logo i { width: .45em; height: .45em; border-radius: 50%; background: #ff5833; box-shadow: inset 0 1px 0 rgb(255 255 255 / .4); }
+.fa-board { position: absolute; inset: 0; top: max(0px, calc(50% - 160 * var(--u))); }
+.fa-chart, .fa-card { position: absolute; border: 1px solid #e8e8e8; background: linear-gradient(170deg, #fff 0%, #fcfbf9 100%); }
+.fa-chart { left: calc(270 * var(--u)); top: calc(18 * var(--u)); width: calc(380 * var(--u)); height: calc(250 * var(--u)); padding: calc(22 * var(--u)) calc(24 * var(--u)); border-radius: calc(18 * var(--u)); box-shadow: 0 1px 3px rgb(17 17 17 / .04), 0 calc(10 * var(--u)) calc(30 * var(--u)) rgb(17 17 17 / .08); }
+.fa-chart > b { display: block; font-size: calc(15 * var(--u)); font-weight: 500; letter-spacing: -0.01em; }
+.fa-chart svg { display: block; width: calc(340 * var(--u)); height: calc(150 * var(--u)); margin-top: calc(16 * var(--u)); overflow: visible; }
+.fa-grid line { stroke: #efeeea; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fa-avg line { stroke: #e8a028; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.fa-avg text { font-size: 8px; font-weight: 500; letter-spacing: .08em; fill: #9a5b00; }
+.fa-days text { font-size: 9px; letter-spacing: .06em; fill: #6e6d68; text-anchor: middle; }
+.fa-days text:last-child { display: none; }   /* "Sat" sits on the tile edge and would read "Sa"; the line running past Fri reads as the crop */
+.fa-line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fa-card { width: calc(190 * var(--u)); padding: calc(18 * var(--u)) calc(20 * var(--u)) calc(14 * var(--u)); border-radius: calc(18 * var(--u)); overflow: hidden; box-shadow: 0 1px 3px rgb(17 17 17 / .05), 0 calc(14 * var(--u)) calc(34 * var(--u)) calc(-6 * var(--u)) rgb(17 17 17 / .16); }
+.fa-card.c1 { left: calc(186 * var(--u)); top: calc(68 * var(--u)); }
+.fa-card.c2 { left: calc(392 * var(--u)); top: calc(170 * var(--u)); width: calc(176 * var(--u)); }   /* whole inside the tile, so its trend is never cut; only the chart runs off */
+.fa-ic { display: inline-grid; place-items: center; width: calc(36 * var(--u)); height: calc(36 * var(--u)); border-radius: calc(10 * var(--u)); background: #fff1ec; font-size: calc(17 * var(--u)); line-height: 1; }
+.c2 .fa-ic { background: #ecfdf5; }
+.fa-tr { position: absolute; right: calc(20 * var(--u)); top: calc(28 * var(--u)); font-size: calc(12.5 * var(--u)); font-weight: 500; color: #15803d; }
+.fa-n { display: block; margin-top: calc(8 * var(--u)); font-size: calc(36 * var(--u)); font-weight: 500; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.fa-sp { position: absolute; right: 0; bottom: calc(50 * var(--u)); width: calc(110 * var(--u)); height: calc(44 * var(--u)); }   /* above the label, so the line never strikes through it */
+.fa-lb, .fa-sb { position: relative; display: block; }
+.fa-lb { margin-top: calc(28 * var(--u)); font-size: calc(13 * var(--u)); font-weight: 500; color: #555; }
+.fa-sb { margin-top: calc(1 * var(--u)); font-size: calc(11.5 * var(--u)); color: #6b6b6b; }
+.fa .fa-line { stroke-dasharray: 1; }
+@container (min-aspect-ratio: 2/1) { .fa-card.c2 { display: none; } }   /* the short desktop tile has room for one card whole, not two */
+.fa.armed:not(.fa-go) .fa-board > * { opacity: 0; }   /* with the script on, the pieces wait out of sight until the tile is seen, so the build never starts from the finished picture */   /* the state classes are fa-go and fa-out, never go or out: those are the site's link classes, whose ::after draws an icon (as .go it was a black square in the tile's corner) */
+.fa.fa-go .fa-chart { animation: fa-rise .8s cubic-bezier(.2, .8, .2, 1) both; }
+.fa.fa-go .fa-chart .fa-line { animation: fa-draw 1.4s .35s cubic-bezier(.45, 0, .2, 1) both; }
+.fa.fa-go .fa-chart .fa-fill { animation: fa-fade .8s 1.1s ease both; }
+.fa.fa-go .fa-avg { animation: fa-fade .5s 1.5s ease both; }
+.fa.fa-go .c1 { animation: fa-rise .8s .55s cubic-bezier(.2, .8, .2, 1) both; }
+.fa.fa-go .c1 .fa-line { animation: fa-draw 1s .9s cubic-bezier(.45, 0, .2, 1) both; }
+.fa.fa-go .c1 .fa-fill { animation: fa-fade .6s 1.6s ease both; }
+.fa.fa-go .c2 { animation: fa-rise .8s .95s cubic-bezier(.2, .8, .2, 1) both; }
+.fa.fa-go .c2 .fa-line { animation: fa-draw 1s 1.3s cubic-bezier(.45, 0, .2, 1) both; }
+.fa.fa-go .c2 .fa-fill { animation: fa-fade .6s 2s ease both; }
+.fa.fa-out .fa-board { opacity: 0; transition: opacity .5s ease; }
+@keyframes fa-rise { from { opacity: 0; transform: translateY(calc(26 * var(--u))) scale(.97); } }
+@keyframes fa-draw { from { stroke-dashoffset: 1; } }
+@keyframes fa-fade { from { opacity: 0; } }
+/* a tile that shows the app itself (the chess tile, after rachelchen.tech's Cognition AI tile): a window on the haze, running off the right and bottom edges. pointing at the tile slides it up a little */
+.feat .pic.shot .app { position: absolute; left: 8%; top: 12%; width: 115%; overflow: hidden; border-radius: 10px 0 0 0; background: #fff; box-shadow: 0 0 0 1px rgb(18 18 18 / .08), 0 2px 4px rgb(18 18 18 / .05), 0 28px 56px -20px rgb(18 18 18 / .3); transition: translate .6s cubic-bezier(.2, .8, .2, 1); }
+.feat .pic.shot .app-bar { display: flex; gap: 6px; padding: 9px 12px; border-bottom: 1px solid rgb(18 18 18 / .06); background: #fafafa; }
+.feat .pic.shot .app-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; } .feat .pic.shot .app-bar i + i { background: #febc2e; } .feat .pic.shot .app-bar i + i + i { background: #28c840; }
+.feat .pic.shot .app img { display: block; width: 100%; height: auto; }
+.feat .tile:hover .pic.shot .app, .feat .tile:focus-visible .pic.shot .app { translate: -6px -8px; }
+@media (prefers-reduced-motion: reduce) { .feat .pic.shot .app { transition: none; } }
 /* a walkthrough is laid out bigger than its tile and shrunk to fit (motion.js sets --z from the tile's size), so the whole little app shows, like a screen recording */
 .feat .pic .mo { position: absolute; left: 0; top: 0; width: calc(100% / var(--z, .5)); height: calc(100% / var(--z, .5)); transform: scale(var(--z, .5)); transform-origin: 0 0; }
 /* the name and line. with a mouse they are only read out by screen readers (the cursor's pill shows them) */
@@ -126,12 +186,16 @@ main > .sec:last-child { padding-bottom: 56px; }   /* the meadow follows straigh
 .more .yr { position: absolute; top: 0; right: 0; z-index: 1; padding: 2px 8px; background: #fff; border: 1px solid var(--line); font-family: var(--mono); font-size: 12px; line-height: 20px; letter-spacing: -0.015em; color: var(--mute); }
 .more-head .see { margin-left: auto; font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; color: var(--ink); }
 /* the tiles are glossy: a soft light across the top, and a shine that sweeps over the one you point at */
-.more .tile { position: relative; overflow: hidden; display: block; }
+.more .tile { position: relative; z-index: 1; overflow: hidden; display: block; }   /* z-index: above the meadow, as .feat .tile */
 .more .tile::before, .more .tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .more .tile::before { background: linear-gradient(to bottom, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 46%); }
 .more .tile::after { background: linear-gradient(115deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .7) 50%, rgba(255, 255, 255, 0) 62%); translate: -100% 0; }
 .more .tile:hover::after { translate: 100% 0; transition: translate .7s cubic-bezier(.2, .8, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .more .tile::after { display: none; } }
+.more .soon { display: grid; place-items: center; aspect-ratio: 308 / 200; border: 1px solid var(--line); background: #f4f4f4; }   /* "more coming soon": a plain block at the end of the row holding the place of what's next (her ask: no gradient, no green, and last). a neutral light grey, in the mono of the year tags and captions */
+.more .soon::after { display: none; }   /* no shine: it is not a link */
+.more .soon span { position: relative; font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; color: var(--mute); }
+@media (max-width: 700px) { .more .soon span { font-size: 12px; line-height: 20px; } }   /* the two-across phone tile is ~160px wide */
 
 /* "how it works" in motion (motion.js): a walkthrough that plays on its own, with its steps and a pause link along the bottom.
    it lays itself out by the width of its own box, so the same one fits the home page, a project page and a phone */
@@ -309,6 +373,12 @@ dialog .row { display: flex; gap: 18px; justify-content: flex-end; margin-top: 1
 .ab p a { color: var(--ink); font-weight: 500; }   /* a link in the words is the same ink as the names in the rows below, a step darker than the text around it */
 /* under the portrait, centred on it: one green line saying she is open to work, then the socials */
 .ab-top > .ab-contact { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 328px; margin-top: 20px; text-align: center; }
+#socials { scroll-margin-top: 40vh; }   /* "say hi" on a project page lands here, with the icons in the middle of the screen */
+/* arriving from "say hi": the icons give a small hop, one after another */
+#socials:target .icos li { animation: hi-hop .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 300ms); }
+#socials:target .icos li:nth-child(2) { --i: 1; } #socials:target .icos li:nth-child(3) { --i: 2; } #socials:target .icos li:nth-child(4) { --i: 3; } #socials:target .icos li:nth-child(5) { --i: 4; }
+@keyframes hi-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { #socials:target .icos li { animation: none; } }
 .ab .open, .ab-row > h2, .job .role, .job .when, .who span, .roll-ctl, .roll figcaption { font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; font-weight: 400; color: var(--mute); }
 .ab .icos { display: flex; justify-content: center; gap: 6px; }
 .ab .icos a { display: grid; place-items: center; width: 36px; height: 36px; color: var(--ink); transition: background-color .1s ease-out, color .1s ease-out; }
@@ -391,7 +461,7 @@ dialog .row { display: flex; gap: 18px; justify-content: flex-end; margin-top: 1
 }
 @media (max-width: 760px) {
   .sec-head p { display: none; }
-  .jobs { gap: 8px 14px; } .jobs li, .jobs a { gap: 7px; } .jobs a.out::after { display: none; }
+  .jobs { gap: 8px 14px; } .jobs li { gap: 10px; } .jobs a { gap: 6px; } .jobs a.out::after { display: none; }   /* phones: the same rhythm, a size down (24px between the jobs) */
   .foot { flex-direction: column; gap: 0; }
   .bush .foot { padding-bottom: 8px; }
 }
@@ -411,6 +481,7 @@ html[data-cur] .cur { opacity: 1; }
 .cur b { display: block; position: relative; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 0; background: var(--green); overflow: hidden; transition: width .18s cubic-bezier(.2, .8, .2, 1), height .18s cubic-bezier(.2, .8, .2, 1), margin .18s cubic-bezier(.2, .8, .2, 1), border-radius .18s cubic-bezier(.2, .8, .2, 1), scale .12s ease-out; }
 .cur[data-on="link"] b { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: var(--tone, var(--green)); }   /* over a link with its own colour, the square takes that colour too */
 .cur[data-on="pill"] b { width: var(--w, 16px); height: 28px; margin: 10px 0 0 10px; background: var(--tone, var(--green)); }   /* hangs just below and right of the pointer, so it does not cover the words you are pointing at */
+.cur[data-on="pill"][data-flip] b { margin-left: calc(-10px - var(--w, 16px)); }   /* near the window's right edge it hangs below and left instead (fun.js sets data-flip) */
 .cur[data-down] b { scale: .9; }
 .cur span { position: absolute; top: 0; left: 0; padding: 0 12px; font-family: var(--mono); font-size: 13px; line-height: 28px; font-weight: 400; letter-spacing: -0.015em; white-space: nowrap; color: #fff; opacity: 0; transition: opacity .08s linear; }
 .cur[data-on="pill"] span { opacity: 1; transition: opacity .15s ease-out .08s; }
