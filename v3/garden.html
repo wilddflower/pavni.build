@@ -6,7 +6,10 @@
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#ffffff" />
     <title>garden · pavni labade</title>
-    <link rel="stylesheet" href="site.css?v=158" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="site.css?v=179" />
   </head>
   <body>
     <a class="skip" href="#content">skip to content</a>
@@ -43,7 +46,7 @@
   let mine = []; try { mine = (JSON.parse(localStorage.getItem("v3-meadow-5") || "[]") || []).filter(ok); } catch (e) {}
   show(mine); fetch("/api/garden").then(r => r.ok ? r.json() : Promise.reject()).then(rows => { if (Array.isArray(rows)) show(mine.concat(rows.filter(ok))); }).catch(() => {}); })();
 </script>
-                <script src="fun.js?v=158"></script>
-    <script src="edit.js?v=158"></script>
+                <script src="fun.js?v=164"></script>
+    <script src="edit.js?v=163"></script>
   </body>
 </html>
