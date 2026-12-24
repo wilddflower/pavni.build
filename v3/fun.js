@@ -13,12 +13,13 @@ if (matchMedia("(pointer: fine)").matches) {
   document.body.appendChild(cur);
   document.querySelectorAll(".roll figure, .more li").forEach(f => { const cap = f.querySelector("figcaption, p span"), pic = f.firstElementChild;   // the camera roll and the graphics: each caption rides on the cursor instead of sitting under its picture
     if (cap && pic && pic !== cap && !pic.contains(cap)) { pic.dataset.cur = cap.textContent; if (f.dataset.tone) pic.dataset.tone = f.dataset.tone; } });
-  const shape = cur.firstChild, label = shape.firstChild; let x = 0, y = 0, said = "";
+  const shape = cur.firstChild, label = shape.firstChild; let x = 0, y = 0, said = "", pw = 0;
   const look = t => { t = t && t.closest ? t : null;
     if (!t || t.closest("dialog, input, textarea")) { delete root.dataset.cur; return; }   // a dialog sits above everything on the page, the square included
     root.dataset.cur = "";
     const tip = t.closest("[data-cur]"), words = tip ? tip.dataset.cur : "";
-    if (words !== said) { said = words; if (words) { label.textContent = words; shape.style.setProperty("--w", label.offsetWidth + "px"); } }
+    if (words !== said) { said = words; if (words) { label.textContent = words; pw = label.offsetWidth; shape.style.setProperty("--w", pw + "px"); } }
+    cur.toggleAttribute("data-flip", !!words && x + 18 + pw > innerWidth);   // near the right edge the pill hangs to the left of the pointer instead, so a long caption is never cut off by the window
     const link = t.closest("a, button");
     shape.style.setProperty("--tone", tip && tip.dataset.tone || link && getComputedStyle(link).getPropertyValue("--tone").trim() || "");   // a link or picture can bring its own colour for the box: data-tone, or a --tone set on the link (in its style attribute or in site.css)
     cur.dataset.on = words ? "pill" : t.closest("a, button, summary, label, #scene, #bush") ? "link" : ""; };
@@ -49,7 +50,7 @@ const ICONS = {
   mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
   in: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
   git: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.500.08-1.250-.27-2.480-1-3.500.28-1.150.28-2.350 0-3.500 0 0-1 0-3 1.500-2.640-.500-5.360-.500-8 0C6 2 5 2 5 2c-.300 1.150-.300 2.350 0 3.500A5.403 5.403 0 0 0 4 9c0 3.500 3 5.500 6 5.500-.390.490-.680 1.050-.850 1.650-.170.600-.220 1.230-.150 1.850v4"/><path d="M9 18c-4.510 2-5-2-7-2"/>',
-  x: '<path d="M4 4l16 16"/><path d="M20 4L4 20"/>',
+  x: '<path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>',   /* the X logo: the thick stroke as an outline, the thin one as a line */
   ig: '<rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.370A4 4 0 1 1 12.630 8 4 4 0 0 1 16 11.370z"/><path d="M17.500 6.500h.010"/>' };
 document.querySelectorAll("[data-ico]").forEach(a => { const m = ICONS[a.dataset.ico]; if (!m) return;
   a.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + m + "</svg>"; });
