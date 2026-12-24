@@ -1,6 +1,6 @@
 [
   {
-    "slug": "brainychamps",
+    "slug": "brainychamps", "handmade": true,
     "tone": "#5a55d6",
     "title": "chess business",
     "outcome": "A chess homework tool that grew into a learning platform, and grew my coaching business to 25 paying users and $10K in revenue in under 5 months.",
@@ -183,10 +183,10 @@
     ]
   },
   {
-    "slug": "filo",
+    "slug": "filo", "handmade": true,
     "tone": "#c4411f",
     "title": "Filo",
-    "outcome": "An AI agent that finds people on X who are ready to buy, and drafts the reply for you.",
+    "outcome": "A buyer intent finder on X.",
     "hero": {
       "img": "filo-dashboard.webp",
       "alt": "Dashboard with total signals, high-intent leads, average score and a chart of signals this week",
@@ -340,7 +340,7 @@
     ]
   },
   {
-    "slug": "mochi",
+    "slug": "mochi", "handmade": true,
     "tone": "#a84a72",
     "title": "Mochi",
     "outcome": "A pixel productivity bunny who lives on my taskbar and gets upset when I am off task.",
@@ -463,7 +463,7 @@
     "video": {
       "file": "mochi-demo.mp4",
       "still": "mochi-demo.jpg",
-      "color": "#f2b5b0",
+      "color": "#f3f3f1",
       "tag": "demo",
       "alt": "Mochi, a pixel bunny, opens her pop-up. I add the task write essay intro, start working, tick it off and take a break"
     },
