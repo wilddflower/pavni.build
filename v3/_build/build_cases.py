@@ -16,7 +16,9 @@ Anything written as [ADD: ...] in the content is a note for Pavni. Notes are hid
 Open a page with ?notes on the end of the address to see them, in green, where they belong.
 A section that has nothing but notes in it is hidden too, until it has real content.
 A picture with "after": "file.webp" is shown as a before/after pair; without it the picture stands alone, full width.
-The nav, footer and scripts are taken from about.html so they stay the same on every page."""
+The nav, footer and scripts are taken from about.html so they stay the same on every page.
+
+An entry with "handmade": true is skipped: its page is written by hand (brainychamps.html, brainychamps-teacher.html, filo.html, mochi.html use v3/study.css)."""
 import html, json, os, re, sys
 
 LIVE = "--live" in sys.argv
@@ -145,6 +147,7 @@ tail = re.sub(r'<footer class="ab-end">.*?</footer>\n', "", tail)   # the closin
 tail = tail.replace("foot social ab-foot", "foot social cs-foot")   # the footer icons line up with this page's own column
 if LIVE: tail = re.sub(r'<script src="edit\.js[^"]*"></script>\n?', "", tail)
 for k, c in enumerate(cases):
+    if c.get("handmade"): print("kept", c["slug"] + ".html", "(written by hand, with study.css)"); continue   # brainychamps, filo and mochi are now written by hand from the Paper pages; this entry only keeps the home tile's details
     h = top.replace("<title>about · pavni labade</title>", "<title>%s · pavni labade</title>" % html.escape(c["title"]))
     end_ = tail.replace('<script src="fun.js', '<script src="motion.js%s"></script>\n<script src="fun.js' % VER, 1) if c.get("motion") else tail   # the walkthrough script, only where a page has one
     out = h + '<main class="cs%s">\n' % (" flat" if c.get("short") else "") + page(c, cases[(k + 1) % len(cases)]) + "\n</main>\n" + SCRIPT + ("\n" + VID if c.get("video") else "") + end_
