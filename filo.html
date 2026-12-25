@@ -12,6 +12,9 @@
     <link rel="stylesheet" href="study.css?v=30" />
     <script>/* motion on, unless reduce motion is set; study.js turns things visible as they arrive. if it never loads, everything shows after 3s */
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]still/.test(location.search) && "IntersectionObserver" in window) { document.documentElement.classList.add("mo"); setTimeout(() => { if (!window.__st) document.documentElement.classList.remove("mo"); }, 3000); }</script>
+    <!-- vercel web analytics: the script is served by vercel itself, so it only runs on the deployed site -->
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
     <a class="skip" href="#content">skip to content</a>
