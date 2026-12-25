@@ -9,7 +9,7 @@ Pavni Labade is a UX designer who builds (second-year Business + CS at UBC). Her
 - Repo: `c:\Users\Pavni\development\github\pavni.build`
 - The redesign is the live site (launched Dec 24, 2026). Its pages sit at the repo root next to `assets/`. Vercel deploys on every push to `main`; `redesign` is the default branch on GitHub and does not deploy. Nothing is pushed without her yes.
 - Home and About go live through `python _build/build.py --live` (no edit bar, no noindex, no drafts). Running it without `--live` brings the preview edit bar and `noindex` back, so never push that build.
-- The earlier design is kept at `old/` and in the separate old-website repo.
+- The earlier design lives in the separate old-website repo, published at https://pavni-old-website.vercel.app/ (the home page's "old website" tile opens it).
 - `v2/` is an older abandoned attempt. Ignore it.
 
 ## How to view it
