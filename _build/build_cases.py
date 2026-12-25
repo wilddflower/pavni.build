@@ -1,11 +1,11 @@
 """Builds every case study page from one layout.
 
-    python v3/_build/build_cases.py          the working preview (notes kept, hidden; edit bar kept)
-    python v3/_build/build_cases.py --live   for publishing: every note, empty section and the edit bar are left out of the pages
+    python _build/build_cases.py          the working preview (notes kept, hidden; edit bar kept)
+    python _build/build_cases.py --live   for publishing: every note, empty section and the edit bar are left out of the pages
 
 content:  _build/cases.json   (one entry per case study; every entry has the same parts)
 styles:   _build/case.css     (copied into the case study block at the end of site.css)
-output:   v3/<slug>.html
+output:   <slug>.html (at the top of the repo)
 
 A case study (BrainyChamps) has a sidebar on the left that stays put (what the project is, the list of sections, role, built with), and the story down the middle.
 It opens with its demo, then one claim with three points, then each design decision with its picture beside it.
@@ -18,7 +18,7 @@ A section that has nothing but notes in it is hidden too, until it has real cont
 A picture with "after": "file.webp" is shown as a before/after pair; without it the picture stands alone, full width.
 The nav, footer and scripts are taken from about.html so they stay the same on every page.
 
-An entry with "handmade": true is skipped: its page is written by hand (brainychamps.html, brainychamps-teacher.html, filo.html, mochi.html use v3/study.css)."""
+An entry with "handmade": true is skipped: its page is written by hand (brainychamps.html, brainychamps-teacher.html, filo.html, mochi.html use study.css)."""
 import html, json, os, re, sys
 
 LIVE = "--live" in sys.argv
@@ -38,7 +38,7 @@ def el(tag, s, cls=""):
     return "<%s%s>%s</%s>" % (tag, ' class="%s"' % cls if cls else "", t(s), tag)
 
 def dims(name):
-    d = open(os.path.join(os.path.dirname(V), "assets", "works", name), "rb").read(40); k = d[12:16]
+    d = open(os.path.join(V, "assets", "works", name), "rb").read(40); k = d[12:16]
     if k == b"VP8X": return int.from_bytes(d[24:27], "little") + 1, int.from_bytes(d[27:30], "little") + 1
     if k == b"VP8L": n = int.from_bytes(d[21:25], "little"); return (n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1
     return int.from_bytes(d[26:28], "little") & 0x3fff, int.from_bytes(d[28:30], "little") & 0x3fff
@@ -46,7 +46,7 @@ def dims(name):
 def pic(f, eager=False):
     """the picture on its mat. "crop": [zoom, x%, y%] zooms into the part that matters, keeping the picture's own shape"""
     w, h = dims(f["img"])
-    img = '<img src="../assets/works/%s" alt="%s" width="%d" height="%d"%s%s>' % (f["img"], html.escape(f["alt"]), w, h, "" if eager else ' loading="lazy"',
+    img = '<img src="assets/works/%s" alt="%s" width="%d" height="%d"%s%s>' % (f["img"], html.escape(f["alt"]), w, h, "" if eager else ' loading="lazy"',
         ' style="transform:scale(%s);transform-origin:%s%% %s%%"' % tuple(f["crop"]) if f.get("crop") else "")
     if f.get("crop"): img = '<div class="crop" style="aspect-ratio:%d/%d">%s</div>' % (w, h, img)
     return '<div class="pic%s">%s</div>' % (" px" if f.get("px") else "", img)
@@ -66,7 +66,7 @@ bullets = lambda bs: '<ul class="plain big">%s</ul>' % "".join(el("li", b) for b
 def video(v):
     """the product video. it loops without sound while it is on screen (VID, below) and has a pause link on the line of its label.
     "still" is the picture shown instead when motion is turned off, and "color" fills the box until the first frame is there"""
-    return '<div class="lead vid"><div class="vid-top">%s<button class="mo-pause" type="button">pause</button></div><div class="pic"><video src="../assets/works/%s" data-still="../assets/works/%s" width="1920" height="1080" style="background:%s" muted loop playsinline preload="metadata" aria-label="%s"></video></div></div>' % (tag(v["tag"]), v["file"], v["still"], v["color"], html.escape(v["alt"]))
+    return '<div class="lead vid"><div class="vid-top">%s<button class="mo-pause" type="button">pause</button></div><div class="pic"><video src="assets/works/%s" data-still="assets/works/%s" width="1920" height="1080" style="background:%s" muted loop playsinline preload="metadata" aria-label="%s"></video></div></div>' % (tag(v["tag"]), v["file"], v["still"], v["color"], html.escape(v["alt"]))
 walk = lambda c: '%s<div class="mo" data-mo="%s"></div>' % (tag("how it works"), c["motion"])
 def lead(c):
     """what a page opens with: its product video, the walkthrough in motion, or the first picture"""

@@ -1,5 +1,5 @@
 /* the shared garden: every flower a visitor draws is kept here, so everyone sees the same meadow.
-   runs as a Vercel function at /api/garden and stores rows in a Supabase table called "flowers" (the SQL to make it is in v3/HANDOFF.md).
+   runs as a Vercel function at /api/garden and stores rows in a Supabase table called "flowers" (the SQL to make it is in HANDOFF.md).
    it needs two environment variables in Vercel:  SUPABASE_URL  and  SUPABASE_SERVICE_ROLE_KEY.
    the table has row level security on and no policies, so nothing but this function can read or write it.
 

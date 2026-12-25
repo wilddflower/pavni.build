@@ -1,4 +1,4 @@
-"""Rebuilds v3/index.html from home_template.html and v3/about.html from about_template.html. Run from anywhere:  python v3/_build/build.py   (add --live to leave out the edit bar, the noindex tag and everything still marked as a draft)
+"""Rebuilds index.html from home_template.html and about.html from about_template.html, at the top of the repo. Run from anywhere:  python _build/build.py   (add --live to leave out the edit bar, the noindex tag and everything still marked as a draft)
 Both pages are generated: edit the templates, never index.html or about.html directly. Run this before build_cases.py, which copies its nav and footer from about.html."""
 import json, os, re, sys
 LIVE = "--live" in sys.argv   # for publishing: no edit bar, and search engines may index the page

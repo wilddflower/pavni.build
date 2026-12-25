@@ -287,7 +287,7 @@ main > .sec:last-child { padding-bottom: 56px; }   /* the meadow follows straigh
 .m-say { margin: 0 0 0 6px; min-width: 0; } .m-say b { font-weight: 400; color: var(--ink); }
 .m-line { position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: #e8502f; transform: scaleX(0); transform-origin: 0 50%; }   /* how long she has been off task */
 .off .m-line { transform: scaleX(1); transition: transform 5s linear; }
-.m-bun { aspect-ratio: 170 / 226; background: url(../assets/works/mochi-line.webp) calc(var(--x, 0) / 678 * 100%) 0 / calc(848 / 170 * 100%) 100% no-repeat; image-rendering: pixelated; image-rendering: crisp-edges; transform-origin: 50% 100%; animation: m-bob 2.4s steps(2, jump-none) infinite; }
+.m-bun { aspect-ratio: 170 / 226; background: url(assets/works/mochi-line.webp) calc(var(--x, 0) / 678 * 100%) 0 / calc(848 / 170 * 100%) 100% no-repeat; image-rendering: pixelated; image-rendering: crisp-edges; transform-origin: 50% 100%; animation: m-bob 2.4s steps(2, jump-none) infinite; }
 .m-task .m-bun { position: absolute; right: 18px; bottom: calc(100% - 3px); width: 64px; }   /* she sits on the top edge of the taskbar */
 .m-bun.react { animation: m-squash .28s cubic-bezier(.2, .8, .2, 1); }
 @keyframes m-bob { 50% { transform: translateY(-3px); } }

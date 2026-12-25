@@ -3,1370 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pavni Labade</title>
-<meta name="description" content="Pavni Labade, a second-year Business + Computer Science student at UBC. Builder, creative, dreamer &amp; doer. Open to winter &amp; summer ’27 internship opportunities.">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://www.pavnilabade.com/">
-<!-- link previews (iMessage, LinkedIn, Slack, WhatsApp, X): the hero is the thumbnail. these need full addresses;
-     if the domain ever changes, update https://www.pavnilabade.com/ in canonical, og:url, og:image and twitter:image -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Pavni Labade">
-<meta property="og:url" content="https://www.pavnilabade.com/">
-<meta property="og:title" content="Pavni Labade">
-<meta property="og:description" content="Builder, creative, dreamer &amp; doer. Business + CS @ UBC, open to winter &amp; summer ’27 internship opportunities.">
-<meta property="og:image" content="https://www.pavnilabade.com/assets/og.jpg?v=3">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pavni’s homepage: “hi! i’m pavni” beside a collage of keepsakes held up by magnets">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.pavnilabade.com/assets/og.jpg?v=3">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("js");</script>
-<!-- vercel web analytics: the script is served by vercel itself, so it only runs on the deployed site -->
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<style>
-  :root {
-    --paper: #ffffff;
-    --ink: #1d1d1f;
-    --mute: #5b6ac6;   /* the one accent blue: periwinkle */
-    --line: #e3e7fb;
-    --blue: #4a63f0;   /* interactive: hovers + links */
-    --peri: #5b6ac6;
-    --blue-50: #f5f7ff;
-    --blue-100: #e8ecff;
-    --blue-200: #d3daff;
-    --fold-back: #d9dfff;
-    --fold-front: #ebeeff;
-    --edge: max(40px, calc((100vw - 1240px) / 2 + 40px));
-    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--paper); color: var(--ink); font-family: var(--sans); letter-spacing: -0.015em; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  ::selection { background: var(--blue-100); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  /* top bar: centred links, frosted once you scroll */
-  .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 10; height: 72px; pointer-events: none; border-bottom: 1px solid transparent; transition: background-color .3s, border-color .3s; }
-  .bar.scrolled { background: rgba(255,255,255,.94); -webkit-backdrop-filter: saturate(160%) blur(12px); backdrop-filter: saturate(160%) blur(12px); border-bottom-color: rgba(0,0,0,.06); }
-  .bar nav { height: 100%; max-width: 1240px; margin: 0 auto; padding: 16px 40px 0; display: flex; justify-content: center; align-items: center; gap: 32px; font-size: 14px; font-weight: 500; letter-spacing: -0.02em; }
-  .bar a { pointer-events: auto; color: var(--peri); text-decoration: none; text-underline-offset: 5px; text-decoration-thickness: 1px; transition: opacity .2s, color .2s; }
-  .bar a:hover { color: var(--blue); text-decoration: underline; text-decoration-color: var(--blue); }
-  /* resume: a tiny note under the word (hover on laptops, click or tap anywhere) instead of a link that jumps straight to email */
-  .resume { position: relative; pointer-events: auto; }
-  .nav-btn { font: inherit; letter-spacing: inherit; color: var(--peri); background: none; border: 0; padding: 0; cursor: pointer; text-underline-offset: 5px; text-decoration-thickness: 1px; transition: color .2s; }
-  .nav-btn:hover, .resume.open .nav-btn { color: var(--blue); text-decoration: underline; text-decoration-color: var(--blue); }
-  .nav-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
-  .resume-note { position: absolute; top: calc(100% + 12px); left: 50%; transform: translate(-50%, -4px); white-space: nowrap; padding: 7px 13px; border-radius: 980px; font-size: 12.5px; font-weight: 500; letter-spacing: -0.01em; color: #1f2d66;
-    background: rgba(255,255,255,.92); -webkit-backdrop-filter: saturate(180%) blur(10px); backdrop-filter: saturate(180%) blur(10px);
-    box-shadow: 0 0 0 .5px rgba(31,45,102,.16), 0 2px 4px rgba(31,45,102,.06), 0 10px 22px -10px rgba(31,45,102,.35); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; }
-  .resume-note { display: flex; align-items: center; gap: 4px; padding-right: 7px; }
-  .resume-note .copy { width: 26px; height: 26px; margin: -4px 0; border-radius: 50%; color: var(--blue); }
-  .resume-note .copy::after { content: ""; position: absolute; inset: -9px; }
-  .resume-note .copy:hover { background: var(--blue-100); }
-  .resume-note::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
-  .bar .resume-note a { color: var(--blue); text-decoration: underline; text-decoration-color: rgba(74,99,240,.4); }
-  .bar .resume-note a:hover { text-decoration-color: var(--blue); }
-  .resume.open .resume-note, .nav-btn:focus-visible + .resume-note, .resume-note:focus-within { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-  @media (hover: hover) and (pointer: fine) { .resume:hover .resume-note { opacity: 1; visibility: visible; transform: translate(-50%, 0); } }
-  /* a roomier tap target than the word itself */
-  .bar nav > a, .nav-btn { position: relative; }
-  .bar nav > a::after, .nav-btn::after { content: ""; position: absolute; inset: -14px -10px; }
-  section, footer { scroll-margin-top: 72px; }
-
-  /* hero */
-  .hero { position: relative; overflow: hidden; overflow: clip; }
-  .hero-in { height: 100vh; height: 100svh; min-height: 520px; display: flex; align-items: center; justify-content: space-between; gap: clamp(32px, 4vw, 64px); max-width: 1240px; margin: 0 auto; padding: calc(72px + 2vh) 40px calc(48px + 3vh); position: relative; }
-  .hello h1 { font-weight: 600; }
-  .hi { display: block; font-size: clamp(20px, 2vw, 26px); font-weight: 500; color: var(--mute); letter-spacing: -0.02em; }
-  .name { display: block; font-size: clamp(72px, min(11.5vw, 19.5vh), 180px); letter-spacing: -0.055em; line-height: 1; margin: 0 0 16px -0.04em; padding-bottom: .06em; }
-  .roles .lead { color: var(--ink); }
-  .roles { font-size: clamp(20px, 2vw, 26px); font-weight: 500; color: var(--mute); letter-spacing: -0.022em; line-height: 1.3; text-wrap: balance; }
-  .meta { margin-top: 28px; font-size: 15px; color: var(--mute); line-height: 1.7; letter-spacing: -0.01em; }
-  .meta b { color: var(--ink); font-weight: 500; white-space: nowrap; }
-  .meta .nw { white-space: nowrap; }
-  .meta a { color: inherit; text-decoration: underline; text-decoration-color: var(--peri); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
-  .meta a:hover { color: var(--blue); text-decoration-color: var(--blue); }
-  /* availability badge + the two things a recruiter wants: resume and email */
-  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 14px 0 0 -10px; }
-  /* email, linkedin, github, x: plain icons in the accent blue */
-  .cta a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--peri); transition: color .2s, transform .3s cubic-bezier(.34,1.56,.64,1); }
-  .cta a svg { display: block; width: 24px; height: 24px; }
-  .cta a:hover { color: var(--blue); transform: translateY(-2px); }
-  .cta a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-
-  /* name hops in letter by letter, roles word by word (spans added by the script below) */
-  .word { display: inline-block; white-space: nowrap; }
-  .js .ch { display: inline-block; animation: hop .8s cubic-bezier(.34,1.56,.64,1) both; }
-  .js .meta { animation: rise .8s ease 1.4s both; }
-  .js .cta { animation: rise .8s ease 1.6s both; }
-  @keyframes hop { from { opacity: 0; transform: translateY(.5em) scale(.92); } to { opacity: 1; transform: none; } }
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-
-  .down { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); color: var(--mute); padding: 8px; animation: nudge 2.4s ease-in-out infinite; }
-  .down:hover { color: var(--ink); }
-  .down svg { display: block; }
-  @keyframes nudge { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
-
-  /* sections */
-  .section { max-width: 1240px; margin: 0 auto; padding: 120px 40px; }
-  /* section headings: quiet lowercase labels, so the name stays the one giant word on the page */
-  .heading { margin: 0; font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; color: var(--peri); }
-
-  /* works: a sideways shelf of folders */
-  .works { padding: 120px 0 100px; }
-  .works-head { max-width: 1240px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: flex-end; }
-  .arrows { display: flex; gap: 8px; transition: opacity .25s; }
-  .arrows.idle { opacity: 0; pointer-events: none; }
-  .arrows button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--blue-200); background: var(--paper); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background-color .2s, opacity .2s; }
-  .arrows button:hover { background: var(--blue-50); }
-  .arrows button:disabled { opacity: .3; cursor: default; background: var(--paper); }
-  .seg-row { max-width: 1240px; margin: 28px auto 0; padding: 0 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 980px; background: #eef1ff; }
-  .seg { transition: background-color .3s; }
-  .seg[data-active="experience"] { background: #e8ebf7; }
-  .seg[data-active="community"] { background: #e9edff; }
-  .seg button[data-seg="projects"] { --seg: var(--peri); }
-  .seg button[data-seg="experience"] { --seg: #1f2d66; }
-  .seg button[data-seg="community"] { --seg: #3a53d9; }
-  /* a touch deeper while it isn't selected, so it stays readable on the tinted track */
-  .seg button[data-seg="projects"][aria-selected="false"] { color: #4f5fbd; }
-  .seg button { font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.015em; color: var(--seg); background: none; border: 0; border-radius: 980px; padding: 9px 20px; min-height: 40px; cursor: pointer; transition: background-color .25s, color .25s, box-shadow .25s; }
-  .seg button:hover { background: rgba(255,255,255,.75); }
-  .seg button[aria-selected="true"] { background: var(--seg); color: #fff; box-shadow: 0 1px 2px rgba(31,45,102,.2), 0 4px 12px rgba(31,45,102,.18); }
-  .seg button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .arrows.off { display: none; }
-  .swap { animation: swap .5s cubic-bezier(.3,.7,.3,1) both; }
-  @keyframes swap { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  /* experience: a row of navy-tinted cards; the one you point at opens up to show the details */
-  .panel { max-width: 1240px; margin: 0 auto; padding: 48px 40px 24px; }
-  [role="tabpanel"][hidden] { display: none; }
-  .xp-row { display: flex; gap: 16px; height: 380px; }
-  .xp { position: relative; isolation: isolate; overflow: hidden; flex: 1 1 0; min-width: 0; border-radius: 26px; padding: 26px 28px 24px; background: #dfe5fb; color: #1f2d66; cursor: pointer; transition: flex-grow .6s cubic-bezier(.3,.7,.3,1), background-color .4s; }
-  .xp::before, .xp::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; background: rgba(255,255,255,.5); transition: transform .6s cubic-bezier(.3,.7,.3,1); }
-  .xp::before { width: 150px; height: 150px; left: -40px; bottom: -50px; }
-  .xp::after { width: 64px; height: 64px; left: 84px; bottom: 60px; }
-  .xp.on { flex-grow: 2.3; background: #f1f3fa; cursor: default; }
-  /* a card with no picture doesn't need as much room when it opens */
-  .xp.on:not(:has(.xp-pic)) { flex-grow: 1.5; }
-  .xp.on::before { transform: scale(1.25); }
-  /* on laptops the small bubble drifts down as a card opens, clear of the last line */
-  @media (min-width: 1101px) { .xp.on::after { transform: translateY(12px); } }
-  .xp-text { position: relative; height: 100%; display: flex; flex-direction: column; max-width: 100%; transition: max-width .6s; }
-  .xp.on:has(.xp-pic) .xp-text { max-width: 50%; }
-  .xp-when { min-height: 1.5em; font-size: 13px; font-weight: 500; color: #1f2d66; letter-spacing: 0; }
-  .xp-title { margin-top: 6px; font-size: clamp(22px, 2vw, 27px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; color: #16224f; }
-  /* the company's logo shares the top line with the dates */
-  .xp-text { display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-auto-rows: min-content; column-gap: 12px; align-content: start; }
-  .xp-text > * { grid-column: 1 / -1; }
-  .xp-logo { grid-row: 1; grid-column: 1; display: block; width: 34px; height: 34px; border-radius: 8px; object-fit: cover; background: #fff; box-shadow: 0 0 0 1px rgba(31,45,102,.1), 0 2px 5px -2px rgba(31,45,102,.25); }
-  .xp-text:has(> .xp-logo) > .xp-when { grid-row: 1; grid-column: 2; align-self: center; min-height: 0; }
-  .xp-text:has(> .xp-logo) > .xp-title { margin-top: 12px; }
-  .xp-org { margin-top: 8px; font-size: 14px; line-height: 1.4; color: #46508f; }
-  /* the resume lines show on the card that's open (all of them on phones) */
-  .xp-desc { margin: 14px 0 0; padding-left: 18px; display: grid; gap: 6px; }
-  /* on laptops a closed card tucks its lines out of sight, but a screen reader can still read them */
-  @media (min-width: 1101px) { .xp:not(.on) .xp-desc { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
-  .xp.on .xp-desc { animation: xp-in .4s ease .28s both; }
-  @keyframes xp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  .xp-desc li { padding-left: 2px; font-size: 15px; line-height: 1.45; color: #46508f; }
-  .xp-desc li::marker { color: var(--peri); }
-  .xp-desc b { font-weight: 600; color: #1f2d66; }
-  .xp-foot { position: absolute; left: 0; bottom: 0; width: max-content; display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 500; color: #1f2d66; text-decoration: none; border-radius: 980px; }
-  .xp-go { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #1f2d66; box-shadow: 0 1px 2px rgba(0,0,0,.08); transition: background-color .3s, color .3s, transform .3s; }
-  .xp.on .xp-go { background: #1f2d66; color: #fff; }
-  .xp-foot:hover .xp-go { transform: rotate(45deg); }
-  .xp-foot:focus-visible { outline: 2px solid #1f2d66; outline-offset: 4px; }
-  .xp-pic { position: absolute; top: 18px; right: 18px; bottom: 18px; width: calc(46% - 18px); border-radius: 18px; overflow: hidden; background: #fff; opacity: 0; transform: translateX(24px) scale(.96); transition: opacity .35s, transform .5s cubic-bezier(.3,.7,.3,1); }
-  .xp.on .xp-pic { opacity: 1; transform: none; transition-delay: .18s; }
-  .xp-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  /* community: glossy cards with the photo soft in the background; they tilt toward the pointer and catch the light.
-     the link (.oc) stays flat so it's a steady target under the pointer; only the card inside it (.oc-card) tilts */
-  .oc-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; padding-top: 8px; }
-  .oc { --rx: 0deg; --ry: 0deg; --gx: 30%; --gy: 0%; display: flex; min-width: 0; border-radius: 26px; color: #1f2d66; text-decoration: none; }
-  .oc:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-  .oc-card { position: relative; isolation: isolate; flex: 1; min-width: 0; min-height: 210px; border-radius: 26px; padding: 26px 28px 28px; display: flex; flex-direction: column;
-    background: linear-gradient(160deg, #f3f5ff 0%, #e2e7ff 100%); border: 1px solid #e3e7fb; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(31,45,102,.06), 0 18px 36px -24px rgba(31,45,102,.45);
-    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
-  .oc.tilting .oc-card { transition: transform .1s linear, box-shadow .4s; }
-  /* the photo: soft behind the words, fully clear when you point at the card; it fades in once it has loaded */
-  .oc-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; transition: opacity .5s; }
-  .js .oc-photo:not(.in) { opacity: 0; }
-  .oc-photo img { position: absolute; left: -6px; top: -6px; width: calc(100% + 12px); height: calc(100% + 12px); object-fit: cover; opacity: .82; filter: blur(.4px); transition: opacity .5s, filter .5s; }
-  /* a light wash low down so the words stay easy to read */
-  .oc-photo::after { content: ""; position: absolute; inset: 0;
-    background: radial-gradient(130% 78% at 0% 100%, rgba(238,241,255,.64) 0%, rgba(238,241,255,.44) 48%, rgba(238,241,255,0) 78%),
-      linear-gradient(180deg, rgba(238,241,255,0) 24%, rgba(238,241,255,.74) 54%, rgba(238,241,255,.92) 100%); }
-  /* gloss: a soft reflection across the top, always there */
-  .oc-card::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(160deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.1) 26%, rgba(255,255,255,0) 40%); }
-  /* shine: a glow that follows the pointer… */
-  .oc-card::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s;
-    background: radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.62), rgba(255,255,255,.2) 24%, rgba(255,255,255,0) 50%); }
-  /* …and a streak of light that sweeps across as you arrive */
-  .oc-shine { position: absolute; inset: 0; z-index: 3; border-radius: inherit; overflow: hidden; pointer-events: none; }
-  .oc-shine::before { content: ""; position: absolute; top: -40%; bottom: -40%; left: -60%; width: 45%; opacity: 0; transform: rotate(18deg);
-    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75) 50%, rgba(255,255,255,0)); }
-  @keyframes oc-sweep { 0% { opacity: 0; transform: translateX(0) rotate(18deg); } 12% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; transform: translateX(400%) rotate(18deg); } }
-  /* the hover looks are for a mouse or trackpad (a tap on a phone would leave them stuck on); keyboard focus gets them too */
-  @media (hover: hover) and (pointer: fine) {
-    .oc:hover .oc-card { box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 4px rgba(31,45,102,.08), 0 34px 54px -28px rgba(31,45,102,.55); }
-    .oc:hover .oc-photo img { opacity: .94; filter: none; }
-    .oc:hover .oc-card::after { opacity: 1; }
-    .oc:hover .oc-shine::before { animation: oc-sweep 1.1s ease-in-out; }
-  }
-  .oc:focus-visible .oc-photo img { opacity: .94; filter: none; }
-  .oc:focus-visible .oc-card::after { opacity: 1; }
-  .oc:focus-visible .oc-shine::before { animation: oc-sweep 1.1s ease-in-out; }
-  /* the words sit above the light layers, so the glow and the sweep light the photo but never wash out the text */
-  .oc-role, .oc-name { position: relative; z-index: 4; text-shadow: 0 0 10px rgba(238,241,255,.95), 0 0 3px rgba(238,241,255,.95); }
-  .oc-role { margin: auto 0 0; padding-top: 28px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; color: #2f3b85; letter-spacing: 0; }
-  .oc-logo { flex: none; width: 30px; height: 30px; border-radius: 7px; box-shadow: 0 0 0 1px rgba(31,45,102,.1), 0 2px 5px -2px rgba(31,45,102,.25); }
-  .oc-name { margin: 6px 0 0; font-size: clamp(20px, 1.8vw, 23px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; color: #16224f; text-wrap: balance; }
-
-  /* project paper: flies out of its folder and opens as a clean project page */
-  html.paper-open { overflow: hidden; }
-  .paper-dlg { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 24px; border: 0; background: transparent; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(31,45,102,.25) transparent; }
-  .paper-dlg:not([open]) { display: none; }
-  .paper-dlg::backdrop { background: rgba(22,34,79,.35); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-  .paper { position: relative; width: min(1600px, 100%); min-height: calc(100svh - 48px); margin: 0 auto; padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 88px) clamp(40px, 5vw, 80px); border-radius: 28px; background: #fff; color: var(--ink); transform-origin: 50% 0; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 24px 60px rgba(22,34,79,.3); }
-  .paper-body { outline: none; }
-  .paper-close { position: fixed; z-index: 2; top: 40px; right: calc(max(24px, (100% - 1600px) / 2) + 18px); width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(241,243,250,.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--ink); cursor: pointer; transition: transform .3s cubic-bezier(.34,1.56,.64,1), background-color .2s; }
-  .paper-close:hover { transform: rotate(90deg); background: #e8ecff; }
-  .paper-close:focus { outline: none; }
-  .paper-close:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-
-  .paper-head { text-align: center; }
-  .paper-icon { position: relative; overflow: hidden; width: 76px; height: 76px; margin: 0 auto; border-radius: 22px; display: grid; place-items: center; color: #fff;
-    background: linear-gradient(160deg, #9aa6f2, #5563b0 55%, #3d4a9a); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -6px 12px rgba(0,0,0,.14), 0 12px 26px -10px rgba(85,99,176,.7); }
-  .paper-icon::after { content: ""; position: absolute; left: 9%; right: 9%; top: 5%; height: 46%; border-radius: 18px 18px 50% 50%; background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0)); pointer-events: none; }
-  .paper-icon.is-img { width: 96px; height: 96px; border-radius: 26px; background: #dddddd; box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 0 0 1px rgba(0,0,0,.04), 0 12px 26px -10px rgba(22,34,79,.35); }
-  .paper-icon.is-img::after { opacity: .45; }
-  .paper-icon.is-img img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-  .paper-icon svg { position: relative; z-index: 1; width: 46px; height: 46px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.2)); }
-  .paper h2 { margin: 26px 0 0; font-size: clamp(36px, 5.4vw, 60px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; }
-  .paper-tag { margin: 18px auto 0; max-width: 40em; font-size: clamp(17px, 1.7vw, 20px); line-height: 1.45; letter-spacing: -0.015em; color: #6b7086; }
-
-  .paper figure { position: relative; margin: clamp(36px, 5vw, 56px) 0 0; }
-  .paper figure.single { max-width: 1100px; margin-left: auto; margin-right: auto; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; border: 1px solid #ececf2; background: #fafbff; }
-  .paper figure.single img { display: block; width: 100%; height: 100%; object-fit: contain; }
-  /* a small line of artwork that sits straight on the page, no box (Mochi's bunnies) */
-  .paper figure.strip { text-align: center; }
-  .paper figure.strip img { max-width: 100%; height: auto; }
-  .paper figure.empty { aspect-ratio: 16 / 7; border-radius: 22px; overflow: hidden; }
-  .paper figure .shot-empty { height: 100%; }
-  /* screenshots slide past on a loop as glossy tiles; hover to pause */
-  .paper figure.is-loop { height: clamp(200px, min(30vw, 42vh), 440px); padding: 10px 0 24px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-  .pg-run { display: flex; height: 100%; width: max-content; animation: pg-loop calc(var(--n) * 5s) linear infinite; }
-  .is-loop:hover .pg-run, .pg.paused .pg-run { animation-play-state: paused; }
-  .pg { position: relative; }
-  /* play / pause for the moving strip, a little frosted button */
-  .pg-toggle { position: absolute; right: calc(6% + 6px); bottom: 36px; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; color: #1f2d66; cursor: pointer;
-    background: rgba(255,255,255,.8); -webkit-backdrop-filter: saturate(180%) blur(10px); backdrop-filter: saturate(180%) blur(10px);
-    box-shadow: inset 0 1px 0 #fff, 0 0 0 .5px rgba(31,45,102,.16), 0 1px 2px rgba(31,45,102,.08), 0 6px 14px -8px rgba(31,45,102,.4); transition: transform .25s cubic-bezier(.34,1.56,.64,1), background-color .2s; }
-  .pg-toggle:hover { transform: scale(1.06); background: #fff; }
-  .pg-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .pg-toggle .play, .pg.paused .pg-toggle .pause { display: none; }
-  .pg.paused .pg-toggle .play { display: block; }
-  .pg-slide { position: relative; flex: none; height: 100%; aspect-ratio: var(--ratio, 16 / 9); margin-right: 16px; border-radius: 16px; overflow: hidden; background: #fff;
-    box-shadow: 0 1px 2px rgba(22,34,79,.1), 0 10px 22px -8px rgba(22,34,79,.3); }
-  .pg-slide::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(155deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.12) 32%, rgba(255,255,255,0) 48%), linear-gradient(0deg, rgba(31,45,102,.06), rgba(31,45,102,0) 40%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(31,45,102,.08); }
-  .pg-slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  @keyframes pg-loop { to { transform: translateX(-50%); } }
-
-  .paper-details { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 40px clamp(48px, 7vw, 120px); margin-top: clamp(48px, 6vw, 80px); align-items: start; text-align: left; }
-  .paper-meta { position: sticky; top: 24px; margin: 0; display: grid; gap: 22px; }
-  .paper-meta dt { font-size: 13px; color: #6b7086; }
-  .paper-meta dd { margin: 4px 0 0; font-size: 19px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; }
-  .paper-results { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
-  .paper-results li { font-size: 15px; font-weight: 400; letter-spacing: 0; color: #4b5480; }
-  .paper-results b { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: #1f2d66; }
-  .paper-links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .paper-links a { padding: 9px 16px; border-radius: 980px; background: #1f2d66; color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
-  .paper-links a:hover { transform: translateY(-2px); }
-  .paper-links a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .paper-sec + .paper-sec { margin-top: 44px; }
-  .paper-sec h3 { margin: 0 0 14px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
-  .paper-sec p { margin: 0; max-width: 72ch; font-size: 17px; line-height: 1.6; color: #3d4256; }
-  .paper-sec p + p { margin-top: 14px; }
-  .paper-sec ul { margin: 0; max-width: 76ch; padding-left: 20px; display: grid; gap: 10px; }
-  .paper-sec li { padding-left: 4px; font-size: 17px; line-height: 1.55; color: #3d4256; }
-  .paper-sec li::marker { color: var(--peri); }
-  .paper-sec li b { color: var(--ink); font-weight: 600; }
-  .paper .todo { font-style: italic; color: #8a93bb; }
-  /* a way back at the end of the page, where your thumb already is on a phone */
-  .paper-end { margin-top: clamp(48px, 6vw, 72px); text-align: center; }
-  .paper-back { font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.015em; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 22px 0 16px; border: 0; border-radius: 980px; background: var(--blue-50); color: #1f2d66; cursor: pointer; transition: background-color .2s; }
-  .paper-back:hover { background: var(--blue-100); }
-  .paper-back:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .paper > * { transition: opacity .25s; }
-  .paper.flying > * { opacity: 0; }
-
-  .shelf { display: flex; gap: 28px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--edge); padding: 64px var(--edge) 24px; scrollbar-width: none; }
-  .shelf::-webkit-scrollbar { display: none; }
-  .shelf::after { content: ""; flex: 0 0 1px; }
-
-  .folder { position: relative; flex: none; width: 360px; height: 280px; scroll-snap-align: start; color: var(--ink); text-decoration: none; outline: none; }
-  .folder .tab { position: absolute; left: 0; bottom: 100%; margin-bottom: -1px; width: 38%; height: 26px; background: var(--fold-back); border-radius: 12px 12px 0 0; }
-  .folder .back { position: absolute; inset: 0; background: var(--fold-back); border-radius: 0 16px 16px 16px; }
-  .folder .sheet { position: absolute; left: 14px; right: 14px; top: 14px; height: 190px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 16px rgba(0,0,0,.06); transition: transform .55s cubic-bezier(.34,1.45,.64,1); }
-  .folder .sheet img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-  .folder .front { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: var(--fold-front); border-radius: 16px; padding: 18px 22px 16px; display: flex; flex-direction: column; gap: 6px; transform-origin: 50% 100%; box-shadow: 0 -10px 24px rgba(0,0,0,.05); transition: transform .55s cubic-bezier(.34,1.45,.64,1); }
-  .folder .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .folder .title { font-size: 22px; font-weight: 600; letter-spacing: -0.025em; color: var(--fold-ink, var(--ink)); }
-  .folder .yr { font-size: 13px; color: var(--fold-sub, #4b5480); font-variant-numeric: tabular-nums; }
-  .folder .sum { font-size: 15px; color: var(--fold-sub, #4b5480); line-height: 1.4; }
-  .folder .go { margin-top: auto; font-size: 13px; color: var(--fold-sub, #4b5480); transition: color .2s; }
-  .folder:hover .sheet, .folder:focus-visible .sheet, .folder.open .sheet { transform: translateY(-44px) rotate(-1.5deg); }
-  .folder:hover .front, .folder:focus-visible .front, .folder.open .front { transform: translateY(10px); }
-  .folder:hover .go, .folder:focus-visible .go { color: var(--fold-ink, var(--ink)); }
-  /* each folder a shade of blue, light to deep */
-  .folder.sky        { --fold-back: #cfe0ff; --fold-front: #e5efff; }
-  .folder.cornflower { --fold-back: #9fb2ff; --fold-front: #b8c7ff; --fold-sub: #2f3a73; }
-  .folder.royal      { --fold-back: #3d56e6; --fold-front: #4a63f0; --fold-ink: #fff; --fold-sub: #fff; }
-  .folder.navy       { --fold-back: #16224f; --fold-front: #1f2d66; --fold-ink: #fff; --fold-sub: #c9d3ff; }
-  /* the ring sits outside the folder, on the white page, so it shows on every shade of blue */
-  .folder:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; border-radius: 16px; }
-  /* phones: small dots under the shelf show how many folders there are and which one you're on */
-  .dots { display: none; }
-
-  /* stand-in until a real screenshot goes in the folder */
-  .shot-empty { height: 100%; background: var(--blue-50); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-  .shot-empty i { display: block; height: 8px; border-radius: 4px; background: var(--blue-100); }
-  .shot-empty i:nth-child(1) { width: 40%; height: 10px; }
-  .shot-empty i:nth-child(2) { width: 85%; }
-  .shot-empty i:nth-child(3) { width: 65%; }
-
-  /* about: one centred column, big friendly type, blue links */
-  .about-col { max-width: 990px; }
-  .about-body { margin-top: 24px; }
-  .about-body p { margin: 0; font-size: clamp(21px, 2.15vw, 31px); line-height: 1.38; font-weight: 400; letter-spacing: -0.022em; color: var(--ink); }
-  .about-body p + p { margin-top: 1.05em; }
-  .about-body a { color: var(--blue); text-decoration: none; transition: color .2s; }
-  .about-body a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-  .about-body a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
-
-  /* the magnet collage: photos + bits and pieces floating right on the page; drag them around */
-  /* the magnets can sit anywhere in the hero: x/y are % of this area, sizes scale with it */
-  .board { position: absolute; left: 40px; right: 40px; top: calc(72px + 2vh); bottom: calc(48px + 3vh); container-type: size; --u: min(.58cqw, 1.425cqh); pointer-events: none; }
-  .board .item { pointer-events: auto; }
-  .board.hold .item { visibility: hidden; }
-  .hello .hint { margin-top: 16px; text-align: left; }
-  /* a hand-drawn highlighter swipe behind the hint */
-  .hint mark { position: relative; isolation: isolate; background: none; color: #46508f; font-weight: 500; padding: .1em .35em; white-space: nowrap; }
-  .hint mark::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: .15em; bottom: .05em; background: rgba(159,178,255,.45);
-    border-radius: .55em .25em .6em .3em / .45em .6em .35em .55em; transform: rotate(-1.2deg) skewX(-10deg); transform-origin: left center; }
-  .js .hint mark::before { animation: swipe .55s cubic-bezier(.3,.7,.3,1) 2.1s both; }
-  @keyframes swipe { from { transform: rotate(-1.2deg) skewX(-10deg) scaleX(0); } to { transform: rotate(-1.2deg) skewX(-10deg) scaleX(1); } }
-  .item { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * calc(1 * var(--u))); transform: rotate(var(--r, 0deg)); transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s; touch-action: pan-y; -webkit-touch-callout: none; cursor: grab; user-select: none; -webkit-user-select: none; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 14px rgba(20,30,80,.12); }
-  .item:hover { transform: rotate(var(--r, 0deg)) translateY(-2px) scale(1.03); box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 14px 28px rgba(20,30,80,.18); }
-  .board .item { will-change: transform; }
-  .item.dragging { cursor: grabbing; transition: transform .18s ease-out, box-shadow .2s; transform: rotate(var(--r, 0deg)) scale(1.06); box-shadow: 0 20px 40px rgba(20,30,80,.25); }
-  .item img { pointer-events: none; }
-  /* star confetti: a sprinkle behind everything, not draggable */
-  .board .item.confetti { pointer-events: none; cursor: default; box-shadow: none; }
-  .item.confetti > img { display: block; width: 100%; height: auto; filter: drop-shadow(0 1px 1px rgba(0,0,0,.12)); }
-  .js .item.confetti { animation: sprinkle 1.1s ease 2.4s both; }
-  @keyframes sprinkle { from { opacity: 0; transform: rotate(var(--r, 0deg)) scale(.94); } to { opacity: 1; transform: rotate(var(--r, 0deg)); } }
-  /* chrome star magnets, alternating dark gunmetal and light silver */
-  .mag { --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0.1' y1='0' x2='0.9' y2='1'%3E%3Cstop offset='0' stop-color='%23c9ccd2'/%3E%3Cstop offset='0.22' stop-color='%235e636b'/%3E%3Cstop offset='0.45' stop-color='%2323262b'/%3E%3Cstop offset='0.62' stop-color='%238b9098'/%3E%3Cstop offset='0.8' stop-color='%2334383e'/%3E%3Cstop offset='1' stop-color='%2315171a'/%3E%3C/linearGradient%3E%3CradialGradient id='h' cx='0.35' cy='0.3' r='0.5'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.3' stdDeviation='1' flood-color='%23000' flood-opacity='.35'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url%28%23s%29' d='M12 2.2l3 6.1 6.7 1-4.9 4.7 1.2 6.7L12 17.5l-6 3.2 1.2-6.7L2.3 9.3l6.7-1z' fill='url%28%23c%29' stroke='url%28%23c%29' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M12 2.2l3 6.1 6.7 1-4.9 4.7 1.2 6.7L12 17.5l-6 3.2 1.2-6.7L2.3 9.3l6.7-1z' fill='url%28%23h%29' transform='translate%2812 12%29 scale%28.62%29 translate%28-12 -12%29'/%3E%3Cpath d='M12 2.2l3 6.1 6.7 1-4.9 4.7 1.2 6.7L12 17.5l-6 3.2 1.2-6.7L2.3 9.3l6.7-1z' fill='none' stroke='%23e6e8ec' stroke-width='.5' stroke-linejoin='round' opacity='.7'/%3E%3Cellipse cx='9' cy='8' rx='2.2' ry='1' fill='%23fff' opacity='.85' transform='rotate%28-35 9 8%29'/%3E%3C/svg%3E"); }
-  .mag.ceramic::before { background-image: url("assets/magnets/star-ceramic.webp"); width: calc(9.6 * var(--u)); height: calc(9.6 * var(--u)); margin-left: calc(-4.8 * var(--u)); top: calc(-4.6 * var(--u)); transform: rotate(10deg); filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
-  .mag.alt { --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0.1' y1='0' x2='0.9' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='0.25' stop-color='%23c6cad0'/%3E%3Cstop offset='0.45' stop-color='%238e949c'/%3E%3Cstop offset='0.62' stop-color='%23f1f3f5'/%3E%3Cstop offset='0.82' stop-color='%23a4a9b1'/%3E%3Cstop offset='1' stop-color='%236c7178'/%3E%3C/linearGradient%3E%3CradialGradient id='h' cx='0.35' cy='0.3' r='0.5'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.3' stdDeviation='1' flood-color='%23000' flood-opacity='.35'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url%28%23s%29' d='M12 2.5C13 8.6 15.4 11 21.5 12 15.4 13 13 15.4 12 21.5 11 15.4 8.6 13 2.5 12 8.6 11 11 8.6 12 2.5z' fill='url%28%23c%29' stroke='url%28%23c%29' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M12 2.5C13 8.6 15.4 11 21.5 12 15.4 13 13 15.4 12 21.5 11 15.4 8.6 13 2.5 12 8.6 11 11 8.6 12 2.5z' fill='url%28%23h%29' transform='translate%2812 12%29 scale%28.62%29 translate%28-12 -12%29'/%3E%3Cpath d='M12 2.5C13 8.6 15.4 11 21.5 12 15.4 13 13 15.4 12 21.5 11 15.4 8.6 13 2.5 12 8.6 11 11 8.6 12 2.5z' fill='none' stroke='%23ffffff' stroke-width='.5' stroke-linejoin='round' opacity='.7'/%3E%3Cellipse cx='9' cy='8' rx='2.2' ry='1' fill='%23fff' opacity='.85' transform='rotate%28-35 9 8%29'/%3E%3C/svg%3E"); }
-  .mag::before { content: ""; position: absolute; z-index: 2; top: calc(-4 * var(--u)); left: 50%; width: calc(8.4 * var(--u)); height: calc(8.4 * var(--u)); margin-left: calc(-4.2 * var(--u)); background: var(--star) center / contain no-repeat; transform: rotate(-8deg); }
-  /* your cut-out PNGs: the shadow follows the object's own shape */
-  .item.cut { box-shadow: none; }
-  .item.cut > img { filter: drop-shadow(0 2px 2px rgba(0,0,0,.12)) drop-shadow(0 8px 12px rgba(20,30,80,.14)); transition: filter .35s; }
-  .item.cut:hover, .item.cut.dragging { box-shadow: none; }
-  .item.cut:hover > img, .item.cut.dragging > img { filter: drop-shadow(0 4px 4px rgba(0,0,0,.12)) drop-shadow(0 18px 22px rgba(20,30,80,.2)); }
-  .item.flat > img { filter: drop-shadow(0 1px 1px rgba(0,0,0,.16)) drop-shadow(0 3px 5px rgba(20,30,80,.1)); }
-  .item.flat:hover > img, .item.flat.dragging > img { filter: drop-shadow(0 2px 2px rgba(0,0,0,.14)) drop-shadow(0 10px 14px rgba(20,30,80,.16)); }
-  .item.pressed > img, .item.pressed:hover > img { filter: drop-shadow(0 1px .5px rgba(0,0,0,.2)); }
-
-  .item.cut img { display: block; width: 100%; height: auto; }
-  .hint { margin-top: 16px; text-align: center; font-size: 13px; color: var(--mute); }
-
-  /* footer: contact + sign-off */
-  /* footer: a periwinkle band, everything in white */
-  .contact { margin-top: 40px; background: var(--peri); color: #fff; border-radius: 40px 40px 0 0; }
-  .contact-in { max-width: 1240px; margin: 0 auto; padding: 96px 40px 40px; }
-  .contact ::selection { background: #fff; color: var(--peri); }
-  /* the sign-off gets a step more than the other headings: it's the last thing you read */
-  .heading.connect { color: #fff; font-size: clamp(38px, 5vw, 64px); }
-  /* the address written out, with a button that copies it (an email link does nothing on a computer with no mail app) */
-  .mail { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: clamp(17px, 1.6vw, 20px); font-weight: 500; letter-spacing: -0.015em; }
-  .mail a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.5); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s; }
-  .mail a:hover { text-decoration-color: #fff; }
-  .mail a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
-  .copy { position: relative; flex: none; width: 44px; height: 44px; margin: -10px 0; padding: 0; border: 0; border-radius: 12px; display: grid; place-items: center; background: none; color: inherit; cursor: pointer; transition: background-color .2s; }
-  .copy:hover { background: rgba(255,255,255,.16); }
-  .copy:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
-  .copy svg { display: block; }
-  .copy .tick, .copy.done .sheets { display: none; }
-  .copy.done .tick { display: block; }
-  .copy-said { font-size: 13px; font-weight: 500; letter-spacing: 0; }
-  .connect-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px 40px; }
-  .links { display: flex; flex-wrap: wrap; gap: 14px; margin-right: -10px; }
-  .links a { width: 52px; height: 52px; display: grid; place-items: center; color: #fff; text-decoration: none; border-radius: 12px; transition: opacity .2s, transform .3s cubic-bezier(.34,1.56,.64,1); }
-  .links a svg { display: block; width: 30px; height: 30px; }
-  .links a:hover { transform: translateY(-3px) scale(1.08); }
-  .links a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .xoxo { font-size: 15px; font-weight: 500; }
-  .fine { margin-top: 72px; align-items: baseline; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.35); font-size: 13px; color: #fff; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-  /* sections ease in as you scroll to them */
-  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
-  .js .reveal.in { opacity: 1; transform: none; }
-
-  @media (max-width: 1100px) {
-    /* tablets + phones: the words and the magnets share one canvas (the magnets gather around the words, the way
-       Pavni laid them out on her iPad); positions are % of the canvas width, so each layout scales with the screen */
-    .hero-in { height: auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; align-items: start; gap: 0; padding: 96px 40px 72px; }
-    .hello, .board { grid-area: 1 / 1; }
-    .hello { position: relative; z-index: 1; }
-    /* a faint white halo keeps the words crisp if a star or a dragged magnet ends up behind them */
-    .hello .hi, .hello #name, .hello .roles, .hello .meta { text-shadow: 0 0 2px #fff, 0 0 6px #fff, 0 0 10px #fff; }
-    .board { position: relative; inset: auto; width: 100%; margin: 0; align-self: start; }
-    .board .desk-only { display: none; }
-    .xp-row { flex-direction: column; height: auto; }
-    .xp, .xp.on { flex: none; background: #eef1fb; cursor: default; }
-    .xp-text, .xp.on .xp-text { max-width: 100%; height: auto; }
-    .xp-desc, .xp.on .xp-desc { display: grid; animation: none; }
-    .xp-foot { position: static; margin-top: 20px; }
-    .xp-go { background: #1f2d66; color: #fff; }
-    .xp-pic { position: relative; inset: auto; width: 100%; height: 160px; margin-top: 18px; opacity: 1; transform: none; }
-  }
-  @media (max-width: 760px) {
-    :root { --edge: 20px; }
-    .bar nav { gap: 24px; padding: 16px 20px 0; }
-    .hero-in { padding: 88px 20px 40px; }
-    /* phones: the words keep to a ~230px column so the magnets have the right-hand side, like on the iPad */
-    .hello { max-width: 232px; }
-    .board { max-width: 470px; aspect-ratio: 350 / 708; --u: .85cqw; }
-    .item { left: calc(var(--px) * 1cqw); top: calc(var(--py) * 1cqw); width: calc(var(--pw) * 1cqw); }
-    .name { font-size: clamp(72px, 23vw, 120px); }
-    .section { padding: 88px 20px; }
-    .works { padding: 88px 0 72px; }
-    .works-head { padding: 0 20px; }
-    .seg-row { padding: 0 20px; margin-top: 20px; }
-    .seg button { padding: 9px 14px; font-size: 14px; }
-    .panel { padding: 32px 20px 16px; }
-    .paper-dlg { padding: 10px 8px; }
-    .paper { min-height: 0; }
-    .paper { border-radius: 22px; }
-    .paper-close { top: 20px; right: 20px; }
-    .paper-details { grid-template-columns: 1fr; gap: 36px; }
-    .paper-meta { position: static; grid-template-columns: 1fr 1fr; }
-    .paper-sec p, .paper-sec li { font-size: 16px; }
-    .oc-row { grid-template-columns: 1fr; }
-    .arrows { display: none; }
-    .shelf { gap: 18px; }
-    .dots:not([hidden]) { display: flex; justify-content: center; gap: 8px; padding-top: 6px; }
-    .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--blue-200); transition: background-color .25s; }
-    .dots i.on { background: var(--peri); }
-    .folder { width: min(78vw, 340px); height: 310px; }
-    .fine { margin-top: 56px; }
-    .links { margin: 0 0 0 -10px; }
-    .contact { border-radius: 28px 28px 0 0; }
-    .contact-in { padding: 72px 20px 32px; }
-  }
-  @media (min-width: 700px) and (max-width: 1100px) {
-    /* tablets (iPad mini and up): her iPad arrangement, --tx/--ty in % of the canvas width */
-    .hero-in { padding: 96px 40px 72px; }
-    .hello { max-width: none; }
-    .name { font-size: clamp(72px, min(11.5vw, 19.5vh), 180px); }
-    .board { max-width: none; }
-    .board { aspect-ratio: 740 / 760; --u: .8432cqw; }
-    .item { left: calc(var(--tx) * 1cqw); top: calc(var(--ty) * 1cqw); width: calc(var(--tw) * var(--u)); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .js .ch, .js .meta, .js .cta, .down, .js .item.confetti, .js .hint mark::before { animation: none !important; }
-    .folder .sheet, .folder .front, .item, .xp, .xp *, .xp::before, .xp::after, .cta a { transition: none !important; }
-    .paper figure.is-loop { overflow-x: auto; }
-    .pg-run { animation: none; }
-    .pg-slide[aria-hidden="true"], .pg-toggle { display: none; }
-    .swap, .xp.on .xp-desc, .oc:hover .oc-shine::before, .oc:focus-visible .oc-shine::before { animation: none; }
-    .oc-card, .oc-card::after, .oc-photo, .oc-photo img { transition: none !important; }
-    .resume-note { transition: none; }
-    .js .reveal { opacity: 1; transform: none; transition: none; }
-  }
-</style>
+<title>pavni labade</title>
+<meta name="description" content="pavni labade is a design engineer who likes to build products end to end.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css?v=179">
 </head>
 <body>
+<a class="skip" href="#content">skip to content</a>
 
-<header class="bar">
-  <nav>
-    <a href="#works">works</a>
-    <a href="#about">about</a>
-    <span class="resume">
-      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="resume-note">resume</button>
-      <span class="resume-note" id="resume-note"><span><a href="mailto:pavnilabade07@gmail.com?subject=Resume%20request" target="_blank" rel="noopener">email me</a> for my resume!</span><button class="copy" type="button" data-copy="pavnilabade07@gmail.com" aria-label="Copy my email address"><svg class="sheets" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.2A1.8 1.8 0 0 0 9 2.5H4.5a2 2 0 0 0-2 2V9c0 .6.3 1.2.7 1.5"/></svg><svg class="tick" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button><span class="sr copy-said" role="status"></span></span>
-    </span>
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="me" href="#" aria-label="Home" aria-current="page"><canvas class="flower" aria-hidden="true"></canvas></a>
+    <div class="nav-r">
+      <ul>
+        <li><a href="#work" aria-current="page">works</a></li>
+        <li><a href="about.html">about</a></li>
+      </ul>
+    </div>
   </nav>
 </header>
 
-<section class="hero">
-  <div class="hero-in">
-    <div class="hello">
-      <h1><span class="hi">hi! i’m</span> <span class="name" id="name">pavni</span></h1>
-      <p class="roles" id="roles"><span class="lead">i am a</span> builder, creative, dreamer <span class="lead">&amp;</span> doer.</p>
-      <p class="meta">
-        currently: <b>gtm + ops @ <a href="https://withe.co" target="_blank" rel="noopener">withe</a></b>, <b>cs + business at <a href="https://you.ubc.ca/programs/business-computer-science/" target="_blank" rel="noopener">ubc</a></b><br>
-        open to <b>winter &amp; summer ’27</b> <span class="nw">internship opportunities</span>
-      </p>
-      <div class="cta">
-        <a href="mailto:pavnilabade07@gmail.com" aria-label="email pavnilabade07@gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
-        <a href="https://www.linkedin.com/in/pavnilabade" target="_blank" rel="noopener" aria-label="linkedin"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-        <a href="https://github.com/wilddflower" target="_blank" rel="noopener" aria-label="github"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-        <a href="https://x.com/pavni_ll" target="_blank" rel="noopener" aria-label="x (twitter)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-      </div>
-      <p class="hint"><mark>drag the magnets around!</mark></p>
-    </div>
-    <div class="board" data-intro="place" role="group" aria-label="A collage of keepsakes held up by magnets. You can drag them around.">
-      <!-- to add a piece: <div class="item cut" style="--x:50;--y:50;--w:14;--r:-4deg;--tx:40;--ty:40;--tw:14;--px:40;--py:40;--pw:30"><img src="assets/magnets/name.webp" width="…" height="…" alt="" draggable="false"></div>
-           --x/--y = where it sits on laptops (% of the hero area), --w = how big there; --tx/--ty/--tw = tablets and
-           --px/--py/--pw = phones (all three in % of the hero's width), --r = tilt; add "mag" to the class for a star magnet on top ("mag ceramic" for the blue star) -->
-      <div class="item confetti" style="--x:58.5;--y:-9.9;--w:54;--r:0deg;--tx:33;--ty:24;--tw:64;--px:44.3;--py:89.1;--pw:65.7" aria-hidden="true"><img src="assets/magnets/confetti.webp" width="551" height="775" alt="" draggable="false"></div>
-      <div class="item cut pressed" style="--x:63.1;--y:10.2;--w:22;--r:-12deg;--tx:48.4;--ty:26.2;--tw:25;--px:65.7;--py:33.1;--pw:28.6"><img src="assets/magnets/flowers.webp" width="520" height="578" alt="Pressed blue flowers" draggable="false"></div>
-      <div class="item cut mag" style="--x:74.6;--y:74.6;--w:25;--r:10deg;--tx:3.6;--ty:64.6;--tw:32;--px:-2.3;--py:157.7;--pw:38.9"><img src="assets/magnets/record.webp" width="520" height="520" alt="A record" draggable="false"></div>
-      <div class="item cut" style="--x:87.8;--y:-9.9;--w:15;--r:3deg;--tx:86.6;--ty:28.2;--tw:15;--px:81.1;--py:56.6;--pw:17.1"><img src="assets/magnets/clip-lake.webp" width="440" height="1189" alt="Two polaroids held by a silver clip: a sunset over a lake, and Pavni looking out over the water" draggable="false"></div>
-      <div class="item cut" style="--x:38.5;--y:-2.7;--w:44;--r:-4deg;--tx:60.1;--ty:-3.5;--tw:50;--px:61.7;--py:-2.9;--pw:41.7"><img src="assets/magnets/camera.webp" width="960" height="715" alt="Pavni on the screen of a little silver camera" draggable="false"></div>
-      <div class="item cut flat" style="--x:89.7;--y:60.2;--w:24;--r:6deg;--tx:64.6;--ty:56.6;--tw:32;--px:55.4;--py:124.0;--pw:42.9"><img src="assets/magnets/polaroid-walk.webp" width="760" height="590" alt="A polaroid with little bows and stars: Pavni and a friend walking down a sunny tree-lined street" draggable="false"></div>
-      <div class="item cut flat mag ceramic" style="--x:51.7;--y:57.9;--w:36;--r:-3deg;--tx:30.7;--ty:68.4;--tw:48;--px:20.6;--py:145.1;--pw:56.0"><img src="assets/magnets/postcard-nyc.webp" width="720" height="463" alt="A New York postcard" draggable="false"></div>
-      <div class="item cut" style="--x:66.6;--y:42.6;--w:21;--r:7deg;--tx:52.3;--ty:44.5;--tw:30;--px:55.4;--py:99.4;--pw:36.6"><img src="assets/magnets/mixtape.webp" width="560" height="359" alt="A mix tape" draggable="false"></div>
-      <div class="item cut flat" style="--x:42.0;--y:49.7;--w:14;--r:7deg;--tx:27.3;--ty:49.2;--tw:18;--px:5.7;--py:125.7;--pw:23.4"><img src="assets/magnets/stamp-wave.webp" width="520" height="422" alt="A Great Wave stamp" draggable="false"></div>
-      <div class="item cut" style="--x:84.6;--y:-5.2;--w:10;--r:0deg;--tx:81.4;--ty:29.5;--tw:11;--px:69.1;--py:60.6;--pw:13.1"><img src="assets/magnets/eight-ball.webp" width="320" height="320" alt="An 8-ball" draggable="false"></div>
-      <div class="item cut desk-only" style="--x:91.9;--y:42.4;--w:10;--r:-8deg"><img src="assets/magnets/key-p.webp" width="360" height="342" alt="A P keycap" draggable="false"></div>
-      <div class="item cut" style="--x:43.6;--y:83.2;--w:14;--r:-8deg;--tx:-4.5;--ty:62.8;--tw:18;--px:-5.1;--py:145.1;--pw:22.9"><img src="assets/magnets/crane.webp" width="420" height="346" alt="A paper crane" draggable="false"></div>
-      <div class="item cut desk-only" style="--x:76.7;--y:10.4;--w:12;--r:0deg"><img src="assets/magnets/figure.webp" width="420" height="726" alt="A little figure with glasses typing on a laptop, a cat on its head" draggable="false"></div>
-    </div>
+<span id="content"></span>
+<main>
+<section class="wrap hero">
+  <div class="hero-words">
+    <h1>pavni labade</h1>
+    <p class="is">is a gtm + design engineer who likes to build products end to end</p>
+    <ul class="jobs">
+      <li><span>prev.</span><a style="--tone: #495996" class="out" data-cur="visit site" href="https://withe.co" target="_blank" rel="noopener"><img src="assets/works/withe-logo.svg" width="20" height="20" alt=""><b>Withe</b></a><a style="--tone: #874d1c" class="out" data-cur="visit site" href="https://althra.ca" target="_blank" rel="noopener"><img src="assets/works/althra-logo.png" width="20" height="20" alt=""><b>Althra</b></a></li>
+    </ul>
   </div>
-  <a class="down" href="#works" aria-label="Scroll to works">
-    <svg width="24" height="14" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l12 12L26 2"/></svg>
-  </a>
+  <figure class="scene">
+    <canvas id="scene" width="160" height="90" role="img" aria-label="Pixel art: snow-capped mountains seen from a hilltop between tall pine trees."></canvas>
+  </figure>
 </section>
 
-<section class="works" id="works">
-  <div class="works-head">
-    <h2 class="heading reveal">works</h2>
-  </div>
-  <div class="seg-row">
-    <div class="seg" role="tablist" aria-label="Kinds of work" data-active="projects">
-      <button role="tab" id="tab-projects" aria-selected="true" aria-controls="panel-projects" data-seg="projects">projects</button>
-      <button role="tab" id="tab-experience" aria-selected="false" aria-controls="panel-experience" data-seg="experience" tabindex="-1">experience</button>
-      <button role="tab" id="tab-community" aria-selected="false" aria-controls="panel-community" data-seg="community" tabindex="-1">community</button>
-    </div>
-    <div class="arrows">
-      <button class="prev" aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L4 7l5 5"/></svg></button>
-      <button class="next" aria-label="Next project"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2l5 5-5 5"/></svg></button>
-    </div>
-  </div>
-  <div class="shelf" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
-    <a class="folder sky reveal" href="#work-chess" data-case="chess">
-      <span class="tab"></span><span class="back"></span>
-      <span class="sheet"><img src="assets/works/brainychamps-home.webp" width="1440" height="810" alt=""></span>
-      <span class="front">
-        <span class="row"><span class="title">Chess Learning Platform</span><span class="yr">2026</span></span>
-        <span class="sum">An app where kids learn chess by playing it: homework, puzzles, live games and a leaderboard to climb.</span>
-        <span class="go">Open ↗</span>
-      </span>
+<section class="wrap sec" id="work">
+  <div class="sec-head"><h2>works: click on them to learn more!</h2></div>
+  <!-- her layout from Paper (Home v2 B): the case study big on the left, the two projects stacked on the right. each whole tile is the link.
+       chess is its app in a window on a soft haze, Filo its logo with its dashboard's own pieces coming in (her ask), Mochi its demo film looping while on screen (all thumbs.js, her ask after rachelchen.tech). the Mochi cut is framed on the app and bunny (crop x 178→70 with the zoom at 2.2–2.9 s and back at 21.1–21.9 s), so a speech bubble opens into the space on their right
+       the name and line ride on the cursor with a mouse, and sit under each picture on a touch screen or a narrow window -->
+  <div class="feat">
+    <a class="tile big" href="brainychamps.html" data-cur="ed-tech platform for my chess business" data-tone="#5a55d6">
+      <div class="pic flow shot" data-flow="#c9d3f3 #b2c1ee #dde2f7 #a8b6e9" style="background: #c9d3f3" aria-hidden="true"><div class="app"><div class="app-bar"><i></i><i></i><i></i></div><img src="assets/works/case/chess-home.webp" width="1432" height="692" alt=""></div></div>
+      <span class="tile-cap"><span class="nm"><b>chess business</b><i>case study</i></span><span class="ln">25 paying users · $10K in &lt;5 months</span></span>
     </a>
-    <a class="folder cornflower reveal" href="#work-mochi" data-case="mochi">
-      <span class="tab"></span><span class="back"></span>
-      <span class="sheet"><img src="assets/works/mochi-thumb.webp" width="1400" height="800" alt=""></span>
-      <span class="front">
-        <span class="row"><span class="title">Mochi</span><span class="yr">2026</span></span>
-        <span class="sum">A pixel productivity bunny who lives on my taskbar and gets upset when I am off task.</span>
-        <span class="go">Open ↗</span>
-      </span>
+    <a class="tile" href="filo.html" data-cur="a buyer intent finder on X" data-tone="#c4411f">
+      <div class="pic flow fa-pic" data-flow="#dd4f2b #b83d1e #d9612a #cf3f62" style="background: #dd4f2b" aria-hidden="true"><div class="fa"><p class="fa-logo">filo<i></i></p><div class="fa-board"><div class="fa-chart"><b>Signal Volume</b><svg viewBox="-4 0 340 150"><defs><linearGradient id="fa-g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5833" stop-opacity=".22"/><stop offset="1" stop-color="#FF5833" stop-opacity="0"/></linearGradient></defs><g class="fa-grid"><line x1="0" x2="300" y1="10" y2="10"/><line x1="0" x2="300" y1="48" y2="48"/><line x1="0" x2="300" y1="86" y2="86"/><line x1="0" x2="300" y1="124" y2="124"/><line x1="50" x2="50" y1="10" y2="124"/><line x1="100" x2="100" y1="10" y2="124"/><line x1="150" x2="150" y1="10" y2="124"/><line x1="200" x2="200" y1="10" y2="124"/><line x1="250" x2="250" y1="10" y2="124"/><line x1="300" x2="300" y1="10" y2="124"/></g><g class="fa-avg"><line x1="0" x2="300" y1="71.6" y2="71.6"/><text x="306" y="74.6">AVG</text></g><path class="fa-fill" d="M0.0,117.2 C8.3,116.4 33.3,116.6 50.0,112.6 C66.7,108.6 83.3,99.7 100.0,93.2 C116.7,86.8 133.3,79.7 150.0,73.8 C166.7,68.0 183.3,64.5 200.0,57.9 C216.7,51.2 233.3,41.9 250.0,33.9 C266.7,26.0 291.7,14.0 300.0,10.0 L300.0,124 L0,124 Z" fill="url(#fa-g0)"/><path class="fa-line" d="M0.0,117.2 C8.3,116.4 33.3,116.6 50.0,112.6 C66.7,108.6 83.3,99.7 100.0,93.2 C116.7,86.8 133.3,79.7 150.0,73.8 C166.7,68.0 183.3,64.5 200.0,57.9 C216.7,51.2 233.3,41.9 250.0,33.9 C266.7,26.0 291.7,14.0 300.0,10.0" stroke="#FF5833" pathLength="1"/><g class="fa-days"><text x="0" y="142">Sun</text><text x="50" y="142">Mon</text><text x="100" y="142">Tue</text><text x="150" y="142">Wed</text><text x="200" y="142">Thu</text><text x="250" y="142">Fri</text><text x="300" y="142">Sat</text></g></svg></div><div class="fa-card c1"><span class="fa-ic">📡</span><span class="fa-tr">↗ 16%</span><b class="fa-n" data-n="19">19</b><svg class="fa-sp" viewBox="0 0 120 48"><defs><linearGradient id="fa-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5833" stop-opacity=".22"/><stop offset="1" stop-color="#FF5833" stop-opacity="0"/></linearGradient></defs><path class="fa-fill" d="M0.0,43.4 L20.0,41.6 L40.0,34.1 L60.0,26.6 L80.0,20.5 L100.0,11.2 L120.0,2.0 L120,48 L0,48 Z" fill="url(#fa-g1)"/><path class="fa-line" d="M0.0,43.4 L20.0,41.6 L40.0,34.1 L60.0,26.6 L80.0,20.5 L100.0,11.2 L120.0,2.0" stroke="#FF5833" pathLength="1"/></svg><span class="fa-lb">Total Signals</span><span class="fa-sb">over last 7 days</span></div><div class="fa-card c2"><span class="fa-ic">🔥</span><span class="fa-tr">↗ 24%</span><b class="fa-n" data-n="14">14</b><svg class="fa-sp" viewBox="0 0 120 48"><defs><linearGradient id="fa-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10B981" stop-opacity=".22"/><stop offset="1" stop-color="#10B981" stop-opacity="0"/></linearGradient></defs><path class="fa-fill" d="M0.0,46.0 L20.0,46.0 L40.0,38.7 L60.0,31.3 L80.0,24.0 L100.0,16.7 L120.0,2.0 L120,48 L0,48 Z" fill="url(#fa-g2)"/><path class="fa-line" d="M0.0,46.0 L20.0,46.0 L40.0,38.7 L60.0,31.3 L80.0,24.0 L100.0,16.7 L120.0,2.0" stroke="#10B981" pathLength="1"/></svg><span class="fa-lb">High Intent</span><span class="fa-sb">score ≥ 7</span></div></div></div></div>
+      <span class="tile-cap"><span class="nm"><b>Filo</b><i>project</i></span><span class="ln">AI outreach agent · repository only</span></span>
     </a>
-    <a class="folder royal reveal" href="#work-filo" data-case="filo">
-      <span class="tab"></span><span class="back"></span>
-      <span class="sheet"><img src="assets/works/filo-dashboard.webp" width="1400" height="800" alt=""></span>
-      <span class="front">
-        <span class="row"><span class="title">Filo</span><span class="yr">2026</span></span>
-        <span class="sum">An AI agent that finds people on X who are ready to buy, and drafts the reply for you.</span>
-        <span class="go">Open ↗</span>
-      </span>
+    <a class="tile" href="mochi.html" data-cur="productivity bunny" data-tone="#a84a72">
+      <div class="pic vid" aria-hidden="true"><video poster="assets/works/mochi-tile-close.jpg?v=2" data-poster-narrow="assets/works/mochi-tile-still.jpg" data-from="18" width="1120" height="442" muted loop playsinline preload="none"><source src="assets/works/mochi-tile-close.mp4?v=2" type="video/mp4" media="(min-width: 1101px) and (hover: hover)"><source src="assets/works/mochi-tile.mp4" type="video/mp4"></video></div>
+      <span class="tile-cap"><span class="nm"><b>Mochi</b><i>project</i></span><span class="ln">a tiny bunny for your taskbar</span></span>
     </a>
-    <a class="folder navy reveal" href="#work-this-site" data-case="this-site">
-      <span class="tab"></span><span class="back"></span>
-      <span class="sheet"><img src="assets/works/this-site.webp" width="1200" height="675" alt=""></span>
-      <span class="front">
-        <span class="row"><span class="title">This Site!</span><span class="yr">2026</span></span>
-        <span class="sum">My personal website.</span>
-        <span class="go">You’re here</span>
-      </span>
-    </a>
-  </div>
-  <div class="dots" aria-hidden="true"></div>
-  <div class="panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
-    <!-- straight from my resume. to add a picture to a card, put this right after its xp-text div: <div class="xp-pic"><img src="assets/works/withe.png" alt=""></div> -->
-    <div class="xp-row">
-      <article class="xp on">
-        <div class="xp-text">
-          <img class="xp-logo" src="assets/works/withe-logo.svg" width="34" height="34" alt="">
-          <p class="xp-when">Aug 2026 – Present</p>
-          <h3 class="xp-title">GTM &amp; Operations&nbsp;Intern<br>@ Withe</h3>
-          <p class="xp-org">OS for career fairs</p>
-          <ul class="xp-desc">
-            <li><b>Co-built Withe’s in-app help center: 25 articles, 13 demos,</b> and the code behind it.</li>
-            <li>Debug and ship <b>fixes and new features</b> to the live product.</li>
-            <li>Growing distribution for <b>Talent Sync</b>, Withe’s second product.</li>
-          </ul>
-          <a class="xp-foot" href="https://withe.co" target="_blank" rel="noopener" aria-label="Read more at withe.co (opens in a new tab)">Read more <span class="xp-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11L11 5M6 5h5v5"/></svg></span></a>
-        </div>
-      </article>
-      <article class="xp">
-        <div class="xp-text">
-          <img class="xp-logo" src="assets/works/althra-logo.png" width="34" height="34" alt="">
-          <p class="xp-when">Jun 2026 – Aug 2026</p>
-          <h3 class="xp-title">Growth &amp; Marketing&nbsp;Intern<br>@ Althra</h3>
-          <p class="xp-org">Vancouver’s startup incubator</p>
-          <ul class="xp-desc">
-            <li>Ran Althra’s social media, including a <b>zero-cost UGC campaign</b> that drove <b>60K+ impressions</b> and <b>300+ new followers.</b></li>
-          </ul>
-          <a class="xp-foot" href="https://althra.ca" target="_blank" rel="noopener" aria-label="Read more at althra.ca (opens in a new tab)">Read more <span class="xp-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11L11 5M6 5h5v5"/></svg></span></a>
-        </div>
-      </article>
-    </div>
-  </div>
-  <div class="panel" id="panel-community" role="tabpanel" aria-labelledby="tab-community" hidden>
-    <!-- to put a photo behind a card's words, add this as the card's first line: <span class="oc-photo" aria-hidden="true"><img src="assets/community/photo.webp" alt="" loading="lazy"></span>
-         each card is a link: change its href (and its aria-label) to send it somewhere else -->
-    <div class="oc-row">
-      <a class="oc" href="https://impactjournal.porteaccelerator.com/p/meet-the-16-year-old-interviewing-forbes-dragon-s-den-shark-tank-entrepreneurs-here-s-how-she-does-i-37bf" target="_blank" rel="noopener" aria-label="Meet the Students Behind Empower Girls, an article in the Porte Impact Journal (opens in a new tab)">
-        <div class="oc-card">
-          <span class="oc-photo" aria-hidden="true"><img src="assets/community/emgirls-event.webp" width="960" height="531" alt="" loading="lazy"></span>
-          <p class="oc-role"><img class="oc-logo" src="assets/community/emgirls-logo.png" width="30" height="30" alt="">Executive Director</p>
-          <h3 class="oc-name">EMGirls Vancouver</h3>
-          <span class="oc-shine" aria-hidden="true"></span>
-        </div>
-      </a>
-      <a class="oc" href="https://www.cansbridgescholars.com/" target="_blank" rel="noopener" aria-label="Cansbridge Scholars website (opens in a new tab)">
-        <div class="oc-card">
-          <span class="oc-photo" aria-hidden="true"><img src="assets/community/cansbridge-event.webp" width="960" height="720" alt="" loading="lazy"></span>
-          <p class="oc-role"><img class="oc-logo" src="assets/community/cansbridge-logo.png" width="30" height="30" alt="">Scholar</p>
-          <h3 class="oc-name">Cansbridge Scholars</h3>
-          <span class="oc-shine" aria-hidden="true"></span>
-        </div>
-      </a>
-      <a class="oc" href="https://www.instagram.com/burnabyyouthcouncil/" target="_blank" rel="noopener" aria-label="Burnaby South Youth Council on Instagram (opens in a new tab)">
-        <div class="oc-card">
-          <span class="oc-photo" aria-hidden="true"><img src="assets/community/holiday-group.webp" width="960" height="720" alt="" loading="lazy"></span>
-          <p class="oc-role"><img class="oc-logo" src="assets/community/bsyc-logo.png" width="30" height="30" alt="">Founder &amp; Chair</p>
-          <h3 class="oc-name">Burnaby South Youth Council</h3>
-          <span class="oc-shine" aria-hidden="true"></span>
-        </div>
-      </a>
-    </div>
   </div>
 </section>
 
-<section class="section about" id="about">
-  <div class="about-col">
-    <h2 class="heading reveal">about</h2>
-    <div class="about-body reveal">
-      <p>Hi, I’m Pavni, a second-year <a href="https://you.ubc.ca/programs/business-computer-science/" target="_blank" rel="noopener">Business + Computer Science</a> student at <a href="https://www.ubc.ca" target="_blank" rel="noopener">UBC</a>.</p>
-      <p>Growing up, I never understood “work-life balance,” the idea that work drains you, life recharges you, and you stay stuck in that loop for the rest of your time on earth. I’ve always imagined a career that’s the reason I get up in the morning, excited to build.</p>
-      <p>I’m still figuring out what that looks like: tech, startups, community building, or something I haven’t found yet. For now, I’m figuring it out by putting myself out there and in rooms full of ambitious, driven people.</p>
-      <p>Eventually, I hope to build products that solve real problems, excite me as much as the people using them, and that people truly look forward to coming back to.</p>
-      <p>Thanks for stopping by. If any of this resonates, <a href="#contact">let’s connect!</a></p>
-    </div>
-  </div>
+<!--DRAFT: nothing in this section is real yet. the build leaves it out with --live until it has pictures and captions-->
+<section class="wrap sec" id="more">
+  <div class="more-head"><h2>sidequests</h2><!-- see more: put back once its page exists: <a class="see" href="#more">see more →</a> --></div>
+  <!-- each li's data-tone colours its caption pill on the cursor (fun.js), in the item's own muted colour like every other link (her ask): the old site's periwinkle, Instagram's pink as on the About icons, EMGirls' charcoal (its logo is black) -->
+  <ul class="more">
+    <li data-tone="#5b6ac6"><a class="tile" href="old/" target="_blank" rel="noopener"><img src="assets/works/this-site.webp" width="1200" height="675" alt="The earlier design of this site: the name pavni on the left and a collage of keepsakes held up by magnets on the right" loading="lazy"><span class="yr">2026</span></a><p><span>old website</span></p></li>
+    <li data-tone="#d62976"><a class="tile" href="https://www.instagram.com/pavnibuilds/" target="_blank" rel="noopener"><img src="assets/works/pavnibuilds-instagram.jpg" width="1080" height="675" alt="The pavnibuilds Instagram profile: a profile photo above three day-in-my-life reels" loading="lazy"><span class="yr">2026</span></a><p><span>my build account</span></p></li>
+    <!-- 3: the Porte Impact Journal article on Empower Girls (EMGirls Vancouver), 23 April 2025, the same link as the live site's EMGirls card; her caption -->
+    <li data-tone="#4a4a4a"><a class="tile" href="https://impactjournal.porteaccelerator.com/p/meet-the-16-year-old-interviewing-forbes-dragon-s-den-shark-tank-entrepreneurs-here-s-how-she-does-i-37bf" target="_blank" rel="noopener"><img src="assets/community/emgirls-event.webp" width="960" height="531" alt="An Empower Girls event: students around a long table in a lecture room, watching two speakers present a statistics slide" loading="lazy"><span class="yr">2025</span></a><p><span>i also like building communities!</span></p></li>
+    <!-- 4: a plain block at the end of the row that holds the place of what's next (her ask, 2026-12-24: no gradient, and last, not in the middle). not a link, so no caption on the cursor -->
+    <li><div class="tile soon"><span>more coming soon</span></div></li>
+  </ul>
 </section>
+<!--/DRAFT-->
+</main>
 
-<footer class="contact" id="contact">
-  <div class="contact-in">
-    <div class="connect-row">
-      <div class="reveal">
-        <h2 class="heading connect">let’s connect!</h2>
-        <p class="mail"><a href="mailto:pavnilabade07@gmail.com" target="_blank" rel="noopener">pavnilabade07@gmail.com</a><button class="copy" type="button" data-copy="pavnilabade07@gmail.com" aria-label="Copy my email address"><svg class="sheets" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.2A1.8 1.8 0 0 0 9 2.5H4.5a2 2 0 0 0-2 2V9c0 .6.3 1.2.7 1.5"/></svg><svg class="tick" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button><span class="copy-said" role="status"></span></p>
-      </div>
-      <div class="links">
-        <a href="mailto:pavnilabade07@gmail.com" aria-label="email pavnilabade07@gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
-        <a href="https://www.linkedin.com/in/pavnilabade" target="_blank" rel="noopener" aria-label="linkedin"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-        <a href="https://github.com/wilddflower" target="_blank" rel="noopener" aria-label="github"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-        <a href="https://x.com/pavni_ll" target="_blank" rel="noopener" aria-label="x (twitter)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-      </div>
-    </div>
-    <div class="fine"><span>© 2026 Pavni Labade</span><span class="xoxo">xoxo pavni</span></div>
-  </div>
-</footer>
-
-<dialog class="paper-dlg" id="paper" aria-labelledby="paper-title">
-  <article class="paper">
-    <button class="paper-close" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
-    <div class="paper-body" tabindex="-1"></div>
-  </article>
+<section class="bush" aria-label="A meadow to play with">
+  <p class="bush-note">plant a flower before you go!</p>
+  <div class="plot"><canvas id="bush" role="button" tabindex="0" aria-label="A pixel meadow with bushes and flowers. Click it, or press Enter, to grow a flower. Bees, butterflies and dragonflies visit, and a pixel Pavni potters about."></canvas></div>
+</section>
+<!-- the shared garden is switched off for now. to bring it back: restore the dialog below, and the two links in the line above the meadow (a button with id draw-open, and a link to garden.html)
+<dialog id="draw" aria-label="Draw a flower">
+  <canvas id="pad" width="16" height="16" aria-label="A 16 by 16 grid to draw on"></canvas>
+  <div><p class="label">draw a flower for the garden</p>
+  <div id="inks"></div>
+  <div class="row"><button id="pad-clear" type="button">clear</button><button id="pad-close" type="button">close</button><button id="pad-plant" type="button">plant it</button></div></div>
 </dialog>
-
+-->
 
 <script>
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* the hero scene. every pixel is a palette slot, redrawn a dozen times a second so the clouds drift, and the mouse pushes the wind */
+(() => {
+"use strict";
+const CFG = {"seed":12,"preset":"rosy peaks","W":160,"H":90,"adj":{"hue":0,"sat":1,"lit":-0.07,"con":0.95},"P":{"view":"hilltop","mountains":1,"snow":0.36,"jagged":0.87,"hills":0.89,"depth":0.75,"mist":0.32,"trees":1,"treeSize":0.78,"treeStyle":"pine","flowers":1,"clouds":1,"cloudSize":0.3,"cloudY":0.5,"wind":0.53,"sunSize":0.42,"sunX":0.85,"sunY":0.4,"stars":0,"fireflies":0,"water":false,"cabin":false,"cabinX":0,"grad":0.75,"dither":1}};
+const PH = { pre: CFG.preset, stars: CFG.P.stars, ff: CFG.P.fireflies, sy: CFG.P.sunY };
+let S = { W: CFG.W, H: CFG.H, seed: CFG.seed, P: Object.assign({}, CFG.P, { stars: PH.stars, fireflies: PH.ff, sunY: PH.sy }) }, base = new Uint8Array(S.W * S.H), CL = 1e5;
+const ROLES = ["sky top","sky middle","sky low","horizon haze","sun / moon + stars","cloud highlight","cloud","cloud shade","far range","far range light","mountain shadow","mountain light","snow","snow shade","far forest","near forest","meadow","meadow light","tree dark","tree","tree highlight","trunks","water","water shine","flowers","cabin wall","cabin roof","window light","extra 1","extra 2","extra 3"];
+const PRESETS = {
+  "alpine day": { pal: ["#2f62c9","#4a86e0","#6fb0ee","#a8d6f5","#f4fbff","#ffffff","#cfe6fb","#8fb9ea","#7f9fd6","#a3bfe8","#56659e","#8e9fcf","#f7fbff","#b9c8ee","#3f8f7a","#2c6b4f","#5fb24a","#9ad85a","#17402f","#2f7a3c","#a6d94e","#6b4a2f","#3f86c9","#cfeeff","#f29ad0","#e8b86a","#8a4a2f","#ffe27a","#ff6b5e","#ffd23f","#2a2340"], P: { stars: 0, fireflies: 0 } },
+  "rosy peaks": { pal: ["#2f8fc7","#3aa3d6","#5cb8e0","#a9dcec","#fff6e8","#fff7ef","#f3d2c9","#c9a3c0","#8e9cc9","#b7b9dc","#8a5f86","#e39a8f","#ffffff","#c3b3dc","#2f7d5a","#1f5a45","#6fbf3f","#b4dd4a","#173f38","#2c6b4a","#d9c93a","#7a4a35","#2f7fa8","#cdeef2","#ffb3a0","#e0b07a","#7a3f3a","#ffe08a","#ffffff","#ff7a6b","#2b2440"], P: { stars: 0, fireflies: 0 } },
+  "misty jade": { pal: ["#8fc4cf","#a9d6da","#c9e8e4","#eaf6ee","#fffbe6","#ffffff","#e3f2ee","#b9dcdc","#9fd0d2","#c2e4e0","#3f8c93","#6fb5b3","#e9f6f0","#b5dcd8","#2f7a80","#1f5f66","#2f7d4a","#6fc04a","#0f3a36","#1f6a3f","#8fd94a","#2a3b2a","#4f9fa8","#dff5f0","#f0554f","#cfa77a","#5a3a3a","#ffe08a","#f2a3c6","#ffffff","#12302f"], P: { stars: 0, fireflies: 0 } },
+  "blue hour": { pal: ["#2b4a78","#4f78a6","#7ea3c4","#c3d4d8","#eef1eb","#e6ecea","#b7c6cf","#8fa6b8","#6f8fb0","#8fabc6","#3c5674","#6c8aa6","#eef1eb","#a9bccb","#26384a","#1a2a36","#1d2a1c","#33472b","#080d08","#16241a","#3f5a33","#10140b","#273a4b","#a2c0cf","#f2c56b","#3e494d","#10140b","#f2c56b","#ffffff","#e8a04a","#1a262c"], P: { stars: .25, fireflies: 0 } },
+  "golden dusk": { pal: ["#3a2a6b","#7a3f86","#d9627a","#ffb070","#fff0c0","#ffe3c2","#f29a8a","#b05f8f","#7a4f8f","#a56a9a","#4a2f66","#c96a7a","#ffd9c0","#b98ab0","#3a2a5a","#2a1f47","#2f2a4a","#5a3f66","#1a1230","#33244d","#d9785f","#24152e","#4a3270","#ffc08a","#ffd166","#5c3340","#24122e","#ffd166","#7ad1c9","#ffffff","#ff5d73"], P: { stars: .2, fireflies: .3 } },
+  "midnight": { pal: ["#0b1026","#141b3d","#1f2a5c","#3a3f7a","#f4f1d0","#4a5596","#343d7a","#252c5e","#1e2757","#2c3670","#151b40","#2a3470","#c9cdea","#6a74b0","#121a3a","#0d1330","#0c1a22","#173038","#060b14","#0f2428","#2a5a55","#0a0d14","#101a40","#5a6bb0","#ffc857","#3b2a2a","#1c1420","#ffc857","#ff7a90","#8fe3c8","#ffffff"], P: { stars: .8, fireflies: .4 } }
+};
+function h2(x, y, s) { let n = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(s | 0, 1274126177); n = Math.imul(n ^ (n >>> 13), 1274126177); n ^= n >>> 16; return (n >>> 0) / 4294967296; }
+const sm = f => f * f * (3 - 2 * f);
+function vn1(x, s) { const i = Math.floor(x), f = sm(x - i); const a = h2(i, 0, s), b = h2(i + 1, 0, s); return a + (b - a) * f; }
+function fbm1(x, s) { return (vn1(x, s) + .5 * vn1(x * 2.1, s + 1) + .25 * vn1(x * 4.3, s + 2)) / 1.75; }
+function vn2(x, y, s) { const i = Math.floor(x), j = Math.floor(y), f = sm(x - i), g = sm(y - j);
+  const a = h2(i, j, s), b = h2(i + 1, j, s), c = h2(i, j + 1, s), d = h2(i + 1, j + 1, s); return a + (b - a) * f + (c - a + (a - b - c + d) * f) * g; }
+const BAY = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => (v + .5) / 16);
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const rid = n => 1 - Math.abs(2 * n - 1);
+const sc = () => Math.max(.3, Math.min(S.W, S.H * 1.78) / 160);
+function lay() { const H = S.H, wH = S.P.water ? Math.round(H * .24) : 0; return { wH, LB: H - wH, fore: S.P.water ? H * .05 : S.P.view === "hilltop" ? H * .07 : H * .2 }; }
+/* in-between colours mixed from two palette slots at draw time: smoother sky steps and hazy ridge layers */
+const VIRT = { 100: [0, 1, .5], 101: [1, 2, .5], 102: [2, 3, .5], 110: [8, 14, .22], 111: [8, 14, .46], 112: [8, 14, .68], 113: [8, 14, .86] }, SKY = [0, 100, 1, 101, 2, 102, 3];
+/* a shaded ball: used for cloud lumps and round treetops */
+function puff(put, cx, cy, r, hi, mid, lo, clipY, ld) { const R = Math.ceil(r), X = Math.round(cx), Y = Math.round(cy);
+  for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { if (dx * dx + dy * dy > r * r) continue; if (Y + dy > clipY) continue;
+    const dh = Math.hypot(dx - ld * r * .22, dy + r * .25); put(X + dx, Y + dy, dh < r * .74 ? hi : dy > r * .3 ? lo : mid); } }
+function pine(put, x0, by, h, ld, seed, s) { const trunk = Math.max(2, Math.round(h * .14)), ch = h - trunk, topY = by - h, tw = Math.max(1, Math.round(h / 16));
+  for (let y = by - trunk - 2; y <= by; y++) for (let k = 0; k < tw; k++) put(x0 - (tw >> 1) + k, y, 21);
+  const tiers = Math.max(3, Math.round(ch / (5 * s + h * .05))), th = ch / tiers, maxHalf = h * .27;
+  for (let r = 0; r < ch; r++) { const y = topY + r, fr = (r / th) % 1, grow = r / ch;
+    let half = maxHalf * grow * (.45 + .75 * fr) + .6; half += (h2(x0, y, seed) - .5) * 1.4 * Math.min(1, half / 3); const hw = Math.max(0, Math.round(half));
+    for (let dx = -hw; dx <= hw; dx++) { const rel = hw ? dx / hw : 0, lr = rel * ld; let c = 19;
+      if (fr > .78 && Math.abs(rel) < .75 && hw > 1) c = 18; else if (lr > .15 && h2(x0 + dx, y, seed + 1) < .8) c = 20; else if (lr < -.3) c = 18;
+      put(x0 + dx, y, c); } } }
+function roundTree(put, x0, by, h, ld, seed, s) { const tw = Math.max(1, Math.round(h / 12)), r = h * .3;
+  for (let y = by - Math.round(h * .5); y <= by; y++) for (let k = 0; k < tw; k++) put(x0 - (tw >> 1) + k, y, 21);
+  for (let i = 0; i < 5; i++) { const a = h2(i, 0, seed) * 6.28, rr = r * (.55 + .4 * h2(i, 1, seed)); puff(put, x0 + Math.cos(a) * r * .55, by - h + r + Math.sin(a) * r * .4, rr, 20, 19, 18, 1e9, ld); }
+  puff(put, x0 + ld * r * .15, by - h + r * .9, r * .7, 20, 19, 18, 1e9, ld); }
+let terrKey = "", terr = null, terrMeta = null, front = null;
+function buildTerrain() { const W = S.W, H = S.H, P = S.P, seed = S.seed, s = sc(), L = lay(), LB = L.LB, gy = LB - L.fore, ld = P.sunX < .5 ? -1 : 1;
+  const T = new Uint8Array(W * H).fill(255), put = (x, y, i) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && x < W && y >= 0 && y < LB) T[y * W + x] = i; };
+  const F = new Uint8Array(W * H).fill(255), putF = (x, y, i) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && x < W && y >= 0 && y < H) F[y * W + x] = i; }, hill = P.view === "hilltop";
+  const mh = P.mist * 11 * s, mist = (top, x, k) => { const env = clamp(vn1(x / (24 * s) + k * 9, seed + 130 + k) * 2.6 - .35, 0, 1), lump = .6 + .4 * Math.pow(Math.abs(Math.sin(x / (4.5 * s) + k * 2 + 4 * vn1(x / (15 * s), seed + 140 + k))), .7), th = Math.round(mh * env * lump); for (let dy = 0; dy < th; dy++) { const y = Math.round(top) - dy; if (y >= 0 && y < LB && T[y * W + x] !== 255) T[y * W + x] = 3; } };
+  /* far, pale range */
+  const fr = new Float32Array(W); for (let x = 0; x < W; x++) fr[x] = gy - H * (.15 + .2 * P.mountains * (.6 * rid(fbm1(x / (46 * s) + 3, seed + 41)) + .4 * fbm1(x / (20 * s), seed + 42)));
+  for (let x = 0; x < W; x++) for (let y = Math.max(0, Math.round(fr[x])); y < gy; y++) { const dep = y - fr[x], xa = clamp(Math.round(x - ld * dep * .5), 0, W - 1), xb = clamp(xa + ld * 3, 0, W - 1); put(x, y, fr[xb] > fr[xa] + .6 && dep < 14 * s ? 9 : 8); }
+  /* the main mountain: a few overlapping peaks */
+  const K = 3 + ((h2(1, 1, seed + 60) * 2) | 0), pk = [], A = H * .62 * P.mountains;
+  for (let i = 0; i < K; i++) { const ph = i === 0 ? 1 : .45 + .4 * h2(4, i, seed + 63); pk.push({ x: W * (i === 0 ? .3 + .4 * h2(2, 0, seed + 61) : h2(3, i, seed + 62)), h: ph, w: H * (.42 + .3 * h2(5, i, seed + 64)) * ph }); }
+  const mtop = xf => { let m = 0; for (const p of pk) { const v = p.h * (1 - Math.abs(xf - p.x) / p.w); if (v > m) m = v; } if (m <= 0) return gy + 2;
+    return gy - A * m - H * .08 * P.jagged * (rid(vn1(xf / (7 * s), seed + 66)) * .6 + vn1(xf / (2.5 * s), seed + 67) * .4) * Math.min(1, m * 4); };
+  if (P.mountains > .02) { const g = (xq, dep) => mtop(xq - ld * dep * .45) + 5 * s * (vn1(xq / (6 * s) + dep / (9 * s), seed + 68) - .5) * Math.min(1, dep / (5 * s));
+    const sl = gy - A * (1 - P.snow * .8);
+    for (let x = 0; x < W; x++) { const top = mtop(x); for (let y = Math.max(0, Math.round(top)); y < gy; y++) { const dep = y - top, lit = g(x + ld * 1.5, dep) > g(x, dep);
+        const lim = sl + (lit ? 5 * s : -5 * s) + (h2(x >> 1, y >> 1, seed + 69) - .5) * 4 * s + (vn1(x / (8 * s), seed + 70) - .5) * 10 * s;
+        put(x, y, P.snow > 0 && y < lim ? (lit ? 12 : 13) : (lit ? 11 : 10)); } } }
+  /* hazy ridge layers between the mountain and the forest: this is where the depth comes from */
+  const nl = Math.round(P.depth * 4);
+  for (let k = 0; k < nl; k++) { const f = nl > 1 ? k / (nl - 1) : .6, col = 110 + Math.round(f * 3);
+    const rt = new Float32Array(W); for (let x = 0; x < W; x++) rt[x] = gy - H * (.17 - .08 * f + (.15 - .05 * f) * P.hills * (.7 * rid(fbm1(x / ((26 + 14 * f) * s) + k * 17, seed + 110 + k)) + .3 * fbm1(x / (9 * s) + k * 5, seed + 120 + k)));
+    for (let x = 0; x < W; x++) { const a = rt[x]; mist(a, x, k);
+      for (let y = Math.max(0, Math.round(a)); y < LB; y++) { const dep = y - a, xa = clamp(Math.round(x - ld * dep * .5), 0, W - 1), xb = clamp(xa + ld * 2, 0, W - 1); put(x, y, rt[xb] > rt[xa] + .5 && dep < 7 * s ? (col === 110 ? 9 : col - 1) : col); } } }
+  /* forested hills with a jagged tree line */
+  const spike = (x, p, lo, hi, sd) => { const i = Math.floor(x / p), hh = (lo + (hi - lo) * h2(i, 0, sd)) * s, c = (x - i * p) - (p - 1) / 2; return Math.max(0, hh - Math.abs(c) * hh / (p / 2)); };
+  const p1 = Math.max(2, Math.round(3.2 * s)), p2 = Math.max(3, Math.round(4.6 * s));
+  for (let x = 0; x < W; x++) { const a = gy - H * (.07 + .13 * P.hills * fbm1(x / (50 * s) + 11, seed + 71)) - spike(x, p1, 1.5, 4, seed + 75); mist(a + spike(x, p1, 1.5, 4, seed + 75), x, 7); for (let y = Math.max(0, Math.round(a)); y < LB; y++) put(x, y, 14); }
+  for (let x = 0; x < W; x++) { const a = gy - H * (.02 + .1 * P.hills * fbm1(x / (38 * s) + 5, seed + 72)) - spike(x, p2, 2.5, 6, seed + 76); for (let y = Math.max(0, Math.round(a)); y < LB; y++) put(x, y, 15); }
+  /* meadow */
+  const mt = new Int16Array(W);
+  for (let x = 0; x < W; x++) { mt[x] = Math.round(hill ? LB - H * (.03 + .12 * Math.pow(Math.abs(2 * x / W - 1), 2.2) + .02 * fbm1(x / (24 * s), seed + 77)) : gy - H * .02 * fbm1(x / (30 * s), seed + 77));
+    for (let y = mt[x]; y < LB; y++) { let c = 16; if (vn2(x / (16 * s), y / (3 * s), seed + 73) > .56) c = 17; if (y > mt[x] + 1 && h2(x, y, seed + 74) < P.flowers * .035) c = 24; put(x, y, c); } }
+  /* trees: a small far row, then big ones up front */
+  const draw = P.treeStyle === "round" ? roundTree : pine, list = [];
+  const n1 = Math.round(P.trees * 16), n2 = Math.round(P.trees * 9), span = Math.max(1, LB - 1 - gy);
+  const fl = [];
+  if (hill) { const nT = Math.round(P.trees * 8) + 2; for (let i = 0; i < nT; i++) { const u = h2(i, 0, seed + 84), k = h2(i, 1, seed + 84), h = (60 + 40 * k) * s * (.5 + 1.2 * P.treeSize), e = -.05 + u * .17;
+      fl.push({ x: Math.round(W * (i % 2 ? 1 - e : e)), by: Math.round(H + h * (.35 + .25 * h2(i, 2, seed + 84))), h, sd: seed + 300 + i }); } }
+  else for (let i = 0; i < n1; i++) { const x = (h2(i, 0, seed + 80) * W) | 0; list.push({ x, by: mt[x] + 1 + Math.round(h2(i, 2, seed + 80) * 2 * s), h: (6 + 6 * h2(i, 1, seed + 80)) * s * (.6 + .8 * P.treeSize), sd: seed + 100 + i }); }
+  if (!hill) for (let i = 0; i < n2; i++) { const x = (h2(i, 0, seed + 82) * W) | 0, k = h2(i, 1, seed + 82); list.push({ x, by: Math.round(mt[x] + 2 + k * span * .95), h: (18 + 34 * k) * s * (.5 + P.treeSize), sd: seed + 200 + i }); }
+  let chx = -1, cht = 0;
+  if (P.cabin) { const cw = Math.round(13 * s), ch = Math.max(3, Math.round(7 * s)), cx0 = Math.round(P.cabinX * (W - cw - 2)) + 1, gb = Math.round(mt[clamp(cx0, 0, W - 1)] + span * .3), rh = Math.round(4 * s) + 1;
+    for (let y = gb - ch + 1; y <= gb; y++) for (let x = cx0; x < cx0 + cw; x++) put(x, y, 25);
+    for (let k = 0; k < rh; k++) { const ins = Math.round(k * (cw / 2) / rh); for (let x = cx0 - 1 + ins; x <= cx0 + cw - ins; x++) put(x, gb - ch - k, 26); }
+    const ww = Math.max(1, Math.round(2.6 * s)), wx = cx0 + Math.round(cw * .58), wy = gb - ch + 1 + Math.round(ch * .2); for (let y = 0; y < ww; y++) for (let x = 0; x < ww; x++) put(wx + x, wy + y, 27);
+    const dw = Math.max(1, Math.round(2.2 * s)), dh = Math.max(2, Math.round(ch * .62)), dx0 = cx0 + Math.max(1, Math.round(cw * .16)); for (let y = 0; y < dh; y++) for (let x = 0; x < dw; x++) put(dx0 + x, gb - y, 26);
+    chx = cx0 + cw - Math.max(2, Math.round(3 * s)); cht = gb - ch - rh; for (let y = cht; y < cht + rh; y++) put(chx, y, 26);
+    for (let i = list.length - 1; i >= 0; i--) if (list[i].x > cx0 - 4 * s && list[i].x < cx0 + cw + 4 * s && list[i].by < gb + 2) list.splice(i, 1); }
+  list.sort((a, b) => a.by - b.by).forEach(t => draw(put, t.x, t.by, Math.max(4, Math.round(t.h)), ld, t.sd, s));
+  fl.sort((a, b) => a.h - b.h).forEach(t => draw(putF, t.x, t.by, Math.round(t.h), ld, t.sd, s));
+  terr = T; front = F; terrMeta = { mt, chx, cht }; }
+/* every pixel is a palette slot number, so recolouring is instant */
+function gen(t) { const W = S.W, H = S.H, P = S.P, seed = S.seed, b = base, s = sc(), L = lay(), LB = L.LB, wH = L.wH, gy = LB - L.fore, ld = P.sunX < .5 ? -1 : 1;
+  const put = (x, y, i) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && x < W && y >= 0 && y < LB) b[y * W + x] = i; };
+  const d = Math.max(.04, P.dither);
+  for (let y = 0; y < LB; y++) for (let x = 0; x < W; x++) { const v = Math.min(5.999, y / (gy * (1.3 - .9 * P.grad)) * 6), bi = v | 0, f2 = clamp(.5 + (v - bi - .5) / d, 0, 1); let idx = SKY[bi + (f2 > BAY[(y & 3) * 4 + (x & 3)] ? 1 : 0)];
+    if (P.stars > 0 && y < gy * .9 && h2(x, y, seed + 5) < P.stars * .03 * (1 - y / gy)) { if ((((t / 3) | 0) + ((h2(x, y, seed + 6) * 8) | 0)) % 8 !== 0) idx = 4; } b[y * W + x] = idx; }
+  const mx = P.sunX * W, my = P.sunY * gy, r = P.sunSize * 10 * s;
+  if (r > .6) { const R = Math.ceil(r + 3 * s); for (let y = Math.floor(my - R); y <= my + R; y++) for (let x = Math.floor(mx - R); x <= mx + R; x++) { if (x < 0 || x >= W || y < 0 || y >= LB) continue; const dd = Math.hypot(x - mx, y - my);
+      if (dd <= r) b[y * W + x] = 4; else if (dd <= r + 2.2 * s && b[y * W + x] !== 3 && BAY[(y & 3) * 4 + (x & 3)] > .45) b[y * W + x] = 3; } }
+  const cm = .5 + 1.5 * P.cloudSize, M = 50 * s * Math.max(1, cm), span = W + 2 * M, shift = (P.cloudY - .5) * gy * .5, nw = Math.round(P.clouds * 8), nc = Math.round(P.clouds * 7);
+  for (let i = 0; i < nw; i++) { const len = (6 + 18 * h2(i, 0, seed + 30)) * s, y = Math.round(gy * (.08 + .7 * h2(i, 1, seed + 30)) + shift), x0 = ((h2(i, 2, seed + 30) * span + CL * .45) % span) - M;
+    for (let k = 0; k < len; k++) { put(x0 + k, y, 6); if (k > len * .25 && k < len * .7) put(x0 + k, y - 1, 5); } }
+  for (let i = 0; i < nc; i++) { const big = i % 3 === 0, hA = h2(i, 0, seed + 20), w = (big ? 30 + 18 * hA : 15 + 14 * hA) * s * cm, R = w * .2;
+    /* even spacing: big and small clouds each get their own equal slots across the width, and alternate heights */
+    const nBig = Math.ceil(nc / 3), j = big ? (i / 3) | 0 : i - ((i / 3) | 0) - 1, mw = 48 * s * cm, sp = W + mw * .7;
+    const y0 = Math.round(gy * (big ? .56 + .16 * ((j * .618034 + .1) % 1) : .1 + .3 * ((j * .618034 + .3) % 1)) + shift), x0 = ((((i + .5 + (h2(i, 2, seed + 20) - .5) * .2) / nc) * sp + CL * .22) % sp) - mw * .35;
+    const ps = [], nb = (big ? 4 : 2) + ((h2(i, 3, seed + 20) * 3) | 0); for (let j = 0; j < nb; j++) ps.push([x0 + (h2(i, 10 + j, seed + 21) - .5) * w * .55, y0 - R * (1 + (big ? 1.3 : .6) * h2(i, 20 + j, seed + 21)), R * (.65 + .5 * h2(i, 30 + j, seed + 21)), 0]);
+    const m = Math.max(3, Math.round(w / (R * .85))); for (let j = 0; j < m; j++) { const fr2 = R * (.45 + .55 * Math.sin(Math.PI * (j + .5) / m)) * (.75 + .5 * h2(i, 40 + j, seed + 21)); ps.push([x0 - w / 2 + w * j / (m - 1), y0 - fr2 * .55, fr2, 1]); }
+    /* one solid shape first, then shade only the undersides, then light the tops: no rings */
+    for (let pass = 0; pass < 3; pass++) for (const q of ps) { if (pass === 1 && !q[3]) continue; const rr = q[2], R2 = Math.ceil(rr), X = Math.round(q[0]), Y = Math.round(q[1]);
+      for (let dy = -R2; dy <= R2; dy++) for (let dx = -R2; dx <= R2; dx++) { if (dx * dx + dy * dy > rr * rr || Y + dy > y0) continue;
+        if (pass === 0) put(X + dx, Y + dy, 6); else if (pass === 1) { if (dy > rr * .2 || Y + dy > y0 - 1.5 * s) put(X + dx, Y + dy, 7); }
+        else if (Math.hypot(dx - ld * rr * .2, dy + rr * .3) < rr * .72 && (!q[3] || dy < rr * .15)) put(X + dx, Y + dy, 5); } } }
+  const key = JSON.stringify([W, H, seed, P]); if (key !== terrKey || !terr) { buildTerrain(); terrKey = key; }
+  const T = terr, n = W * LB; for (let i = 0; i < n; i++) if (T[i] !== 255) b[i] = T[i];
+  const mt = terrMeta.mt;
+  if (terrMeta.chx >= 0) for (let i = 0; i < 4; i++) { const ph = (t * .5 + i * 3) % 12, sy = Math.round(terrMeta.cht - 1 - ph * s), sx = Math.round(terrMeta.chx + Math.sin(ph * .6 + i) * 1.5 + ph * .5 * P.wind); if (sx >= 0 && sx < W && sy >= 0 && sy < LB) b[sy * W + sx] = 6; }
+  const nf = Math.round(P.fireflies * 14);
+  for (let i = 0; i < nf; i++) { const fx = clamp((h2(i, 0, seed + 90) * W + Math.sin(t * .3 + i) * 3) | 0, 0, W - 1), fy = (mt[fx] + 4 * s - (h2(i, 1, seed + 91) * H * .14 + Math.cos(t * .25 + i * 2) * 2)) | 0; if ((((t / 2) | 0) + i) % 3) put(fx, fy, 27); }
+  for (let y = LB; y < H; y++) { const dd = y - LB, sy = LB - 1 - Math.floor(dd * 1.25), wob = Math.round(Math.sin(y * 1.3 + t * .6) * 1.1 * (dd / wH + .2));
+    for (let x = 0; x < W; x++) { const src = sy >= 0 ? b[sy * W + clamp(x + wob, 0, W - 1)] : 0; let idx = (src <= 3 || (src >= 100 && src < 110)) ? 22 : src;
+      if ((dd & 1) && h2(((x + (t >> 1)) / (3 + dd % 3)) | 0, y, seed + 3) < .3) idx = 22;
+      if (h2((x / 4) | 0, y, seed + 4 + ((t / 4) | 0)) < .035 || (dd === 0 && h2(x, (t / 3) | 0, seed + 3) < .5)) idx = 23; b[y * W + x] = idx; } }
+  const F = front, nn = W * H; for (let i = 0; i < nn; i++) if (F[i] !== 255) b[i] = F[i];
+  return b; }
+const A = CFG.adj;
+function adjust(hex) { let [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0, l = (mx + mn) / 2;
+  if (mx !== mn) { const dd = mx - mn; s = l > .5 ? dd / (2 - mx - mn) : dd / (mx + mn); h = mx === r ? (g - b) / dd + (g < b ? 6 : 0) : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4; h /= 6; }
+  h = (h + A.hue / 360 + 1) % 1; s = clamp(s * A.sat, 0, 1); l = clamp((l - .5) * A.con + .5 + A.lit, 0, 1);
+  const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+  const f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+  return [f(h + 1 / 3) * 255, f(h) * 255, f(h - 1 / 3) * 255]; }
+const lut = PRESETS[PH.pre].pal.map(adjust);
+for (const k in VIRT) { const [a, b, f] = VIRT[k]; lut[k] = lut[a].map((v, i) => v + (lut[b][i] - v) * f); }
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv = document.getElementById("scene"), ctx = cv.getContext("2d"), im = ctx.createImageData(S.W, S.H), d = im.data;
 
-  // the top bar only gets its frosted background once you scroll
-  const bar = document.querySelector(".bar");
-  const frost = () => bar.classList.toggle("scrolled", scrollY > 8);
-  addEventListener("scroll", frost, { passive: true });
-  frost();
-
-  // hop the name in letter by letter, then the roles word by word
-  function hop(el, byLetter, start, step) {
-    const text = el.textContent.trim();
-    // remember each word's class so styled bits (like the black "i am a") keep their colour
-    const words = [];
-    el.childNodes.forEach(node => {
-      const cls = node.nodeType === 1 ? node.className : "";
-      node.textContent.split(/\s+/).filter(Boolean).forEach(w => words.push([w, cls]));
-    });
-    el.textContent = "";
-    const sr = document.createElement("span");
-    sr.className = "sr";
-    sr.textContent = text;
-    const shown = document.createElement("span");
-    shown.setAttribute("aria-hidden", "true");
-    el.append(sr, shown);
-    let i = 0;
-    words.forEach(([w, cls], wi) => {
-      if (wi) shown.append(" ");
-      const word = document.createElement("span");
-      word.className = cls ? `word ${cls}` : "word";
-      if (byLetter) {
-        for (const ch of w) {
-          const c = document.createElement("span");
-          c.className = "ch";
-          c.textContent = ch;
-          c.style.animationDelay = `${start + i++ * step}ms`;
-          word.appendChild(c);
-        }
-      } else {
-        word.classList.add("ch");
-        word.textContent = w;
-        word.style.animationDelay = `${start + i++ * step}ms`;
-      }
-      shown.appendChild(word);
-    });
-  }
-  if (!still) {
-    hop(document.getElementById("name"), true, 150, 70);
-    hop(document.getElementById("roles"), false, 700, 90);
-  }
-
-  // works shelf: arrow buttons, and on touch screens the folder in view opens itself
-  const shelf = document.querySelector(".shelf");
-  const folders = [...shelf.querySelectorAll(".folder")];
-  const prev = document.querySelector(".arrows .prev");
-  const next = document.querySelector(".arrows .next");
-  const step = () => (folders.find(f => !f.hidden) || folders[0]).offsetWidth + parseFloat(getComputedStyle(shelf).columnGap || 28);
-  prev.addEventListener("click", () => shelf.scrollBy({ left: -step(), behavior: still ? "auto" : "smooth" }));
-  next.addEventListener("click", () => shelf.scrollBy({ left: step(), behavior: still ? "auto" : "smooth" }));
-  const ends = () => {
-    prev.disabled = shelf.scrollLeft < 4;
-    next.disabled = shelf.scrollLeft + shelf.clientWidth > shelf.scrollWidth - 24;
-    // nothing to scroll (every folder fits): hide the arrows
-    prev.parentElement.classList.toggle("idle", shelf.scrollWidth - shelf.clientWidth < 24);
-  };
-  const dots = document.querySelector(".dots");
-  dots.innerHTML = folders.map(() => "<i></i>").join("");
-  const spot = () => {
-    const far = shelf.scrollWidth - shelf.clientWidth;
-    const at = far > 0 ? Math.round(shelf.scrollLeft / far * (folders.length - 1)) : 0;
-    [...dots.children].forEach((d, k) => d.classList.toggle("on", k === at));
-  };
-  shelf.addEventListener("scroll", () => { ends(); spot(); }, { passive: true });
-  spot();
-  // tabbing to a folder that sits past the edge slides the shelf over to it
-  shelf.addEventListener("focusin", e => {
-    const f = e.target.closest(".folder");
-    if (f && f.matches(":focus-visible")) f.scrollIntoView({ inline: "nearest", block: "nearest", behavior: still ? "auto" : "smooth" });
-  });
-
-  // projects / experience / community: each has its own panel and its own colour on the switch
-  const seg = document.querySelector(".seg");
-  const tabs = [...seg.querySelectorAll("[role=tab]")];
-  // the swap-in animation lets go once it's done, so it doesn't hold the cards' own transforms (the community tilt)
-  const unswap = e => { if (e.target === e.currentTarget && e.animationName === "swap") e.currentTarget.classList.remove("swap"); };
-  let shelfAt = 0;
-  const pick = tab => {
-    if (!shelf.hidden) shelfAt = shelf.scrollLeft;
-    tabs.forEach(t => {
-      const on = t === tab;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-      const panel = document.getElementById(t.getAttribute("aria-controls"));
-      panel.hidden = !on;
-      if (on && !still) {
-        panel.querySelectorAll(".folder, .xp, .oc").forEach((el, k) => {
-          el.classList.remove("swap");
-          void el.offsetWidth;
-          el.style.animationDelay = `${k * 80}ms`;
-          el.classList.add("swap", "in");
-          el.addEventListener("animationend", unswap);
-        });
-      }
-    });
-    seg.dataset.active = tab.dataset.seg;
-    prev.parentElement.classList.toggle("off", tab.dataset.seg !== "projects");
-    dots.hidden = tab.dataset.seg !== "projects";
-    // the shelf keeps its place while you look at another tab
-    shelf.scrollLeft = shelfAt;
-    ends();
-    spot();
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => pick(t));
-    t.addEventListener("keydown", e => {
-      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!d) return;
-      e.preventDefault();
-      const n = tabs[(i + d + tabs.length) % tabs.length];
-      n.focus();
-      pick(n);
-    });
-  });
-
-  // community: the glossy cards tilt toward the pointer and the shine follows it (mouse/trackpad only, never with reduced motion).
-  // the link itself stays flat, so its edge can't slip out from under the pointer; only the card inside it moves
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    document.querySelectorAll(".oc").forEach(link => {
-      link.addEventListener("pointermove", e => {
-        if (calm.matches) return;
-        const r = link.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        link.classList.add("tilting");
-        link.style.setProperty("--ry", `${((x - .5) * 12).toFixed(2)}deg`);
-        link.style.setProperty("--rx", `${((.5 - y) * 10).toFixed(2)}deg`);
-        link.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
-        link.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
-      });
-      link.addEventListener("pointerleave", () => {
-        link.classList.remove("tilting");
-        link.style.removeProperty("--rx");
-        link.style.removeProperty("--ry");
-      });
-    });
-  }
-  // their photos load when the tab first opens, then fade in instead of popping in
-  document.querySelectorAll(".oc-photo img").forEach(img => {
-    const show = () => img.parentElement.classList.add("in");
-    if (img.complete && img.naturalWidth) show();
-    else ["load", "error"].forEach(ev => img.addEventListener(ev, show, { once: true }));
-  });
-
-  // resume: clicking or tapping "resume" pins a tiny note with the email link; a click elsewhere or Esc closes it
-  const resume = document.querySelector(".resume"), resumeBtn = resume.querySelector(".nav-btn");
-  const setResume = open => { resume.classList.toggle("open", open); resumeBtn.setAttribute("aria-expanded", String(open)); };
-  resumeBtn.addEventListener("click", () => setResume(!resume.classList.contains("open")));
-  document.addEventListener("click", e => { if (!resume.contains(e.target)) setResume(false); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") setResume(false); });
-
-  // copy buttons: put the email address on the clipboard, then show a tick for a moment
-  const toClipboard = async text => {
-    try { await navigator.clipboard.writeText(text); return true; } catch {}
-    const box = Object.assign(document.createElement("textarea"), { value: text });
-    box.style.cssText = "position:fixed;opacity:0";
-    document.body.append(box);
-    box.select();
-    let ok = false;
-    try { ok = document.execCommand("copy"); } catch {}
-    box.remove();
-    return ok;
-  };
-  document.querySelectorAll(".copy").forEach(btn => {
-    const said = btn.parentElement.querySelector(".copy-said");
-    let back;
-    btn.addEventListener("click", async () => {
-      if (!await toClipboard(btn.dataset.copy)) return;
-      btn.classList.add("done");
-      said.textContent = "copied";
-      clearTimeout(back);
-      back = setTimeout(() => { btn.classList.remove("done"); said.textContent = ""; }, 1800);
-    });
-  });
-
-  // experience: the card you point at, tap or tab into opens up
-  const xps = [...document.querySelectorAll(".xp")];
-  const openXp = c => xps.forEach(x => x.classList.toggle("on", x === c));
-  xps.forEach(c => ["mouseenter", "click", "focusin"].forEach(ev => c.addEventListener(ev, () => openXp(c))));
-  addEventListener("resize", ends);
-  ends();
-  if (matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
-    const opener = new IntersectionObserver(entries => {
-      for (const e of entries) e.target.classList.toggle("open", e.intersectionRatio > .75);
-    }, { root: shelf, threshold: [.75] });
-    folders.forEach(f => opener.observe(f));
-  }
-
-  // collage: drag the pieces around; whatever you grab comes to the front.
-  // a mouse picks a piece up straight away; a finger picks it up after a short hold or a sideways drag,
-  // so a quick swipe up or down over the collage still scrolls the page
-  const board = document.querySelector(".board");
-  const hero = document.querySelector(".hero");
-  const stacked = matchMedia("(max-width: 1100px)");
-  const tablet = matchMedia("(min-width: 700px) and (max-width: 1100px)");
-  const sideways = (dx, dy) => Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy);
-  let stack = 10;
-  board.querySelectorAll(".item:not(.confetti)").forEach(item => {
-    let held = false, t0 = null;
-    // once a piece is in your fingers, the page stays put while you move it
-    item.addEventListener("touchstart", e => { t0 = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
-    item.addEventListener("touchmove", e => {
-      const t = e.touches[0];
-      if (held || (t0 && sideways(t.clientX - t0[0], t.clientY - t0[1]))) e.preventDefault();
-    }, { passive: false });
-    item.addEventListener("contextmenu", e => { if (held) e.preventDefault(); });
-    item.addEventListener("pointerdown", e => {
-      if (e.button !== 0) return;
-      e.preventDefault();
-      const startX = e.clientX, startY = e.clientY;
-      let lastX = startX, lastY = startY, left0, top0, minX, maxX, minY, maxY, timer;
-      const pickUp = () => {
-        held = true;
-        item.getAnimations({ subtree: true }).forEach(a => a.finish());
-        left0 = item.offsetLeft;
-        top0 = item.offsetTop;
-        const hb = hero.getBoundingClientRect(), bb = board.getBoundingClientRect();
-        const vw = document.documentElement.clientWidth, vh = innerHeight;
-        // how far the tilted corners stick out past the piece's box, so they stay on screen too
-        const ir = item.getBoundingClientRect(), bx = bb.left + left0, by = bb.top + top0;
-        const padL = Math.max(0, bx - ir.left), padR = Math.max(0, ir.right - bx - item.offsetWidth);
-        const padT = Math.max(0, by - ir.top), padB = Math.max(0, ir.bottom - by - item.offsetHeight);
-        minX = Math.max(hb.left, 0) - bb.left + padL;
-        maxX = Math.min(hb.right, vw) - bb.left - item.offsetWidth - padR;
-        minY = Math.max(hb.top, 0) - bb.top + padT;
-        maxY = Math.min(hb.bottom, vh) - bb.top - item.offsetHeight - padB;
-        item.classList.add("dragging");
-        item.style.zIndex = ++stack;
-      };
-      const move = ev => {
-        lastX = ev.clientX;
-        lastY = ev.clientY;
-        if (!held) {
-          // not holding it yet: up or down is the page scrolling, sideways picks it up
-          if (!sideways(lastX - startX, lastY - startY)) return;
-          clearTimeout(timer);
-          pickUp();
-        }
-        item.classList.add("moved");
-        const w = board.clientWidth, h = board.clientHeight;
-        const x = Math.min(Math.max(left0 + lastX - startX, minX), maxX);
-        const y = Math.min(Math.max(top0 + lastY - startY, minY), maxY);
-        if (stacked.matches) {
-          // tablets and phones store both as % of the canvas width
-          item.style.setProperty(tablet.matches ? "--tx" : "--px", x / w * 100);
-          item.style.setProperty(tablet.matches ? "--ty" : "--py", y / w * 100);
-        } else {
-          item.style.setProperty("--x", x / w * 100);
-          item.style.setProperty("--y", y / h * 100);
-        }
-      };
-      const drop = () => {
-        clearTimeout(timer);
-        held = false;
-        item.classList.remove("dragging");
-        item.removeEventListener("pointermove", move);
-        item.removeEventListener("pointerup", drop);
-        item.removeEventListener("pointercancel", drop);
-      };
-      item.setPointerCapture(e.pointerId);
-      if (e.pointerType === "mouse") pickUp();
-      else timer = setTimeout(() => { if (Math.hypot(lastX - startX, lastY - startY) < 10) pickUp(); }, 250);
-      item.addEventListener("pointermove", move);
-      item.addEventListener("pointerup", drop);
-      item.addEventListener("pointercancel", drop);
-    });
-  });
-
-  // intro: the magnets start together, then disperse to their spots.
-  // three versions to compare: add ?intro=place, ?intro=pile or ?intro=toss to the address
-  const items = [...board.querySelectorAll(".item:not(.confetti)")];
-  const introName = new URLSearchParams(location.search).get("intro") || board.dataset.intro || "place";
-  const rnd = (i, k) => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); };
-  const tilt = el => parseFloat(el.style.getPropertyValue("--r")) || 0;
-
-  const intros = {
-    // all stacked in a little pile, then they burst out (top of the pile first)
-    pile(rects) {
-      const minX = Math.min(...rects.map(r => r.left)), maxX = Math.max(...rects.map(r => r.right));
-      const minY = Math.min(...rects.map(r => r.top)), maxY = Math.max(...rects.map(r => r.bottom));
-      const px = (minX + maxX) / 2, py = (minY + maxY) / 2;
-      items.forEach((el, i) => {
-        const r = rects[i], order = items.length - 1 - i;
-        const dx = px - (r.left + r.width / 2) + (rnd(i, 1) - .5) * 24;
-        const dy = py - (r.top + r.height / 2) + (rnd(i, 2) - .5) * 24;
-        const r0 = tilt(el) + (rnd(i, 3) - .5) * 30;
-        const hold = 520 + order * 60, dur = hold + 950;
-        const at = `translate(${dx}px, ${dy}px) rotate(${r0}deg)`;
-        el.animate([
-          { transform: `${at} scale(.4)`, opacity: 0, easing: "cubic-bezier(.2,.8,.3,1)" },
-          { offset: 320 / dur, transform: `${at} scale(.6)`, opacity: 1 },
-          { offset: hold / dur, transform: `${at} scale(.6)`, opacity: 1, easing: "cubic-bezier(.18,1.2,.32,1)" },
-          { transform: `rotate(${tilt(el)}deg)`, opacity: 1 },
-        ], { duration: dur, delay: 150, fill: "backwards" });
-      });
-    },
-    // laid down by hand: big things first, uneven timing, a little wobble as each settles
-    place(rects) {
-      const order = items.map((el, i) => i).sort((a, b) => rects[b].width * rects[b].height - rects[a].width * rects[a].height);
-      let t = 250;
-      order.forEach(i => {
-        const el = items[i], r = tilt(el), side = rnd(i, 7) > .5 ? 1 : -1;
-        const dur = 640 + rnd(i, 8) * 260;
-        el.animate([
-          { transform: `translate(${(rnd(i, 9) - .3) * 60}px, ${-40 - rnd(i, 10) * 50}px) rotate(${r + side * (8 + rnd(i, 11) * 10)}deg) scale(1.08)`, opacity: 0, easing: "cubic-bezier(.25,.8,.35,1)" },
-          { offset: .18, opacity: 1 },
-          { offset: .72, transform: `rotate(${r - side * 2.2}deg) scale(.985)`, easing: "ease-in-out" },
-          { transform: `rotate(${r}deg)`, opacity: 1 },
-        ], { duration: dur, delay: t, fill: "backwards" });
-        const landed = t + dur * .72;
-        if (el.classList.contains("mag")) {
-          try {
-            const base = getComputedStyle(el, "::before").transform;
-            const m = base === "none" ? "" : base;
-            el.animate([
-              { transform: `${m} scale(0)` },
-              { offset: .6, transform: `${m} scale(1.25)` },
-              { transform: `${m} scale(1)` },
-            ], { duration: 420, delay: landed + 40, fill: "backwards", pseudoElement: "::before", easing: "ease-out" });
-          } catch (err) {}
-        }
-        t += 110 + rnd(i, 12) * 170;
-      });
-    },
-    // tossed in from the right edge like photos onto a table, spinning as they slide to a stop
-    toss(rects) {
-      const edge = document.documentElement.clientWidth + 80;
-      items.forEach((el, i) => {
-        const r = rects[i], t = tilt(el);
-        const dx = edge - r.left, dy = (rnd(i, 4) - .5) * 320;
-        const r0 = t + (rnd(i, 5) > .5 ? 1 : -1) * (35 + rnd(i, 6) * 45);
-        el.animate([
-          { transform: `translate(${dx}px, ${dy}px) rotate(${r0}deg)` },
-          { transform: `rotate(${t}deg)` },
-        ], { duration: 1050, delay: 150 + i * 95, fill: "backwards", easing: "cubic-bezier(.12,.85,.25,1.04)" });
-      });
-    },
-  };
-
-  // first layout: if a magnet would cover the words on this screen size, slide it right just enough.
-  // (pieces someone has dragged are left where they put them)
-  const hello = document.querySelector(".hello");
-  items.forEach(el => { el.dataset.x0 = el.style.getPropertyValue("--x"); el.dataset.tx0 = el.style.getPropertyValue("--tx"); el.dataset.px0 = el.style.getPropertyValue("--px"); });
-  function textBoxes() {
-    // measure where the words END UP, even while they're still hopping in
-    const anims = hello.getAnimations({ subtree: true });
-    const saved = anims.map(a => a.currentTime);
-    anims.forEach(a => { try { a.currentTime = a.effect.getComputedTiming().endTime; } catch (err) {} });
-    const out = [];
-    hello.querySelectorAll(".hi, #name, #roles, .meta, .cta a, .hint mark").forEach(el => {
-      if (el.matches(".cta a, mark")) { out.push(el.getBoundingClientRect()); return; }
-      // measure the visible words only, not the hidden one-line copy kept for screen readers
-      const range = document.createRange();
-      range.selectNodeContents(el.querySelector("[aria-hidden]") || el);
-      for (const b of range.getClientRects()) if (b.width > 2 && b.height > 2) out.push(b);
-    });
-    anims.forEach((a, k) => { try { a.currentTime = saved[k]; } catch (err) {} });
-    return out;
-  }
-  function clearText() {
-    // laptops nudge --x, tablets --tx, phones --px (on tablets and phones the magnets share the canvas with the words)
-    const tab = tablet.matches, ph = stacked.matches && !tab;
-    const prop = tab ? "--tx" : ph ? "--px" : "--x", key = tab ? "tx0" : ph ? "px0" : "x0";
-    // on tablets a magnet's tilted box may overlap the words by ~28px (the transparent edges of her flowers do at 820px)
-    const words = textBoxes(), bb = board.getBoundingClientRect(), pad = tab ? -28 : ph ? -8 : 16;
-    for (const el of items) {
-      if (el.classList.contains("moved")) continue;
-      el.style.setProperty(prop, el.dataset[key]);
-      const r = el.getBoundingClientRect();
-      const lift = el.classList.contains("mag") ? parseFloat(getComputedStyle(el, "::before").height) / 2 || 0 : 0;
-      let push = 0;
-      for (const b of words)
-        if (r.left < b.right + pad && r.right > b.left - pad && r.top - lift < b.bottom + pad && r.bottom > b.top - pad)
-          push = Math.max(push, b.right + pad - r.left);
-      if (push) el.style.setProperty(prop, (parseFloat(el.dataset[key]) + push / bb.width * 100).toFixed(2));
-    }
-  }
-  board.classList.add("hold");
-  const loaded = Promise.all(items.map(el => { const img = el.querySelector("img"); return img && img.decode ? img.decode().catch(() => {}) : null; }));
-  const fontsReady = document.fonts ? document.fonts.ready : null;
-  Promise.race([Promise.all([loaded, fontsReady]), new Promise(done => setTimeout(done, 1500))]).then(() => {
-    clearText();
-    if (!still && intros[introName]) intros[introName](items.map(el => el.getBoundingClientRect()));
-    board.classList.remove("hold");
-  });
-  let settle;
-  addEventListener("resize", () => { clearTimeout(settle); settle = setTimeout(clearText, 120); });
-
-  // ---------------------------------------------------------------- project papers
-  // Click a folder: its sheet flies out and opens as a project page. Edit the words here;
-  // anything in [brackets] is a prompt for you to replace. Pictures are files in assets/works/.
-  const icons = {
-    pawn: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="3.3"/><path d="M9 10.6h6l-1.1 6.2h-3.8z"/><path d="M6.5 19.6c0-1.5 1.2-2.6 2.7-2.6h5.6c1.5 0 2.7 1.1 2.7 2.6V21H6.5z"/></svg>',
-    people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.3c2.3.2 3.9 1.8 4.5 4.2"/></svg>',
-    timer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2M9.5 2.5h5"/></svg>',
-    sparkle: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.9 6.4 4.1 9.6 10.5 10.5-6.4.9-9.6 4.1-10.5 10.5C11.1 16.1 7.9 12.9 1.5 12 7.9 11.1 11.1 7.9 12 1.5z"/></svg>',
-  };
-  const papers = {
-    chess: {
-      icon: "pawn", iconImg: "chess-icon.png",
-      title: "Chess Learning Platform",
-      tag: "An app where kids learn chess by playing it: homework, puzzles, live games and a leaderboard to climb.",
-      meta: [["Type", "Web app"], ["Role", "Founder & Full-Stack Developer"], ["Year", "2026"]],
-      results: [["$10K", "revenue in under 5 months"], ["25", "paying users"]],
-      imgs: [
-        ["brainychamps-home.webp", "A student's home screen with their rating, streak, gems and daily quests"],
-        ["brainychamps-play.webp", "Play menu: play vs bot, play vs friend, or puzzle practice"],
-        ["brainychamps-bot.webp", "A game against the easy bot on a custom orange board"],
-        ["brainychamps-review.webp", "Review mode showing a solved puzzle and its solution moves"],
-        ["brainychamps-leaderboard.webp", "Class leaderboard with a podium for the top three"],
-        ["brainychamps-rewards.webp", "Rewards vault where students spend gems on boards, pieces and frames"],
-      ],
-      story: [
-        ["The Problem", ["As a chess coach, making homework after every lesson was easily the most tedious part of my job. Every worksheet took 2–3 hours to create: finding puzzles that matched each student's level, making sure they came from trusted chess books, and finally putting everything together piece by piece in Canva."]],
-        ["What I Built", ["To solve this problem, during winter break, I decided to put my vibe-coding skills to the test and built a chess homework generator that searched for and organized puzzles into a database. Now, I could choose the type and difficulty, generate a worksheet in seconds, and send it directly to my students."]],
-        ["What I Learned", ["Along the way, I learned how to use AI not just as a tool, but as a way to learn. It helped me understand how to prompt effectively, work with developer tools like Supabase and GitHub, and gave me the confidence to test new ideas."]],
-        ["How It Grew", ["What started as an internal tool slowly grew into an ed-tech platform where students could complete homework, practice with AI bots, compete with each other, and track their progress through a leaderboard. With the help of these changes, I was able to grow my coaching business to 25 paying users and generate $10,000 in revenue in less than 5 months."]],
-        ["Designing for Kids", ["My biggest takeaway from this project was that while AI can help you build faster, it cannot replace human taste and empathy. That is why I spent lots of time studying emotional design, analyzing platforms like Duolingo, and redesigning my app around what my 6-year-old self and my students would actually enjoy using."]],
-        ["The Impact", ["Over time, I saw the impact of those small design choices. My students started solving hundreds of puzzles daily, looking forward to unlocking new rewards, and constantly told me how excited they were to play chess on my app."]],
-      ],
-      features: [
-        ["Live Matches", "Real-time games between classmates, joined with a 6-character code and synced instantly with Supabase Realtime."],
-        ["Puzzle Database", "1.5M puzzles from Lichess, filtered by tactic theme and Elo-rated so every student trains at their level."],
-        ["Homework", "I assign puzzle sets by tactic and level, and each student’s progress shows up on my teacher dashboard."],
-        ["Gamification", "Streaks, daily quests, gems to spend in a rewards store, and class leaderboards."],
-      ],
-      stack: [
-        ["Frontend", "React, TypeScript, Vite, Tailwind CSS"],
-        ["Backend", "Supabase (Postgres, Auth, Realtime, row-level security)"],
-        ["Chess Logic", "chess.js and a custom minimax engine"],
-        ["Hosting", "Vercel"],
-      ],
-      links: [],
-    },
-    filo: {
-      icon: "people",
-      title: "Filo",
-      tag: "An AI agent that finds people on X who are ready to buy, and drafts the reply for you.",
-      meta: [["Type", "Web app"], ["Role", "Designer & Developer"], ["Year", "2026"]],
-      ratio: "7 / 4",
-      imgs: [
-        ["filo-onboard.webp", "Onboarding: a company tells Filo what it sells and who its competitors are"],
-        ["filo-keywords.webp", "Picking the keywords Filo should look for, grouped by lead finding, competitor analysis and market research"],
-        ["filo-dashboard.webp", "Dashboard with total signals, high-intent leads, average score and a chart of signals this week"],
-        ["filo-signals.webp", "Live signals: a post scored 8 out of 10 with a drafted promotional DM ready to copy"],
-      ],
-      story: [
-        ["What I Made", ["Startups waste hours scrolling X looking for their first customers, so I wanted a tool that catches the posts where people are already asking for help."]],
-        ["What It Does", ["You pick the keywords that matter to your product. Filo searches X for posts with buying signals, like someone asking for a tool or complaining about a competitor, scores each one from 1 to 10, and lines them up on a dashboard. For the best leads, it drafts a reply in the tone you choose, and you copy it over yourself, because it never posts on its own."]],
-      ],
-      stack: [
-        ["Frontend", "Next.js, TypeScript, CSS Modules"],
-        ["Backend", "Node.js, Express"],
-        ["Data", "Playwright to read X, Supabase to store leads"],
-        ["AI", "Groq for drafting replies"],
-      ],
-      links: [["Code", "https://github.com/wilddflower/filo"]],
-    },
-    mochi: {
-      icon: "timer", iconImg: "mochi-icon.png", iconBg: "#eef1ff",
-      title: "Mochi",
-      tag: "A pixel productivity bunny who lives on my taskbar and gets upset when I am off task.",
-      meta: [["Type", "Windows desktop app"], ["Role", "Designer & Developer"], ["Year", "2026"]],
-      imgs: [["mochi-line.webp", "Mochi in five moods: cheering me on, proud, sad, angry, and celebrating with a crown"]],
-      strip: [424, 113],
-      story: [
-        ["What I Made", ["Website blockers are easy to switch off, so I wanted one built around my own study and work habits, with no loopholes for me to find. I drew Mochi, gave her a spot on my taskbar, and built a desktop app around her."]],
-        ["What It Does", ["Mochi watches which app or site I’m on. When I’m working, she’s happy and cheers me on. When I drift off task, she gets sad, then angry, and after 5 minutes a full-screen blocker steps in. Before a session I tell her which task I’m doing, and if I try to end early, she makes me get past her first two excuses. Staying focused earns carrots I can spend on little outfits for her."]],
-      ],
-      stack: [
-        ["App", "Electron, HTML, CSS, JavaScript"],
-        ["Tracking", "a PowerShell script that checks which app I’m in every 2.5 seconds"],
-        ["Storage", "everything stays on my laptop, with no accounts"],
-        ["Testing", "Jest, 64 tests"],
-      ],
-      links: [["Code", "https://github.com/wilddflower/mochi"]],
-    },
-    "this-site": {
-      icon: "sparkle",
-      title: "This Site!",
-      tag: "My personal website.",
-      meta: [["Type", "Website"], ["Role", "Designer & Developer"], ["Year", "2026"]],
-      imgs: [["this-site.webp", "The pavni.build homepage: the name pavni on the left and a collage of keepsakes on the right"]],
-      stack: [["Languages", "HTML, CSS, JavaScript"], ["APIs", "Web Animations API, Pointer Events"], ["Frameworks", "None, on purpose"]],
-      links: [["Code", "https://github.com/wilddflower/pavni.build"]],
-    },
-  };
-
-  const paperDlg = document.getElementById("paper");
-  const paper = paperDlg.querySelector(".paper");
-  const paperBody = paperDlg.querySelector(".paper-body");
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const isTodo = s => /\[.*\]/.test(String(s));
-  const pauseBtn = `<button class="pg-toggle" type="button" aria-label="Pause the screenshots">
-    <svg class="pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/></svg>
-    <svg class="play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.4 1.9v8.2c0 .6.7 1 1.2.6l6.3-4.1c.5-.3.5-1 0-1.3L4.6 1.3c-.5-.4-1.2 0-1.2.6z" fill="currentColor"/></svg>
-  </button>`;
-  const t = s => isTodo(s) ? ' class="todo"' : "";
-  let fromSheet = null, closing = false;
-
-  function fillPaper(slug) {
-    const c = papers[slug];
-    const loop = c.imgs.length > 1;
-    const media = !c.imgs.length
-      ? '<figure class="empty"><span class="shot-empty" aria-hidden="true"><i></i><i></i><i></i></span></figure>'
-      : loop
-        ? `<div class="pg"><figure class="is-loop"><div class="pg-run" style="--n:${c.imgs.length}${c.ratio ? `;--ratio:${esc(c.ratio)}` : ""}">${[0, 1].map(copy => c.imgs.map(([f, alt]) =>
-            `<div class="pg-slide"${copy ? ' aria-hidden="true"' : ""}><img src="assets/works/${esc(f)}" alt="${copy ? "" : esc(alt)}"></div>`).join("")).join("")}</div></figure>${pauseBtn}</div>`
-        : c.strip
-          ? `<figure class="strip"><img src="assets/works/${esc(c.imgs[0][0])}" width="${c.strip[0]}" height="${c.strip[1]}" alt="${esc(c.imgs[0][1])}"></figure>`
-          : `<figure class="single"><img src="assets/works/${esc(c.imgs[0][0])}" alt="${esc(c.imgs[0][1])}"></figure>`;
-    const list = rows => `<ul>${rows.map(([k, v]) => `<li${t(k + v)}><b>${esc(k)}</b>: ${esc(v)}</li>`).join("")}</ul>`;
-    paperBody.innerHTML = `
-      <header class="paper-head">
-        ${c.iconImg
-          ? `<div class="paper-icon is-img"${c.iconBg ? ` style="background:${esc(c.iconBg)}"` : ""}><img src="assets/works/${esc(c.iconImg)}" alt="" width="384" height="384"></div>`
-          : `<div class="paper-icon">${icons[c.icon] || icons.sparkle}</div>`}
-        <h2 id="paper-title">${esc(c.title)}</h2>
-        <p class="paper-tag"${t(c.tag)}>${esc(c.tag)}</p>
-      </header>
-      ${media}
-      <div class="paper-details">
-        <dl class="paper-meta">
-          ${c.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd${t(v)}>${esc(v)}</dd></div>`).join("")}
-          ${c.results ? `<div><dt>Results</dt><dd><ul class="paper-results">${c.results.map(([n, l]) => `<li><b>${esc(n)}</b> ${esc(l)}</li>`).join("")}</ul></dd></div>` : ""}
-          ${c.links.length ? `<div class="paper-links">${c.links.map(([k, u]) =>
-            `<a href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(k)} ↗</a>`).join("")}</div>` : ""}
-        </dl>
-        <div>
-          ${(c.story || (c.why ? [["Why I Built It", [c.why]]] : [])).map(([head, paras]) =>
-            `<section class="paper-sec"><h3>${esc(head)}</h3>${paras.map(x => `<p${t(x)}>${esc(x)}</p>`).join("")}</section>`).join("")}
-          ${c.features && c.features.length ? `<section class="paper-sec"><h3>Features</h3>${list(c.features)}</section>` : ""}
-          ${c.stack && c.stack.length ? `<section class="paper-sec"><h3>Tech Stack</h3>${list(c.stack)}</section>` : ""}
-        </div>
-      </div>
-      <p class="paper-end"><button class="paper-back" type="button"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2L4 7l5 5"/></svg>back to works</button></p>`;
-    paperDlg.scrollTop = 0;
-  }
-
-  // where the paper has to start (or end) so its top sits exactly on the folder's sheet,
-  // with only a sheet-sized piece of it showing
-  function overSheet(sheet) {
-    const a = sheet.getBoundingClientRect(), b = paper.getBoundingClientRect();
-    const s = a.width / b.width;
-    const dx = a.left + a.width / 2 - (b.left + b.width / 2);
-    const dy = a.top - b.top;
-    const clipSmall = `inset(0px 0px ${Math.max(0, b.height - a.height / s)}px 0px round 28px)`;
-    const clipScreen = `inset(0px 0px ${Math.max(0, b.height - (innerHeight - b.top))}px 0px round 28px)`;
-    return { dx, dy, s, clipSmall, clipScreen };
-  }
-
-  function openPaper(slug, folder, quiet) {
-    if (!papers[slug]) return;
-    fillPaper(slug);
-    paperDlg.showModal();
-    document.documentElement.classList.add("paper-open");
-    // opening adds a step to the browser's history, so Back (or a swipe back on a phone) closes the page instead of leaving the site
-    if (!quiet) history.pushState({ paper: slug }, "", `#work-${slug}`);
-    fromSheet = folder ? folder.querySelector(".sheet") : null;
-    paperBody.focus({ preventScroll: true });
-    if (still || !fromSheet) return;
-    const o = overSheet(fromSheet);
-    fromSheet.style.visibility = "hidden";
-    paper.classList.add("flying");
-    // rises out of the folder, flips up, and unfolds into the page
-    paper.animate([
-      { transform: `translate(${o.dx}px, ${o.dy}px) scale(${o.s}) rotate(-1.5deg)`, clipPath: o.clipSmall, easing: "cubic-bezier(.3,.6,.4,1)" },
-      { offset: .28, transform: `translate(${o.dx}px, ${o.dy - 70}px) scale(${o.s * 1.05}) rotate(-6deg)`, clipPath: o.clipSmall, easing: "cubic-bezier(.2,.8,.2,1)" },
-      { offset: .82, transform: "translate(0, -6px) scale(1.01) rotate(.8deg)", clipPath: o.clipScreen, easing: "ease-in-out" },
-      { transform: "none", clipPath: "inset(0px 0px 0px 0px round 28px)" },
-    ], { duration: 760 });
-    paperDlg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, pseudoElement: "::backdrop" });
-    setTimeout(() => paper.classList.remove("flying"), 420);
-  }
-
-  function closePaper() {
-    if (!paperDlg.open || closing) return;
-    const done = () => {
-      paperDlg.close();
-      if (fromSheet) fromSheet.style.visibility = "";
-      closing = false;
-    };
-    if (still || !fromSheet) return done();
-    closing = true;
-    paper.classList.add("flying");
-    // let the words fade, hop back to the top, then tuck the page back into the folder
-    setTimeout(() => {
-      paperDlg.scrollTop = 0;
-      const o = overSheet(fromSheet);
-      const back = paper.animate([
-        { transform: "none", clipPath: o.clipScreen, easing: "cubic-bezier(.4,0,.7,.4)" },
-        { offset: .55, transform: `translate(${o.dx}px, ${o.dy - 70}px) scale(${o.s * 1.05}) rotate(-6deg)`, clipPath: o.clipSmall, easing: "cubic-bezier(.3,.6,.4,1)" },
-        { transform: `translate(${o.dx}px, ${o.dy}px) scale(${o.s}) rotate(-1.5deg)`, clipPath: o.clipSmall },
-      ], { duration: 520, fill: "forwards" });
-      paperDlg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, fill: "forwards", pseudoElement: "::backdrop" });
-      back.onfinish = () => { done(); back.cancel(); paper.classList.remove("flying"); paperDlg.getAnimations({ subtree: true }).forEach(a => a.cancel()); };
-    }, 180);
-  }
-
-  paperDlg.addEventListener("cancel", e => { e.preventDefault(); closePaper(); });
-  paperDlg.addEventListener("close", () => {
-    document.documentElement.classList.remove("paper-open");
-    const at = history.state;
-    if (at && at.paper && !at.first) history.back();
-    else if (location.hash.startsWith("#work-")) history.replaceState(null, "", location.pathname + location.search);
-  });
-  // Back closes the page; Forward opens it again
-  addEventListener("popstate", () => {
-    const at = history.state;
-    if (!at || !at.paper) return closePaper();
-    if (paperDlg.open) return;
-    const folder = document.querySelector(`[data-case="${at.paper}"]`);
-    openPaper(at.paper, folder && folder.offsetParent ? folder : null, true);
-  });
-  paperDlg.addEventListener("click", e => { if (e.target === paperDlg) closePaper(); });
-  paper.querySelector(".paper-close").addEventListener("click", closePaper);
-  // the moving screenshot strip has its own pause button (hovering over it pauses it too)
-  paperBody.addEventListener("click", e => {
-    if (e.target.closest(".paper-back")) return closePaper();
-    const b = e.target.closest(".pg-toggle");
-    if (!b) return;
-    const paused = b.parentElement.classList.toggle("paused");
-    b.setAttribute("aria-label", paused ? "Play the screenshots" : "Pause the screenshots");
-  });
-  document.querySelectorAll("[data-case]").forEach(a => a.addEventListener("click", e => {
-    e.preventDefault();
-    openPaper(a.dataset.case, a);
-  }));
-  // pavni.build/#work-mochi opens straight to that project
-  const startPaper = location.hash.match(/^#work-(.+)$/);
-  if (startPaper && papers[startPaper[1]]) {
-    history.replaceState({ paper: startPaper[1], first: true }, "", location.href);
-    openPaper(startPaper[1], null, true);
-  }
-
-  // ease sections in as they scroll into view
-  const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !still) {
-    const io = new IntersectionObserver(entries => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }, { threshold: 0.15 });
-    reveals.forEach(el => io.observe(el));
-  } else {
-    reveals.forEach(el => el.classList.add("in"));
-  }
+/* the scene has residents, not surprises: three birds live in the sky. they drift on their own,
+   follow your mouse while it is over the picture, and fly to wherever you click. clicking the grass grows a flower.
+   everything is drawn in the scene's own palette, on its own pixel grid */
+let tick = 0, aim = null, call = null;
+const blooms = [], birds = [0, 1, 2].map(i => ({ x: S.W * (.38 + .09 * i), y: 15 + 4 * i, vx: .4, vy: 0, o: i }));
+const px = (c, x, y, i, behind) => { x = Math.round(x); y = Math.round(y); if (x < 0 || x >= S.W || y < 0 || y >= S.H) return; const k = y * S.W + x; if (behind && front[k] !== 255) return; c[k] = i; };
+const wing = (c, x, y, t) => { const up = (t >> 1) & 1 ? -1 : 0; px(c, x, y, 18); px(c, x - 1, y + up, 18); px(c, x + 1, y + up, 18); if (up) { px(c, x - 2, y - 1, 18); px(c, x + 2, y - 1, 18); } };
+function fly(t) { const fresh = call && t - call.t < 70, T = fresh ? call : aim || { x: S.W * .5 + Math.cos(t * .021) * S.W * .3, y: 16 + Math.sin(t * .034) * 7 }, sp = fresh ? 1.3 : aim ? .9 : .55;
+  for (const b of birds) { const tx = T.x + Math.cos(t * .09 + b.o * 2.1) * (6 + b.o * 2), ty = Math.min(T.y, S.H - 24) + Math.sin(t * .11 + b.o * 2.1) * 3 - b.o * 2, dx = tx - b.x, dy = ty - b.y, dist = Math.hypot(dx, dy) || 1;
+    b.vx += (dx / dist * sp - b.vx) * .12; b.vy += (dy / dist * sp * .7 - b.vy) * .12; b.x += b.vx; b.y += b.vy; } }
+function extras(c, t) {
+  for (let i = blooms.length - 1; i >= 0; i--) { const f = blooms[i], a = still ? 99 : t - f.t, w = still ? 0 : clamp((a - 300) / 50, 0, 1), h = Math.min(3, 1 + ((a / 3) | 0)); if (w >= 1) { blooms.splice(i, 1); continue; }
+    if (a < 5) { px(c, f.x, f.y - 1, 19, 1); continue; } for (let k = 1; k <= h; k++) px(c, f.x, f.y - k, w > .3 ? 21 : 19, 1);
+    if (a > 12) { [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy], q) => { if (w * 4 < q + .01) px(c, f.x + dx, f.y - h - 1 + dy, f.c, 1); }); px(c, f.x, f.y - h - 1, w > .5 ? 21 : 27, 1); } else if (a > 8) px(c, f.x, f.y - h - 1, f.c, 1); }
+  birds.forEach(b => wing(c, b.x, b.y, t + b.o * 3)); }
+function draw(t) { const c = gen(t); extras(c, t); for (let i = 0; i < S.W * S.H; i++) { const p = lut[c[i]]; d[i * 4] = p[0]; d[i * 4 + 1] = p[1]; d[i * 4 + 2] = p[2]; d[i * 4 + 3] = 255; } ctx.putImageData(im, 0, 0); }
+const at = e => { const r = cv.getBoundingClientRect(); return { x: clamp(Math.floor((e.clientX - r.left) / r.width * S.W), 0, S.W - 1), y: clamp(Math.floor((e.clientY - r.top) / r.height * S.H), 0, S.H - 1) }; };
+function poke(p) { const k = p.y * S.W + p.x, g = terr[k];
+  if (front[k] === 255 && (g === 16 || g === 17 || g === 24)) { blooms.push({ x: p.x, y: p.y, c: [24, 28, 29][(Math.random() * 3) | 0], t: tick }); if (blooms.length > 60) blooms.shift(); }
+  else call = { x: p.x, y: p.y, t: tick }; }
+cv.addEventListener("pointermove", e => { if (e.pointerType !== "touch") aim = at(e); });
+cv.addEventListener("pointerleave", () => { aim = null; });
+cv.addEventListener("click", e => { poke(at(e)); if (still) draw(tick); });
+let last = 0, seen = true; draw(0);
+if (new URLSearchParams(location.search).has("demo")) { for (let x = 50; x < 110; x += 9) for (let y = S.H - 1; y > 40; y--) { const g = terr[y * S.W + x]; if (front[y * S.W + x] === 255 && (g === 16 || g === 17)) { poke({ x, y: y - 2 }); break; } } for (let i = 0; i < 30; i++) { fly(++tick); draw(tick); } }
+if (!still) {
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(cv);
+  const loop = now => { if (seen && !document.hidden && now - last > 83) { last = now; CL += S.P.wind * .66; fly(++tick); draw(tick); } requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+})();
 </script>
+<script src="thumbs.js?v=167"></script>
+<script src="fun.js?v=164"></script>
+<!--DRAFT: the meadow playground, for choosing a style. not part of the site--><script src="playground.js?v=163"></script><!--/DRAFT-->
+<script src="edit.js?v=163"></script>
 </body>
 </html>

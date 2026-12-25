@@ -30,9 +30,9 @@ Open decision: the home page hero currently reads "is a design engineer who like
 
 ## Operating Context
 
-- The live site is https://www.pavnilabade.com: a single `index.html` plus `assets/` at the repository root. Vercel deploys on every push to `main`. She pushes herself.
-- A redesign lives in `v3/`. It is a local preview only (untracked, `noindex`). `v3/HANDOFF.md` describes its files and build scripts.
-- Case studies in `v3/` are generated from `v3/_build/cases.json` by `v3/_build/build_cases.py`. The home page is generated from `v3/_build/home_template.html` by `v3/_build/build.py`.
+- The live site is https://www.pavnilabade.com: the redesign, with its pages at the repository root next to `assets/`. Vercel deploys on every push to `main`. Nothing is pushed without her yes. `HANDOFF.md` describes its files and build scripts.
+- The home and About pages are generated from `_build/home_template.html` and `_build/about_template.html` by `_build/build.py` (`--live` for publishing). The four case studies (brainychamps, brainychamps-teacher, filo, mochi) are written by hand.
+- The earlier design is kept at `old/` and in the separate old-website repo.
 
 ## Capabilities and Constraints
 
@@ -40,7 +40,7 @@ Open decision: the home page hero currently reads "is a design engineer who like
 - Pages in the redesign: home (work tiles, an interactive pixel mountain scene, a meadow visitors can plant flowers in), about, and one case study page per project.
 - A shared flower garden (`api/garden.js`) is written but untested and needs storage she has not set up. Until then flowers save only in the visitor's own browser.
 - Nothing is committed or pushed without her explicit yes. No AI attribution lines in commits.
-- Any written copy must be shown to her and approved before it goes on the live site. Drafts in `v3/` are fine but must be flagged as drafts.
+- Any written copy must be shown to her and approved before it goes on the live site. Drafts are fine in local previews but must be flagged as drafts.
 
 ## Brand Commitments
 
