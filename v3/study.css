@@ -1,0 +1,278 @@
+/* case studies (brainychamps, brainychamps-teacher, filo, mochi). loads after site.css and only styles what sits inside main.st.
+   these four pages are written by hand, so _build/build_cases.py leaves them alone (see "handmade" in cases.json).
+   one layout for every screen: two columns from 1101px, one column below, phone spacing from 760px down */
+
+.st { --fog: #f3f3f1; --r: 22px; --win: 0 0 0 1px rgb(18 18 18 / .06), 0 1px 2px rgb(18 18 18 / .04), 0 18px 40px -18px rgb(38 53 46 / .32);
+  --row: 120px; --cols: minmax(0, 440px) minmax(0, 688px);   /* pictures a tad smaller (her ask, 2026-12-24): was 776px */
+  padding-bottom: 96px; overflow-x: clip; }   /* clip (not hidden) keeps the sticky bar sticky */
+.st p, .st li, .st dd { font-size: 17px; line-height: 26px; color: var(--text); text-wrap: pretty; }   /* pretty: no single word left alone on the last line */
+.st .cap, .st dt { font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; font-weight: 400; color: var(--mute); }
+.st h1 { font-size: clamp(44px, 4.6vw, 56px); line-height: 1.08; font-weight: 500; letter-spacing: -0.04em; color: var(--ink); }
+.st h2, .st h3, .st .h { font-family: var(--sans); font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.st h2 { max-width: 20em; }
+.st .cap + h2, .st .cap + .h { margin-top: 12px; }
+.st h2 + p, .st h3 + p, .st p + p { margin-top: 12px; }
+.st p strong { font-weight: 500; color: var(--ink); }   /* a word she wants to stand out: medium, not bold (only 400 and 500 are loaded) */
+.st-text ol { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: q; }   /* a short numbered list under a paragraph (Filo's three questions) */
+.st-text ol li { position: relative; padding-left: 28px; counter-increment: q; }
+.st-text ol li + li { margin-top: 4px; }
+.st-text ol li::before { content: counter(q); position: absolute; left: 0; font-family: var(--mono); font-size: 14px; line-height: 26px; letter-spacing: -0.015em; color: var(--mute); }
+.st img, .st video { display: block; max-width: 100%; height: auto; }
+
+/* text links get the site's filled square on hover, in the link's own colour if it has one */
+.st .sq { padding: 1px 4px; margin-inline: -4px; color: var(--ink); transition: background-color .1s ease-out, color .1s ease-out; }
+.st .sq:hover { background: var(--tone, var(--green)); color: #fff; }
+.st .sq:active { background: var(--ink); color: #fff; }
+
+/* the top: title on the left, the numbers on the right */
+.st-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 48px 80px; align-items: end; padding-top: 8px; }
+.st-head .back { margin-bottom: 32px; }
+.st-head h1 + p { margin-top: 20px; max-width: 32em; }
+.st-meta { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 40px 0 0; }
+.st-meta dd { margin: 0; color: var(--ink); }
+/* built with: the tools as their logos (her ask). pointing at one, tapping it or tabbing to it says what it does, in the site's dark pop-up label (as .say on home).
+   chess.js has no logo, so it is its name in mono */
+.st-meta .tech-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin: -3px 0 -3px -6px; }
+.tech { position: relative; display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; border: 0; background: none; font: inherit; color: var(--ink); cursor: default; transition: background-color .1s ease-out; }
+.tech img { display: block; width: 20px; height: 20px; }
+.tech .name { font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; }
+.tech:hover, .tech:focus-visible { background: var(--slot); }
+.tech:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
+.tech .tip { position: absolute; left: var(--nudge, 0px); bottom: calc(100% + 6px); z-index: 3; width: max-content; max-width: 240px; padding: 6px 10px; background: var(--ink); text-align: left; pointer-events: none;
+  font-family: var(--mono); font-size: 12px; line-height: 18px; letter-spacing: -0.015em; color: var(--on-ink); opacity: 0; translate: 0 4px; transition: opacity .15s ease-out, translate .15s ease-out; }
+.tech .tip b { display: block; font-weight: 400; color: #fff; }
+.tech:hover .tip, .tech:focus-visible .tip { opacity: 1; translate: 0 0; }
+.st-spec dl { margin: 12px 0 0; }
+.st-spec dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.st-spec dl > div:last-child { border-bottom: 1px solid var(--line); }
+.st-spec dt { font-family: var(--sans); font-size: 17px; line-height: 26px; letter-spacing: 0; color: var(--text); }
+.st-spec dd { font-variant-numeric: tabular-nums; margin: 0; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+
+/* grey panels hold the pictures. a screen inside one sits in a window */
+.panel { background: var(--fog); border-radius: var(--r); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px; min-width: 0; }
+.win { width: 100%; border-radius: 10px; box-shadow: var(--win); background: #fff; }
+.st-hero { margin-top: 64px; }
+.st-hero.panel { padding: 5% 14%; }   /* was 9.375% a side: the top screen a tad smaller */
+.vid-box { background: #f3f3f1; border-radius: var(--r); overflow: hidden; line-height: 0; }   /* the same grey as the film, so its edges never show */
+.vid-box video { width: 100%; }
+.vid-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.vid-row button { border: 0; background: none; padding: 2px 6px; margin-right: -6px; cursor: pointer; font: inherit; color: var(--ink); }
+.vid-row button:hover { background: var(--green); color: #fff; }
+
+/* overview: a label, then the words */
+.st-over { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 12px 0; padding-top: 72px; }
+.st-over > div { max-width: 44em; }
+/* Mochi: the overview beside a smaller demo film (her ask), one under the other below 1100px */
+.st-row.st-intro { padding-top: 64px; }   /* the same gap under the title as the full-width film had */
+.st-intro .st-hero { margin-top: 0; }
+@media (max-width: 1100px) { .st-row.st-intro { padding-top: 48px; } }
+.st-intro .st-text > .cap:first-child + p { margin-top: 12px; }
+.st-intro .st-text > * + .cap { margin-top: 24px; }
+
+/* the rows: words on the left, picture on the right */
+.st-row { display: grid; grid-template-columns: var(--cols); justify-content: space-between; gap: 40px 64px; align-items: start; padding-top: var(--row); }
+.st-row > .panel { align-self: stretch; }
+.st-text > * + .cap { margin-top: 56px; }   /* a second label in the same column (problem, then challenge) */
+.st-col { padding-top: var(--row); }
+.st-col > .st-text { max-width: 620px; }
+.st-col > .st-text + * { margin-top: 40px; }
+
+/* a few pictures stacked, or side by side */
+.stack { display: grid; gap: 12px; width: 100%; max-width: 580px; }
+.stack img { width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px rgb(18 18 18 / .05), 0 14px 32px -16px rgb(38 53 46 / .24); }
+.pair { display: flex; gap: 28px; justify-content: center; width: 100%; }
+.pair img { width: calc(50% - 14px); max-width: 320px; border-radius: 8px; box-shadow: var(--win); }
+
+/* the two sides of the chess app, and the bar that switches between them */
+.st-parts { padding-top: 72px; }
+.covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.cover { display: block; color: inherit; }
+.cover .shot { border-radius: var(--r); overflow: hidden; aspect-ratio: 628 / 392; background: var(--fog); box-shadow: inset 0 0 0 1px var(--line); }
+.cover .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.cover:hover .shot img { transform: scale(1.025); }
+.cover[aria-current] .shot { box-shadow: 0 0 0 2px var(--green); }
+.cover:not([aria-current]):hover .shot { box-shadow: 0 0 0 2px var(--hover); }
+.cover-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin-top: 20px; }
+.cover-top b { font-variant-numeric: tabular-nums; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+.cover-top .cap { margin-left: 8px; }
+.st .cover-top > p { margin-top: 0; }   /* the number beside a title: no gap above it, so a title with a number and one without line up */
+.cover > p { margin-top: 12px; max-width: 34em; }
+
+.st-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; margin-top: 64px; }
+.st-bar::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: rgb(255 255 255 / .92); border-bottom: 1px solid var(--line); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--slot); }
+.seg a, .seg button { display: block; padding: 4px 14px; border: 0; border-radius: 7px; background: none; font: inherit; font-size: var(--small); line-height: 24px; color: var(--text); white-space: nowrap; cursor: pointer; transition: background-color .1s ease-out, color .1s ease-out; }
+.seg a:hover, .seg button:hover { color: var(--ink); background: rgb(255 255 255 / .55); }
+.seg [aria-current], .seg [aria-pressed="true"] { background: #fff; color: var(--green); box-shadow: 0 1px 2px rgb(18 18 18 / .1); }
+/* with the script, one white thumb slides to the chosen side instead */
+.seg.slides { position: relative; isolation: isolate; }
+.seg.slides .thumb { position: absolute; z-index: -1; top: 3px; bottom: 3px; left: var(--x, 3px); width: var(--w, 0); border-radius: 7px; background: #fff; box-shadow: 0 1px 2px rgb(18 18 18 / .1); transition: left .38s cubic-bezier(.3, .9, .3, 1), width .38s cubic-bezier(.3, .9, .3, 1); }
+.seg.slides [aria-current], .seg.slides [aria-pressed="true"] { background: none; box-shadow: none; }
+.seg.slides a:hover, .seg.slides button:hover { background: none; }
+.st-step { transition: opacity .16s ease, transform .16s ease; }
+.st-step.swap { opacity: 0; transform: translateY(3px); }
+.st-bar + .st-row, .st-bar + .st-col { padding-top: 80px; }
+
+/* research: what I took from duolingo */
+.st h2 svg { display: inline-block; height: .9em; width: auto; margin: 0 .12em; vertical-align: -0.08em; }
+.st-list ul { margin-top: 12px; border-top: 1px solid var(--line); }
+.st-list li { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.st-list .thumb { display: flex; align-items: center; justify-content: center; aspect-ratio: 240 / 172; padding: 20px; border-radius: 16px; background: var(--fog); }
+
+/* two cards under a row of words */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 24px; }   /* rows get more room, so a heading sits with its own screen */
+.cards .panel { aspect-ratio: 628 / 420; padding: 40px 44px; min-height: 0; }
+.cards .panel img { width: auto; max-width: 100%; max-height: 100%; min-height: 0; }   /* pictures of different shapes, same size card */
+.cards h3 { margin-top: 28px; }
+
+/* the first version and the redesign, one at a time */
+.flip .pics { display: grid; width: 100%; max-width: 960px; }
+.flip .pics img { grid-area: 1 / 1; aspect-ratio: 960 / 466; object-fit: cover; object-position: top; transition: opacity .45s ease, transform .6s cubic-bezier(.2, .8, .2, 1); }
+.flip .pics img[hidden] { display: none; }
+.flip .pics img.off { opacity: 0; transform: scale(.985); pointer-events: none; }   /* the other version waits underneath, so the swap is a cross-fade */
+.flip.shots .pics img { aspect-ratio: 1400 / 875; object-fit: contain; }   /* whole app screens (teacher page): shown uncropped, in their window */
+/* the first version and the redesign side by side, same screen at the same size, so the difference shows without a click (her ask). one under the other on phones */
+.versions .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; width: 100%; max-width: 1040px; }
+.versions .vs > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+@media (max-width: 760px) { .versions .vs { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+/* results */
+.bars { margin-top: 28px; display: grid; gap: 18px; max-width: 440px; }
+.bar { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+/* the app's own progress bar (its gems bar): a pale blue track, a fill with a darker lip along its bottom and a white shine near the top.
+   both grow from nothing when their row arrives, in step with the number beside them (same length, same curve as the count-up in study.js).
+   the redesign bar (.goal) grows in the first version's grey and turns gold once its number reaches 100 (her ask), with a small pop, like a goal in the app.
+   without motion (reduce motion, or no script) it is simply gold */
+.bar i { position: relative; flex: 1; display: block; height: 18px; border-radius: 9px; background: #eaeff8; overflow: hidden; }
+.bar i b { position: absolute; inset: 0 auto 0 0; min-width: 18px; width: calc(100% * var(--v) * var(--p, 1)); border-radius: 9px; --c: #d5ddee; --lip: #c2cbe0;
+  background-color: var(--c); box-shadow: inset 0 -4px 0 var(--lip);
+  transition: width var(--t) cubic-bezier(.33, 1, .68, 1), background-color .3s ease-out, box-shadow .3s ease-out; }
+.bar i b::after { content: ""; position: absolute; left: 8px; right: 8px; top: 3px; height: 5px; border-radius: 3px; background: rgb(255 255 255 / .55); }   /* the shine: a pill, as in the app */
+.bar i.goal b { --c: #ffc93d; --lip: #f0a500; }
+html.mo .bars > div:not(.done) .bar i.goal b { --c: #d5ddee; --lip: #c2cbe0; }
+html.mo .bars > div.done .bar i.goal { animation: goal .4s cubic-bezier(.2, .8, .2, 1); }
+@keyframes goal { 40% { transform: scale(1.015, 1.22); } }
+html.mo .bars > div:not(.in) .bar i { --p: 0; }   /* empty until the row arrives */
+.bar span { flex: none; width: 36px; text-align: right; font-size: 17px; line-height: 24px; color: var(--ink); font-variant-numeric: tabular-nums; }   /* fixed width: both tracks end at the same place */
+.big-num { font-size: clamp(28px, 3vw, 36px); line-height: 1.15; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); margin-top: 12px; }
+.st .count { font-variant-numeric: tabular-nums; }   /* a number that counts up (study.js) keeps its width, so the words after it hold still */
+.st-quote { margin: 0; padding-top: 72px; max-width: 46em; }
+.st-quote p:first-child { font-size: 24px; line-height: 34px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+
+/* how the teacher side is built */
+/* tech stack: the homework creator's tactic picker, in the app's look (her pick; it replaced a flow box). nine of its 23 tactics, then "+14 more", and its 4 levels.
+   while it is on screen a tactic and a level light up in turn, like picking homework (study.js 7). with reduce motion one stays picked */
+.pick { width: 100%; padding: 24px; border-radius: 24px; background: #fff; box-shadow: inset 0 0 0 2px #e1e8f5; }
+.pick .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick .chip { padding: 3px 12px; border-radius: 999px; background: #f3f7ff; box-shadow: inset 0 0 0 1px #e1e8f5; font-family: var(--mono); font-size: 14px; line-height: 24px; letter-spacing: -0.015em; color: var(--ink);
+  transition: background-color .25s ease-out, color .25s ease-out, box-shadow .25s ease-out; }
+.pick .chip.on { background: #3450e4; color: #fff; box-shadow: inset 0 -3px 0 #2638b8; }   /* the app's royal blue, with its lip */
+.pick .chip.rest { padding-inline: 6px; background: none; box-shadow: none; color: var(--mute); }
+.pick .lv { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid #e1e8f5; }
+.pick .lvls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; flex: 1; padding: 2px; border-radius: 12px; background: #eaeff8; }
+.pick .lvl { padding: 6px 4px; border-radius: 10px; text-align: center; font-family: var(--mono); font-size: 14px; line-height: 20px; letter-spacing: -0.015em; color: var(--text);
+  transition: background-color .25s ease-out, color .25s ease-out, box-shadow .25s ease-out; }
+.pick .lvl small { display: block; font-size: 12px; line-height: 16px; color: var(--mute); }
+.pick .lvl.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgb(21 22 30 / .12); }
+@media (max-width: 760px) {   /* a phone has no room for four levels across: they go two by two, under their label */
+  .pick { padding: 20px; }
+  .pick .lv { flex-direction: column; align-items: stretch; gap: 8px; }
+  .pick .lvls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* the way to the other side, and the end */
+/* the way to the other side, in the app's own look (her pick, option C): its pale blue page and 2px border, a royal blue squishy button,
+   and the other side's screen peeking out of the corner so you can see where the button goes. it lifts a little when you point at the card */
+.st-other { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px; min-height: 220px;
+  margin-top: var(--row); padding: 40px 36px; border-radius: 28px; background: #f3f7ff; box-shadow: inset 0 0 0 2px #e1e8f5; }
+.st-other > div, .st-other > .btn { position: relative; z-index: 1; }
+.st-other .peek { position: absolute; right: 40px; top: 72px; width: min(46%, 520px); margin: 0; border-radius: 14px; overflow: hidden; rotate: -2deg;
+  box-shadow: 0 0 0 1px rgb(18 18 18 / .06), 0 18px 40px -16px rgb(38 56 184 / .35); transition: translate .3s cubic-bezier(.2, .8, .2, 1); }
+.st-other .peek img { display: block; width: 100%; height: auto; }
+.st-other:hover .peek { translate: 0 -8px; }
+@media (max-width: 1000px) {   /* not enough room beside the words: the screen goes under the button and runs off the bottom of the card */
+  .st-other { min-height: 0; padding-bottom: 0; }
+  .st-other .peek { position: relative; right: auto; top: auto; width: 100%; max-width: 520px; max-height: 200px; margin: 4px 0 -12px; rotate: 0deg; }   /* a peek, not the whole screen */
+}
+/* the app's squishy 3D button: a solid darker lip under it, which it sinks into when pressed */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 16px; background: #3450e4; color: #fff; font-size: 17px; line-height: 24px; white-space: nowrap;
+  box-shadow: 0 5px 0 #2638b8; transition: transform 80ms ease-out, box-shadow 80ms ease-out, background-color .1s ease-out; }
+.btn:hover { background: #3d58ea; } .btn:active { transform: translateY(5px); box-shadow: 0 0 0 #2638b8; }
+.st-end { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); }
+.st-end .next { display: flex; align-items: baseline; gap: 16px; }
+.st-end p { color: var(--ink); }
+
+/* clips of the app. a clip in a window takes the window's corners and shadow; .bare: the clip is the whole panel */
+.panel, .st-hero, .thumb { position: relative; }
+.st video { display: block; width: 100%; height: auto; transition: opacity .35s ease; }
+video.win { background: #f3f7ff; }
+/* an app window that plays stands on the white page by itself: no grey card behind it, just the window and its shadow */
+.panel:has(> video.win) { background: none; padding: 0; }
+.st-hero.panel:has(> video.win) { padding: 0 6%; }   /* a clip at the top floats a tad narrower than the page, like the screens below it (her ask) */
+.cards .panel:has(> video.win, > img.win) { aspect-ratio: auto; }   /* app screens, still or moving, keep their own shape */
+.cards .panel > img.win { width: 100%; }   /* full width before it loads, so a lazy screen holds its space */
+/* .plain (the chess pages and filo): no grey card anywhere; every picture stands on the white page with its own shadow (her ask) */
+.st.plain .panel { background: none; padding: 0; }
+.st.plain .st-hero.panel { padding: 0 14%; }   /* the top screen keeps the size it had inside its card */
+.panel.bare { padding: 0; overflow: hidden; background: #f3f3f1; }
+.st-list .thumb.clip { padding: 0; overflow: hidden; background: #f3f7ff; }
+.st-list .thumb.clip video { height: 100%; object-fit: cover; }
+.st video.dip { opacity: 0; }
+.vbtn { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%;
+  background: rgb(255 255 255 / .88); color: var(--ink); box-shadow: 0 0 0 1px rgb(18 18 18 / .06), 0 2px 6px -2px rgb(18 18 18 / .2); cursor: pointer; opacity: .7; transition: opacity .2s ease, transform .2s ease; }
+.vbtn svg { width: 14px; height: 14px; fill: currentColor; }
+.vbtn:hover, .vbtn:focus-visible { opacity: 1; } .vbtn:active { transform: scale(.94); }
+.thumb .vbtn { right: 8px; bottom: 8px; width: 26px; height: 26px; } .thumb .vbtn svg { width: 12px; height: 12px; }
+
+/* things ease up into place the first time they come into view (study.js; a line in each page's head turns it on).
+   the same list as PARTS in study.js */
+html.mo :is(.st-head > div, .st-spec .cap, .st-spec dl > div, .st-hero, .st-over > *, .st-parts > .cap, .cover, .st-bar, .st-text > *, .st-row > .panel, .st-row > .st-list, .st-col > .cards > *, .st-col > .panel, .st-list li, .pick .chip, .pick .lv, .stack > img, .pair > img, .bars > div, .st-quote, .st-other, .st-end) {
+  transition: opacity .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms), transform .9s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms); }
+html.mo :is(.st-head > div, .st-spec .cap, .st-spec dl > div, .st-hero, .st-over > *, .st-parts > .cap, .cover, .st-bar, .st-text > *, .st-row > .panel, .st-row > .st-list, .st-col > .cards > *, .st-col > .panel, .st-list li, .pick .chip, .pick .lv, .stack > img, .pair > img, .bars > div, .st-quote, .st-other, .st-end):not(.in) {
+  opacity: 0; transform: translateY(18px); }
+html.mo .st-hero:not(.in) { transform: translateY(24px) scale(.985); }
+html.mo :is(.pick .chip, .pick .lv, .stack > img, .pair > img):not(.in) { transform: translateY(10px); }
+html.mo .pick :is(.chip, .lvl) { transition: opacity .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms), transform .9s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms), background-color .25s ease-out, color .25s ease-out, box-shadow .25s ease-out; }   /* eases in like the rest, and still fades from one pick to the next */
+
+/* notes for pavni (unfinished lines): hidden unless ?notes is on the address */
+.st .n { display: none; }
+.notes .st .n { display: block; }
+.notes .st .n.st-row, .notes .st .n.st-col { display: grid; }
+
+@media (max-width: 1100px) {
+  .st { --row: 88px; --cols: minmax(0, 1fr); }
+  .st-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .st-spec { max-width: 560px; }
+  .st-over { grid-template-columns: minmax(0, 1fr); }
+  .st-row > .panel { align-self: auto; }
+  .st-text { max-width: 620px; }
+  .st-hero { margin-top: 48px; }
+}
+@media (max-width: 760px) {
+  .st { --row: 72px; --r: 18px; padding-bottom: 64px; }
+  .st h1 { font-size: 40px; }
+  .st h2, .st h3, .st .h { font-size: 22px; line-height: 28px; }
+  .st-head .back { margin-bottom: 24px; }
+  .st-meta { flex-direction: column; gap: 12px; margin-top: 28px; }
+  .st-hero.panel { padding: 6%; }
+  .st.plain .st-hero.panel { padding: 0; }
+  .panel { padding: 24px 20px; }
+  .covers, .cards { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .cards .panel { aspect-ratio: auto; padding: 24px 20px; }
+  .st-list li { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .st-list .thumb { max-width: 320px; }
+  .pair { gap: 12px; } .pair img { width: calc(50% - 6px); }
+  .st-bar { margin-top: 48px; }
+  .st-bar .cap { display: none; }   /* a phone only has room for the switch */
+  .st-bar + .st-row, .st-bar + .st-col { padding-top: 56px; }
+  .st-other { padding: 28px 24px 0; }
+  .st-quote p:first-child { font-size: 22px; line-height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .st .sq, .seg a, .seg button, .btn, .seg.slides .thumb, .flip .pics img, .cover .shot img, .bar i b, .bar i.goal, .st-step, .st video, .st-other .peek, .tech, .tech .tip, .pick .chip, .pick .lvl { transition: none; } .cover:hover .shot img { transform: none; } .st-other:hover .peek { translate: none; } .btn:active { transform: none; } }
+
+/* moving between the case pages (most of all the two chess sides): the old page fades into the new one instead of flashing white.
+   the switch is the same on both chess pages, so it seems to stay while the story under it changes (study.js keeps your place) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+}
