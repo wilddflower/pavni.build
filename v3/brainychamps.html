@@ -6,7 +6,13 @@
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#ffffff" />
     <title>chess business · pavni labade</title>
-    <link rel="stylesheet" href="site.css?v=158" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="site.css?v=179" />
+    <link rel="stylesheet" href="study.css?v=30" />
+    <script>/* motion on, unless reduce motion is set; study.js turns things visible as they arrive. if it never loads, everything shows after 3s */
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]still/.test(location.search) && "IntersectionObserver" in window) { document.documentElement.classList.add("mo"); setTimeout(() => { if (!window.__st) document.documentElement.classList.remove("mo"); }, 3000); }</script>
   </head>
   <body>
     <a class="skip" href="#content">skip to content</a>
@@ -26,26 +32,185 @@
     </header>
 
     <span id="content"></span>
-    <main class="cs">
-<div class="cs-side"><p class="back"><a href="index.html#work">← works</a> · case study</p><h1>chess business</h1><p class="sum">A chess homework tool that grew into a learning platform, and grew my coaching business to 25 paying users and $10K in revenue in under 5 months.</p><nav class="cs-toc" aria-label="On this page"><a href="#problem">the problem</a><a href="#decisions">design decisions</a><a href="#built">built it myself</a><a href="#outcome">outcome</a></nav><dl class="cs-meta"><div><dt>role</dt><dd>Founder, Designer &amp; Developer</dd></div><div class="n"><dt>team</dt><dd><mark>[ADD: solo, or who else helped]</mark></dd></div><div class="n"><dt>tools</dt><dd><mark>[ADD: design tools you used, e.g. Figma]</mark></dd></div><div><dt>built with</dt><dd>React, TypeScript, Vite, Tailwind CSS, Supabase (Postgres, Auth, Realtime), chess.js, Vercel</dd></div><div class="n"><dt>see it live</dt><dd><mark>[ADD: live link or demo login for BrainyChamps]</mark></dd></div></dl><p class="n"><mark>[ADD: timeline, e.g. Dec 2025 – Apr 2026. It shows in the sidebar once it is more than a year]</mark></p><p class="n"><mark>[ADD: the demo video. Put the file in assets/works and add "video": "file.mp4" to this case study in cases.json. It replaces the picture at the top and the one on the home page]</mark></p></div>
-<article class="cs-body">
-<div class="lead"><p class="tag">student home</p><div class="pic"><img src="../assets/works/brainychamps-home.webp" alt="A student&#x27;s home screen with their rating, streak, gems and daily quests" width="1440" height="810"></div></div><ul class="nums"><li><b>25</b><span>paying users</span></li><li><b>$10K</b><span>revenue in under 5 months</span></li></ul>
-<section id="problem"><h2 class="big">Every homework worksheet took me 2–3 hours to make.</h2><ul class="plain big"><li>I coach chess, and making homework after every lesson was the most tedious part of my job.</li><li>Over winter break I built a homework generator. It slowly grew into a platform where students do homework, practise against bots, compete with each other and track their progress.</li><li>I redesigned the app around what my 6-year-old self and my students would actually enjoy using.</li></ul></section>
-<section id="decisions"><h2 class="lab">design decisions</h2><p class="n"><mark>[ADD: the redesign story. What you didn't like about the first design, what you changed, and how it helped. To show a before/after pair, add "after": "new-file.webp" next to a picture in cases.json]</mark></p><p class="n"><mark>[ADD: short screen recordings of the redesigned app for three of these: solving a puzzle, spending gems on a board, joining a game with a code. They replace the still pictures, which show the old design]</mark></p><div class="dec"><div class="txt"><h3>Puzzles matched to each student's level</h3><p>A database of 1.5M Lichess puzzles, filtered by tactic theme and rated by level, so I pick a type and difficulty and get a worksheet in seconds.</p><ul class="n notes"><li>instead of: Carrying on by hand: choosing puzzles from chess books and laying them out in Canva, 2–3 hours per worksheet.</li><li>because: <mark>[ADD: why a generated set beat hand-picked puzzles for your students, not only for your time]</mark></li><li>to move: <mark>[ADD: e.g. homework completion, or students per coach]</mark></li></ul></div><figure><p class="tag">review mode</p><div class="pic"><img src="../assets/works/brainychamps-review.webp" alt="Review mode showing a solved puzzle and its solution moves" width="1440" height="810" loading="lazy"></div></figure></div><div class="dec"><div class="txt"><h3>Rewards kids can spend</h3><p>Streaks, daily quests, and gems that students spend in a rewards store on boards, pieces and frames.</p><ul class="n notes"><li>instead of: <mark>[ADD: what you considered, e.g. points only, badges, no rewards]</mark></li><li>because: I studied emotional design and picked apart platforms like Duolingo. <mark>[ADD: the specific thing you took from them]</mark></li><li>to move: <mark>[ADD: e.g. retention, puzzles solved per day]</mark></li></ul></div><figure><p class="tag">rewards vault</p><div class="pic"><img src="../assets/works/brainychamps-rewards.webp" alt="Rewards vault where students spend gems on boards, pieces and frames" width="1440" height="810" loading="lazy"></div></figure></div><div class="dec"><div class="txt"><h3>A class leaderboard with a podium</h3><p>Students compete with their classmates and track progress on a leaderboard, with a podium for the top three.</p><ul class="n notes"><li>instead of: <mark>[ADD: what you considered, e.g. private progress only, a global leaderboard]</mark></li><li>because: <mark>[ADD: why class-level competition fit your students]</mark></li><li>to move: <mark>[ADD: e.g. retention, weekly active students]</mark></li></ul></div><figure><p class="tag">class leaderboard</p><div class="pic"><img src="../assets/works/brainychamps-leaderboard.webp" alt="Class leaderboard with a podium for the top three" width="1440" height="810" loading="lazy"></div></figure></div><div class="dec"><div class="txt"><h3>Live games joined with a short code</h3><p>Classmates play each other in real time by typing a 6-character code.</p><ul class="n notes"><li>instead of: <mark>[ADD: what you considered, e.g. friend lists, invites by link]</mark></li><li>because: <mark>[ADD: why a code suited kids]</mark></li><li>to move: <mark>[ADD: e.g. activation, games played per student]</mark></li></ul></div><figure><p class="tag">play menu</p><div class="pic"><img src="../assets/works/brainychamps-play.webp" alt="Play menu: play vs bot, play vs friend, or puzzle practice" width="1440" height="810" loading="lazy"></div></figure></div></section>
-<section id="built"><h2>What I built in code.</h2><ul class="plain"><li>Real-time games between classmates, synced instantly with Supabase Realtime.</li><li>A custom minimax engine on top of chess.js, so students can practise against bots.</li><li>Homework assigned by tactic and level, with each student's progress showing on my teacher dashboard.</li><li>Sign-in and row-level security in Supabase.</li><li class="n"><mark>[ADD: interaction details you built and are proud of, e.g. piece movement, states, responsive behaviour, performance]</mark></li><li class="n"><mark>[ADD: link to the code or a prototype, if you can share one]</mark></li></ul><figure><p class="tag">a game against the easy bot</p><div class="pic"><img src="../assets/works/brainychamps-bot.webp" alt="A game against the easy bot on a custom orange board" width="1440" height="810" loading="lazy"></div></figure></section>
-<section id="outcome"><h2 class="lab">outcome</h2><ul class="nums"><li><b>25</b><span>paying users</span></li><li><b>$10K</b><span>revenue in under 5 months</span></li></ul><p>Shipped and in use by my students. They started solving hundreds of puzzles daily, looked forward to unlocking new rewards, and kept telling me how excited they were to play chess on the app.</p><p class="n"><mark>[ADD: a quote from a student or parent]</mark></p><p class="n"><mark>[ADD: a retention or activity number, e.g. students active each week]</mark></p></section>
-<p class="cs-hi">want the longer story? <a href="mailto:pavnilabade07@gmail.com">say hi</a></p>
-<p class="cs-next"><span>next</span><a href="filo.html" style="--tone: #c4411f">Filo →</a></p>
-</article>
-</main>
-<script>
-/* ?notes on the address shows the notes for pavni. the list in the sidebar marks the section you are reading */
-if (new URLSearchParams(location.search).has("notes")) document.documentElement.classList.add("notes");
-(() => { const links = [...document.querySelectorAll(".cs-toc a[href^='#']")];
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }), { rootMargin: "-20% 0px -65% 0px" });
-  document.querySelectorAll(".cs-body section").forEach(s => io.observe(s)); })();
-</script>
-                <script src="fun.js?v=158"></script>
-    <script src="edit.js?v=158"></script>
+    <main class="st wrap plain">
+      <div class="st-head">
+        <div>
+          <p class="cap back"><a class="sq" href="index.html#work">← work</a></p>
+          <h1>chess business</h1>
+          <p>A chess homework app I built for my students, which grew into a learning platform for my coaching business.</p>
+          <dl class="st-meta">
+            <div><dt>role</dt><dd>Founder, designer, engineer &amp; coach</dd></div>
+            <div><dt>timeline</dt><dd>Jan – Sept 2026</dd></div>
+            <div><dt>built with</dt><dd class="tech-row">
+              <button class="tech" type="button"><img src="../assets/works/case/logo-react.svg" width="20" height="20" alt="" /><span class="tip" role="tooltip"><b>React</b> every screen in the app</span></button>
+              <button class="tech" type="button"><img src="../assets/works/case/logo-supabase.svg" width="20" height="20" alt="" /><span class="tip" role="tooltip"><b>Supabase</b> accounts, homework, puzzles and live games</span></button>
+              <button class="tech" type="button"><img src="../assets/works/case/logo-lichess.svg" width="20" height="20" alt="" /><span class="tip" role="tooltip"><b>Lichess</b> 1.5M puzzles, tagged by tactic and rating</span></button>
+              <button class="tech" type="button"><span class="name" aria-hidden="true">chess.js</span><span class="tip" role="tooltip"><b>chess.js</b> checks every move, in homework and live games</span></button>
+              <button class="tech" type="button"><img src="../assets/works/case/logo-python.svg" width="20" height="20" alt="" /><span class="tip" role="tooltip"><b>Python</b> loads the Lichess puzzles into Supabase</span></button>
+            </dd></div>
+          </dl>
+        </div>
+        <aside class="st-spec" aria-label="In 7 months">
+          <p class="cap">In 7 months</p>
+          <dl>
+            <div><dt>Paying users</dt><dd>25+</dd></div>
+            <div><dt>Puzzles solved by students</dt><dd>11K+</dd></div>
+            <div><dt>Live games played</dt><dd>500+</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="st-row st-intro">
+        <div class="st-text">
+          <p class="cap">overview</p>
+          <p>In early 2026, I started coaching chess. Over a break, I built a homework generator to make setting my students' homework easier, and it slowly grew into an edtech platform that everything I did as a coach relied on.</p>
+        </div>
+        <figure class="st-hero">
+          <video class="win" data-src="../assets/works/case/chess-home.mp4" poster="../assets/works/case/chess-home-poster.webp" width="1600" height="1000" preload="none" muted playsinline aria-label="Maya's home page: she opens today's homework and solves the first puzzle"></video>
+        </figure>
+      </div>
+
+      <div class="st-parts">
+        <p class="cap">this app has two parts:</p>
+        <div class="covers">
+          <a class="cover" href="#problem" aria-current="page">
+            <div class="shot"><img src="../assets/works/case/chess-rewards.webp" width="896" height="560" loading="lazy" alt="" /></div>
+            <div class="cover-top"><h2>Student</h2></div>
+            <p>Solve homework, earn rewards &amp; play with classmates.</p>
+          </a>
+          <a class="cover" href="brainychamps-teacher.html">
+            <div class="shot"><img src="../assets/works/case/chess-teacher-overview.webp" width="1400" height="875" loading="lazy" alt="" /></div>
+            <div class="cover-top"><h2>Teacher</h2></div>
+            <p>Set homework by tactic and level, then track class and student progress.</p>
+          </a>
+        </div>
+      </div>
+
+      <nav class="st-bar" aria-label="Sides of the app">
+        <div class="seg"><a href="brainychamps.html" aria-current="page">Student</a><a href="brainychamps-teacher.html">Teacher</a></div>
+        <p class="cap st-step" aria-hidden="true">Problem · 1 of 7</p>
+      </nav>
+
+      <section class="st-row" id="problem">
+        <div class="st-text">
+          <p class="cap" data-step="Problem">01 problem</p>
+          <h2>My students weren't practising chess outside class.</h2>
+          <p>Their homework was a PDF they had to print and write their answers on by hand. Most parents never printed it, and the kids who did get a copy found it tedious to hold on to until the next class.</p>
+          <p class="cap" id="challenge" data-step="Challenge">02 challenge</p>
+          <h2>Make chess something they look forward to, not a chore.</h2>
+        </div>
+        <figure class="panel">
+          <div class="pair">
+            <img src="../assets/works/case/chess-worksheet-forks.webp" width="760" height="891" loading="lazy" alt="My old printed worksheet on forks: four chess boards to solve by hand" />
+            <img src="../assets/works/case/chess-worksheet-pins.webp" width="760" height="891" loading="lazy" alt="My old printed worksheet on pins: four chess boards to solve by hand" />
+          </div>
+        </figure>
+      </section>
+
+      <section class="st-row" id="solution">
+        <div class="st-text" data-step="Solution">
+          <p class="cap">03 solution</p>
+          <h2>One platform for homework, games and everything chess.</h2>
+          <p>I built a space just for my students, where I can set homework they can solve, play games against each other and do other chess activities.</p>
+        </div>
+        <figure class="panel"><video class="win" data-src="../assets/works/case/chess-solve.mp4" poster="../assets/works/case/chess-solve-poster.webp" width="1280" height="800" preload="none" muted playsinline aria-label="Maya solves the second puzzle, king then queen, and gets Correct"></video></figure>
+      </section>
+
+      <section class="st-row" id="research">
+        <div class="st-text" data-step="Research">
+          <p class="cap">04 research</p>
+          <h2>I studied what makes <svg role="img" aria-label="Duolingo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 234.298" width="1000" height="234.298"><path d="m 868.737,117.149 c 0,-37.05 28.229,-63.162 65.632,-63.162 37.403,0 65.632,26.112 65.632,63.162 0,37.05 -28.229,63.162 -65.632,63.162 -37.403,0 -65.632,-26.464 -65.632,-63.162 z m 94.213,0 c 0,-17.29 -10.939,-29.993 -28.229,-29.993 -17.29,0 -28.229,12.703 -28.229,29.993 0,17.29 10.939,29.993 28.229,29.993 17.29,0 28.229,-12.35 28.229,-29.993 z M 844.037,87.862 c 2.47,4.94 3.529,10.233 3.529,15.879 0,13.409 -7.057,25.759 -18.349,35.286 15.526,7.41 24.7,25.406 24.7,42.343 0,31.757 -25.759,52.929 -64.926,52.929 -39.167,0 -64.926,-20.819 -64.926,-52.929 -0.353,-17.643 9.174,-33.874 24.7,-42.343 -11.644,-9.527 -18.349,-21.877 -18.349,-35.286 0,-27.876 21.877,-48.342 56.457,-48.342 20.466,0 26.464,3.529 38.109,3.529 7.763,0.353 15.879,-1.764 22.583,-5.999 2.47,-1.411 4.94,-2.47 7.763,-2.47 4.587,0 7.057,4.587 7.057,10.233 1.059,12.35 -6.704,23.289 -18.349,27.17 z m -26.464,92.449 c 0,-14.114 -10.939,-23.994 -28.229,-23.994 -17.29,0 -28.229,9.527 -28.229,23.994 0,13.409 11.997,23.994 28.229,23.994 16.231,0 28.229,-10.586 28.229,-23.994 z M 766.408,105.857 c 0.353,12.35 10.939,22.23 23.642,21.877 11.997,-0.353 21.171,-9.88 21.877,-21.877 0,-12.703 -9.174,-21.524 -22.583,-21.524 -13.409,0 -22.936,8.469 -22.936,21.524 z m -59.28,13.761 v 44.107 c 0,8.469 -3.176,11.997 -12.35,11.997 h -12.35 c -9.174,0 -12.35,-3.529 -12.35,-11.997 v -43.049 c 0,-10.939 -1.764,-18.701 -5.646,-23.641 -4.587,-5.646 -11.644,-8.469 -18.701,-8.116 -7.41,-0.353 -14.467,2.823 -19.407,8.116 -4.234,4.94 -7.057,12.703 -7.057,23.289 v 43.049 c 0,8.821 -3.881,11.997 -12.35,11.997 h -12.35 c -8.469,0 -12.35,-3.176 -12.35,-11.997 V 64.573 c 0,-5.646 2.823,-8.116 7.057,-8.116 6.351,0 15.173,5.293 21.877,15.526 C 621.383,60.692 635.85,54.34 651.023,54.34 c 17.996,0 32.463,6.351 41.99,16.937 9.527,10.586 14.114,25.053 14.114,48.342 z M 514.467,20.113 C 514.467,8.821 523.994,0 534.933,0 h 0.706 c 10.939,0.706 19.407,10.233 18.701,21.171 -0.706,10.939 -10.233,19.407 -21.171,18.701 -10.586,-0.353 -18.701,-9.174 -18.701,-19.76 z m 2.47,143.613 V 70.924 c 0,-8.469 3.176,-12.35 12.35,-12.35 h 12.35 c 9.174,0 12.35,3.529 12.35,12.35 v 92.802 c 0,8.469 -3.176,11.997 -12.35,11.997 h -12.35 c -9.174,0 -12.35,-3.529 -12.35,-11.997 z m -65.279,0 V 47.283 c 0,-29.287 16.231,-45.872 29.993,-45.872 4.234,0 7.057,2.823 7.057,8.116 v 154.199 c 0,8.821 -3.529,11.997 -12.35,11.997 h -12.35 c -8.469,0 -12.35,-3.176 -12.35,-11.997 z M 299.224,117.149 c 0,-37.05 28.229,-63.162 65.632,-63.162 37.403,0 65.632,26.112 65.632,63.162 0,37.05 -28.229,63.162 -65.632,63.162 -37.403,0 -65.632,-26.464 -65.632,-63.162 z m 93.86,0 c 0,-17.29 -10.939,-29.993 -28.229,-29.993 -17.29,0 -28.229,12.703 -28.229,29.993 0,17.29 10.939,29.993 28.229,29.993 17.29,0 28.229,-12.35 28.229,-29.993 z M 280.169,70.924 v 98.8 c 0,5.646 -2.823,8.116 -7.057,8.116 -6.351,0 -15.173,-5.293 -21.524,-15.173 -9.88,11.291 -23.994,17.643 -39.167,17.29 -14.114,0.353 -27.523,-4.587 -38.109,-14.114 -10.939,-10.586 -16.937,-26.817 -16.937,-50.106 V 70.924 c 0,-8.469 3.176,-12.35 12.35,-12.35 h 12.35 c 9.174,0 12.35,3.529 12.35,12.35 v 41.637 c 0,14.114 2.47,21.524 7.057,26.464 4.234,4.234 10.586,6.704 16.584,6.351 6.704,0 13.056,-2.47 17.643,-7.41 4.587,-4.94 7.057,-12.703 7.057,-24.7 V 70.924 c 0,-8.821 3.881,-12.35 12.35,-12.35 h 12.35 c 8.821,0 12.703,3.529 12.703,12.35 z M 131.969,9.527 v 160.198 c 0,5.646 -2.823,8.116 -7.057,8.116 -6.351,0 -15.173,-5.293 -21.524,-14.82 -7.763,9.174 -23.641,17.29 -41.99,17.29 C 24.7,180.311 0,153.493 0,117.149 0,80.805 25.406,53.987 61.397,53.987 c 11.997,0 23.641,3.529 33.874,10.233 V 47.283 c 0,-29.287 16.584,-45.872 29.993,-45.872 4.234,0 6.704,2.823 6.704,8.116 z M 95.272,117.149 c 0,-17.996 -12.703,-29.993 -28.582,-29.993 -15.879,0 -28.934,11.997 -28.934,29.993 0,17.996 12.703,29.993 28.934,29.993 16.231,0 28.582,-11.644 28.582,-29.993 z" fill="#59CC03"></path></svg> work.</h2>
+          <p>I compared how using Duolingo made me feel with how my own app felt, and worked towards closing that difference. It taught me a lot about emotional design: how to make components that evoke feeling within users, while one consistent style keeps it clean.</p>
+        </div>
+        <div class="st-list">
+          <p class="cap">Duolingo-inspired edits</p>
+          <ul>
+            <li>
+              <div class="thumb clip"><video data-src="../assets/works/case/chess-feedback.mp4" poster="../assets/works/case/chess-feedback-poster.webp" width="720" height="516" preload="none" muted playsinline aria-label="A puzzle's card turns to Correct! First try, and a gem is added"></video></div>
+              <div><h3>Feedback after every answer</h3><p>Instead of waiting until the whole worksheet was done, students now hear back the second they answer: a little dopamine hit when they're right, and encouragement when they're not, so homework never feels daunting.</p></div>
+            </li>
+            <li>
+              <div class="thumb clip"><img src="../assets/works/case/chess-hearts-2x.webp" width="460" height="130" loading="lazy" alt="Three hearts and two gems" style="width: 78%" /></div>
+              <div><h3>Gems for every right answer</h3><p>The more puzzles you get right, the more gems you earn to customize your app.</p></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="st-col" id="students">
+        <div class="st-text" data-step="What students told me">
+          <p class="cap">05 what students told me</p>
+          <h2>After 2–3 weeks, the excitement wore off.</h2>
+          <p>So I asked them why. One student suggested a reward book: earn rewards, customize the app and climb the leaderboard. It brought out their competitive side, and suddenly everyone wanted to join in and show the class how their app looked and where they were on the leaderboard.</p>
+        </div>
+        <div class="cards">
+          <div>
+            <figure class="panel"><video class="win" data-src="../assets/works/case/chess-rewards.mp4" poster="../assets/works/case/chess-rewards-poster.webp" width="1280" height="800" preload="none" muted playsinline aria-label="Maya opens her reward book, picks the Ocean Blue board and buys it with her gems"></video></figure>
+            <h3>The reward book</h3>
+            <p>Gems from homework and games they win buy accessories, so they can make the app their own.</p>
+          </div>
+          <div>
+            <figure class="panel"><video class="win" data-src="../assets/works/case/chess-leaderboard.mp4" poster="../assets/works/case/chess-leaderboard-poster.webp" width="1280" height="800" preload="none" muted playsinline aria-label="From home to Ranks, then down to the leaderboard: a podium for the top three"></video></figure>
+            <h3>Climbing the leaderboard</h3>
+            <p>Seeing where they rank among their classmates keeps them playing even after class ends.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="st-col" id="decisions">
+        <div class="st-text" data-step="Design decisions">
+          <p class="cap">06 design decisions</p>
+          <h2>Giving it a personality.</h2>
+          <p>The first version did its job, but with flat screens and small grey text it felt generic. I rebuilt it with bigger text, playful motion and one consistent style, to give it the game-like feel that draws kids in.</p>
+        </div>
+        <figure class="panel versions">
+          <div class="vs">
+            <div><p class="cap">First version</p><img class="win" src="../assets/works/case/chess-first-version.webp" width="1600" height="1000" loading="lazy" alt="The first version: a flat page with a rating chart and small grey text" /></div>
+            <div><p class="cap">Redesign</p><img class="win" src="../assets/works/case/chess-home-poster.webp" width="1600" height="1000" loading="lazy" alt="The redesign: Hi Maya, today's adventure, big friendly cards and a streak" /></div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="st-row" id="results">
+        <div class="st-text" data-step="Results">
+          <p class="cap">07 results</p>
+          <h2>3× more practice</h2>
+          <p>My students started solving more puzzles every week.</p>
+          <div class="bars">
+            <div><p class="cap">First version</p><div class="bar"><i style="--v: .333; --t: .9s"><b></b></i><span>20</span></div></div>
+            <div><p class="cap">After the redesign</p><div class="bar"><i class="goal" style="--v: 1; --t: 1.3s"><b></b></i><span>60</span></div></div>
+          </div>
+        </div>
+        <figure class="panel"><video class="win" data-src="../assets/works/case/chess-results.mp4" poster="../assets/works/case/chess-results-poster.webp" width="1280" height="800" preload="none" muted playsinline aria-label="Perfect! Both puzzles on the first try; she collects her gems and goes home to confetti"></video></figure>
+      </section>
+
+      <blockquote class="st-quote">
+        <p>“The boys are obsessed with the new chess app and always ask to play on it!”</p>
+        <p>Parent of two of my students, in kindergarten and 2nd grade</p>
+      </blockquote>
+
+      <section class="st-row" id="reflections">
+        <div class="st-text">
+          <p class="cap">reflections</p>
+          <h2>Design for what your users need, not what looks good to you.</h2>
+          <p>This was my first technical project, and it taught me that a design has to help the people using it, not just look “aesthetic”. Keeping my students in mind, and constantly asking for their criticism and ideas, is what kept making it better.</p>
+        </div>
+        <figure class="panel"><video class="win" data-src="../assets/works/case/chess-friend.mp4" poster="../assets/works/case/chess-friend-poster.webp" width="1280" height="800" preload="none" muted playsinline aria-label="Maya challenges Leo, he accepts, and she plays the first move of a live game"></video></figure>
+      </section>
+
+      <aside class="st-other">
+        <div><p class="cap">that's the student side</p><p class="h">Now see how I run it as the teacher</p></div>
+        <a class="btn" href="brainychamps-teacher.html">Read the teacher side</a>
+        <figure class="peek" aria-hidden="true"><img src="../assets/works/case/chess-class-poster.webp" width="1280" height="800" loading="lazy" alt="" /></figure>
+      </aside>
+
+      <div class="st-end">
+        <p>want the longer story? <a class="sq" href="about.html#socials">say hi</a></p>
+        <p class="next"><span class="cap">next</span><a class="sq" href="filo.html" style="--tone: #c4411f">Filo →</a></p>
+      </div>
+    </main>
+    <script src="study.js?v=13"></script>
+    <script src="fun.js?v=164"></script>
+    <script src="edit.js?v=163"></script>
   </body>
 </html>
