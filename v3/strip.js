@@ -44,4 +44,32 @@ const KINDS = {
     size(); addEventListener("resize", size); addEventListener("load", size); loop(cv, paint, 90); }
 };
 document.querySelectorAll("canvas[data-strip]").forEach(cv => { const k = KINDS[cv.dataset.strip]; if (k) k(cv); });
+
+/* pixel pavni, back from the home meadow: she sits on the bottom edge of the portrait near its right corner, swings her legs slowly, and waves every so often.
+   she is drawn the meadow's way (the small pavni in fun.js: flat colours, no outline; her ask, an outlined pavni was turned down): black hair with a pink clip, pink top, blue skirt.
+   her legs hang below the picture onto the white page, where white socks and pale shoes would vanish, so here she has bare legs and dark shoes.
+   over her the cursor says "pixel pavni returns!" (data-cur), and she waves the whole time you point at her. the motion is slow on purpose, so it never reads as shaking.
+   with motion off she sits still with her hand up. she adds herself to the page, so the page needs no markup and site.css no rule */
+(() => { const wrap = document.querySelector(".pwrap"); if (!wrap) return;
+  const COL = { h: "#161214", e: "#161214", s: "#ecb998", p: "#ec65b4", c: "#dc79b8", C: "#c26aa2", j: "#86abcf", J: "#6b89a6", l: "#ecb998", L: "#d4a789", w: "#161214" };
+  /* her body down to the skirt, which sits on the picture's edge. the last column is room for the arm she waves */
+  const BODY = ["..hhh...", ".hhhhp..", ".hsssh..", ".heseh..", ".hsssh..", ".hccch..", ".scccs..", "..ccC...", ".jjjjJ.."];
+  /* the legs that hang over the edge: both down, then one swung forward (it looks shorter), then the other */
+  const LEGS = [["..l.L...", "..l.L...", "..w.w..."], ["..l.L...", "..w.L...", "....w..."], ["..l.L...", "..l.w...", "..w....."]], SWING = [1, 0, 2, 0];
+  const put = (rows, x, y, ch) => { rows[y] = rows[y].slice(0, x) + ch + rows[y].slice(x + 1); };
+  const pose = (arm, legs) => { const m = BODY.concat(LEGS[legs]);   /* arm: 0 down, 1 up, 2 up and tipped out (the wave) */
+    if (arm) { put(m, 5, 6, "c"); put(m, 6, 5, "s"); if (arm === 1) { put(m, 6, 4, "s"); put(m, 6, 3, "s"); } else { put(m, 7, 4, "s"); put(m, 7, 3, "s"); } }
+    return m; };
+  const GW = BODY[0].length, GH = BODY.length + LEGS[0].length, U = 4, EDGE = BODY.length;   /* EDGE: the row where the picture ends, in squares from her top */
+  const me = document.createElement("span"), cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+  me.dataset.cur = "pixel pavni returns!"; me.setAttribute("aria-hidden", "true");
+  me.style.cssText = `position: absolute; right: ${4 * U}px; bottom: ${-(GH - EDGE) * U}px; z-index: 2; width: ${GW * U}px; height: ${GH * U}px; line-height: 0;`;
+  cv.width = GW; cv.height = GH; cv.style.cssText = `position: static; inset: auto; display: block; width: ${GW * U}px; height: ${GH * U}px; pointer-events: none; image-rendering: pixelated;`;
+  me.appendChild(cv); wrap.appendChild(me);
+  let hover = false; me.addEventListener("pointerenter", () => { hover = true; }); me.addEventListener("pointerleave", () => { hover = false; });
+  /* a tick is 150ms. her legs move on every third tick (a slow swing), and she waves for two seconds of every nine, and all the time while you point at her */
+  const paint = t => { const waving = !still && (hover || t % 60 < 14), m = pose(still ? 1 : waving ? 1 + ((t >> 1) & 1) : 0, still ? 0 : SWING[((t / 3) | 0) & 3]);
+    ctx.clearRect(0, 0, GW, GH); m.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== ".") { ctx.fillStyle = COL[ch]; ctx.fillRect(x, y, 1, 1); } })); };
+  loop(cv, paint, 150);
+})();
 })();
