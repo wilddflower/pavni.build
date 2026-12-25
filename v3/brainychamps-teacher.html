@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>chess business, the teacher side · pavni labade</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="site.css?v=179" />
+    <link rel="stylesheet" href="study.css?v=30" />
+    <script>/* motion on, unless reduce motion is set; study.js turns things visible as they arrive. if it never loads, everything shows after 3s */
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]still/.test(location.search) && "IntersectionObserver" in window) { document.documentElement.classList.add("mo"); setTimeout(() => { if (!window.__st) document.documentElement.classList.remove("mo"); }, 3000); }</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">skip to content</a>
+
+    <header class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="me" href="index.html" aria-label="Home"
+          ><canvas class="flower" aria-hidden="true"></canvas
+        ></a>
+        <div class="nav-r">
+          <ul>
+            <li><a href="index.html#work" aria-current="true">works</a></li>
+            <li><a href="about.html">about</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <span id="content"></span>
+    <main class="st wrap plain">
+      <div class="st-head">
+        <div>
+          <p class="cap back"><a class="sq" href="index.html#work">← work</a></p>
+          <h1>chess business</h1>
+          <p>A chess homework app I built for my students, which grew into a learning platform for my coaching business.</p>
+          <dl class="st-meta">
+            <div><dt>role</dt><dd>Founder, designer, engineer &amp; coach</dd></div>
+            <div><dt>timeline</dt><dd>Jan – Sept 2026</dd></div>
+            <div><dt>built with</dt><dd class="tech-row">
+              <button class="tech" type="button"><img src="../assets/works/case/logo-react.svg" width="20" height="20" alt="" /><span class="tip" role="tooltip"><b>React</b> every screen in the app</span></button>
+              <button class="tech" type="button"><img src="../assets/works/case/logo-supabase.svg" width="20" height="20" alt="" /><span class="tip" role="tooltip"><b>Supabase</b> accounts, homework, puzzles and live games</span></button>
+              <button class="tech" type="button"><img src="../assets/works/case/logo-lichess.svg" width="20" height="20" alt="" /><span class="tip" role="tooltip"><b>Lichess</b> 1.5M puzzles, tagged by tactic and rating</span></button>
+              <button class="tech" type="button"><span class="name" aria-hidden="true">chess.js</span><span class="tip" role="tooltip"><b>chess.js</b> checks every move, in homework and live games</span></button>
+              <button class="tech" type="button"><img src="../assets/works/case/logo-python.svg" width="20" height="20" alt="" /><span class="tip" role="tooltip"><b>Python</b> loads the Lichess puzzles into Supabase</span></button>
+            </dd></div>
+          </dl>
+        </div>
+        <aside class="st-spec" aria-label="In 7 months">
+          <p class="cap">In 7 months</p>
+          <dl>
+            <div><dt>Paying users</dt><dd>25+</dd></div>
+            <div><dt>Puzzles solved by students</dt><dd>11K+</dd></div>
+            <div><dt>Live games played</dt><dd>500+</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="st-row st-intro">
+        <div class="st-text">
+          <p class="cap">overview</p>
+          <p>In early 2026, I started coaching chess. Over a break, I built a homework generator to make setting my students' homework easier, and it slowly grew into an edtech platform that everything I did as a coach relied on.</p>
+        </div>
+        <figure class="st-hero">
+          <video class="win" data-src="../assets/works/case/chess-home.mp4" poster="../assets/works/case/chess-home-poster.webp" width="1600" height="1000" preload="none" muted playsinline aria-label="Maya's home page: she opens today's homework and solves the first puzzle"></video>
+        </figure>
+      </div>
+
+      <div class="st-parts">
+        <p class="cap">this app has two parts:</p>
+        <div class="covers">
+          <a class="cover" href="brainychamps.html">
+            <div class="shot"><img src="../assets/works/case/chess-rewards.webp" width="896" height="560" loading="lazy" alt="" /></div>
+            <div class="cover-top"><h2>Student</h2></div>
+            <p>Solve homework, earn rewards &amp; play with classmates.</p>
+          </a>
+          <a class="cover" href="#problem" aria-current="page">
+            <div class="shot"><img src="../assets/works/case/chess-teacher-overview.webp" width="1400" height="875" loading="lazy" alt="" /></div>
+            <div class="cover-top"><h2>Teacher</h2></div>
+            <p>Set homework by tactic and level, then track class and student progress.</p>
+          </a>
+        </div>
+      </div>
+
+      <nav class="st-bar" aria-label="Sides of the app">
+        <div class="seg"><a href="brainychamps.html">Student</a><a href="brainychamps-teacher.html" aria-current="page">Teacher</a></div>
+        <p class="cap st-step" aria-hidden="true">Problem · 1 of 8</p>
+      </nav>
+
+      <section class="st-row" id="problem">
+        <div class="st-text">
+          <p class="cap" data-step="Problem">01 problem</p>
+          <h2>Every homework worksheet took me 2–3 hours to make.</h2>
+          <p>Dragging each piece into place for 40+ puzzles per sheet took way too long. It didn't make sense, especially since our sessions were only an hour a week.</p>
+          <p class="cap" id="challenge" data-step="Challenge">02 challenge</p>
+          <h2>Make assigning homework and keeping up with my lessons easier.</h2>
+          <p>That way, I could focus more on growing the business.</p>
+        </div>
+        <figure class="panel">
+          <div class="pair">
+            <img src="../assets/works/case/chess-worksheet-forks.webp" width="760" height="891" loading="lazy" alt="One of my hand-made worksheets, on forks: four boards set up piece by piece" />
+            <img src="../assets/works/case/chess-worksheet-pins.webp" width="760" height="891" loading="lazy" alt="Another hand-made worksheet, on pins: four boards set up piece by piece" />
+          </div>
+        </figure>
+      </section>
+
+      <section class="st-row" id="research">
+        <div class="st-text" data-step="Research">
+          <p class="cap">03 research</p>
+          <h2>I looked for free sites that made chess homework, but none fit my teaching schedule.</h2>
+          <p>They were always missing something: either they were too easy, too hard, or didn't cover the tactics we were teaching in class.</p>
+        </div>
+        <figure class="panel"><img class="win" src="../assets/works/case/chess-search.webp" width="1053" height="587" loading="lazy" alt="A search for free chess homework worksheets: printable PDFs for kids" style="max-width: 664px" /></figure>
+      </section>
+
+      <section class="st-row" id="solution">
+        <div class="st-text" data-step="Solution">
+          <p class="cap">04 solution</p>
+          <h2>So I built my own puzzle generator.</h2>
+        </div>
+        <figure class="panel"><video class="win" data-src="../assets/works/case/chess-assign.mp4" poster="../assets/works/case/chess-assign-poster.webp" width="1280" height="800" preload="none" muted playsinline aria-label="Making homework: a title, the class, the tactic Mate in 2, two puzzles, publish, and the new card appears"></video></figure>
+      </section>
+
+      <section class="st-row" id="stack">
+        <div class="st-text" data-step="Tech stack">
+          <p class="cap">05 tech stack</p>
+          <h2>1.5M real puzzles, sorted by tactic and level.</h2>
+          <p>First, a Python script pulls Lichess's open puzzle database into Supabase, keeping only popular puzzles that match my curriculum. Then, when I choose a tactic and level, Supabase returns a random set in that rating range. Finally, chess.js checks every move as students solve them.</p>
+        </div>
+        <figure class="panel">
+          <div class="pick" role="img" aria-label="The homework creator's tactic picker: 23 tactics, such as fork, pin and mate in 2, and 4 levels from 400 to 2500 rating">
+            <div class="chips">
+              <span class="chip on" data-t="fork">Fork</span><span class="chip" data-t="pin">Pin</span><span class="chip" data-t="skewer">Skewer</span><span class="chip" data-t="discoveredAttack">Discovered Attack</span><span class="chip" data-t="mateIn1">Mate in 1</span><span class="chip" data-t="mateIn2">Mate in 2</span><span class="chip" data-t="backRankMate">Back Rank Mate</span><span class="chip" data-t="rookEndgame">Rook Endgame</span><span class="chip" data-t="kingsideAttack">Kingside Attack</span><span class="chip rest">+14 more</span>
+            </div>
+            <div class="lv"><span class="cap">level</span><div class="lvls"><span class="lvl">Beginner<small>400–800</small></span><span class="lvl on">Intermediate<small>800–1200</small></span><span class="lvl">Advanced<small>1200–1700</small></span><span class="lvl">Expert<small>1700–2500</small></span></div></div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="st-row" id="live">
+        <div class="st-text" data-step="Live games">
+          <p class="cap">06 live games</p>
+          <h2>Smooth live games, even on a bad connection.</h2>
+          <p>I later added live games, so my students can play each other while I watch every board live. Each move is broadcast to the other player over a Supabase Realtime channel and saved to the database at the same time. If a broadcast drops, the board catches up from the saved game.</p>
+        </div>
+        <figure class="panel flip shots">
+          <div class="seg" role="group" aria-label="Live games screens"><button type="button" data-v="list" aria-pressed="true">Live games</button><button type="button" data-v="watch" aria-pressed="false">Watching a game</button></div>
+          <div class="pics">
+            <img class="win" data-v="list" src="../assets/works/case/chess-teacher-live-games.webp" width="1400" height="875" loading="lazy" alt="The Live games tab: Maya and Leo's game in progress with its match code, and five finished games with their winners" />
+            <img class="win" data-v="watch" src="../assets/works/case/chess-teacher-spectate.webp" width="1400" height="875" loading="lazy" alt="Watching Maya and Leo's game live: the board, both clocks, Maya's turn and the moves so far" hidden />
+          </div>
+        </figure>
+      </section>
+
+      <section class="st-col" id="decisions">
+        <div class="st-text" data-step="Some more screens">
+          <p class="cap">07 some more screens</p>
+        </div>
+        <div class="cards">
+          <div>
+            <figure class="panel"><video class="win" data-src="../assets/works/case/chess-class.mp4" poster="../assets/works/case/chess-class-poster.webp" width="1280" height="800" preload="none" muted playsinline aria-label="The students page: the whole class, then in on the table"></video></figure>
+            <h3>Every student, in view</h3>
+          </div>
+          <div>
+            <figure class="panel"><video class="win" data-src="../assets/works/case/chess-podium.mp4" poster="../assets/works/case/chess-podium-poster.webp" width="1280" height="800" preload="none" muted playsinline aria-label="The podium: Ava first, Maya second, Noah third, by puzzles solved"></video></figure>
+            <h3>Ranks and stars students can see</h3>
+          </div>
+          <div>
+            <figure class="panel"><img class="win" src="../assets/works/case/chess-teacher-student-profile.webp" width="1400" height="875" loading="lazy" alt="Maya's profile: 72 stars, 4 games and a 50% win rate, with her star history, match history and homework scores" /></figure>
+            <h3>A profile for every student</h3>
+          </div>
+          <div>
+            <figure class="panel"><img class="win" src="../assets/works/case/chess-teacher-give-stars.webp" width="1400" height="875" loading="lazy" alt="Giving Maya 2 bonus stars, with the reason: solved every homework puzzle on the first try" /></figure>
+            <h3>Bonus stars for extra effort</h3>
+          </div>
+        </div>
+      </section>
+
+      <section class="st-row" id="results">
+        <div class="st-text" data-step="Results">
+          <p class="cap">08 results &amp; feedback</p>
+          <h2>What used to take me hours now takes seconds.</h2>
+          <p>It also kept me organized. My schedule and students were all in one place, so I could see who'd done their homework at a glance instead of following up with parents every class.</p>
+        </div>
+        <figure class="panel"><video class="win" data-src="../assets/works/case/chess-progress.mp4" poster="../assets/works/case/chess-progress-poster.webp" width="1280" height="800" preload="none" muted playsinline aria-label="Later, the homework card opens: Maya completed both puzzles, 100%"></video></figure>
+      </section>
+
+      <aside class="st-other">
+        <div><p class="cap">that's the teacher side</p><p class="h">Now see what my students see</p></div>
+        <a class="btn" href="brainychamps.html">Read the students side</a>
+        <figure class="peek" aria-hidden="true"><img src="../assets/works/case/chess-home-poster.webp" width="1600" height="1000" loading="lazy" alt="" /></figure>
+      </aside>
+
+      <div class="st-end">
+        <p>want the longer story? <a class="sq" href="about.html#socials">say hi</a></p>
+        <p class="next"><span class="cap">next</span><a class="sq" href="filo.html" style="--tone: #c4411f">Filo →</a></p>
+      </div>
+    </main>
+    <script src="study.js?v=13"></script>
+    <script src="fun.js?v=164"></script>
+    <script src="edit.js?v=163"></script>
+  </body>
+</html>
