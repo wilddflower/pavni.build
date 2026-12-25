@@ -6,7 +6,13 @@
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#ffffff" />
     <title>Filo · pavni labade</title>
-    <link rel="stylesheet" href="site.css?v=158" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="site.css?v=179" />
+    <link rel="stylesheet" href="study.css?v=30" />
+    <script>/* motion on, unless reduce motion is set; study.js turns things visible as they arrive. if it never loads, everything shows after 3s */
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]still/.test(location.search) && "IntersectionObserver" in window) { document.documentElement.classList.add("mo"); setTimeout(() => { if (!window.__st) document.documentElement.classList.remove("mo"); }, 3000); }</script>
   </head>
   <body>
     <a class="skip" href="#content">skip to content</a>
@@ -26,25 +32,104 @@
     </header>
 
     <span id="content"></span>
-    <main class="cs flat">
-<div class="cs-side"><div class="cs-title"><p class="back"><a href="index.html#work">← works</a> · project</p><h1>Filo</h1><p class="sum">An AI agent that finds people on X who are ready to buy, and drafts the reply for you.</p></div><dl class="cs-meta"><div><dt>role</dt><dd>Designer &amp; Developer</dd></div><div class="n"><dt>team</dt><dd><mark>[ADD: solo, or who else]</mark></dd></div><div class="n"><dt>tools</dt><dd><mark>[ADD: design tools you used]</mark></dd></div><div><dt>built with</dt><dd>Next.js, TypeScript, CSS Modules, Node.js, Express, Playwright, Supabase, Groq</dd></div><div><dt>code</dt><dd><a href="https://github.com/wilddflower/filo" target="_blank" rel="noopener">github.com/wilddflower/filo</a></dd></div></dl><p class="n"><mark>[ADD: timeline, e.g. Dec 2025 – Apr 2026. It shows at the top of the page once it is more than a year]</mark></p></div>
-<article class="cs-body">
-<div class="lead"><p class="tag">how it works</p><div class="mo" data-mo="filo"></div></div><section id="about"><div class="claim"><h2 class="big">Startups waste hours scrolling X for their first customers.</h2><ul class="plain big"><li>The best leads are already asking. A post where someone asks for a tool, or complains about a competitor, is a buying signal.</li><li>Filo looks for those posts and nothing else. Each one is scored for buying intent from 1 to 10 and lined up on a dashboard, best first.</li><li>It never posts on its own. Filo drafts a reply in the tone you choose, and you copy it over yourself.</li></ul></div><div class="pics"><figure><p class="tag">dashboard</p><div class="pic"><img src="../assets/works/filo-dashboard.webp" alt="Dashboard with total signals, high-intent leads, average score and a chart of signals this week" width="1400" height="800" loading="lazy"></div></figure><figure><p class="tag">live signals</p><div class="pic"><img src="../assets/works/filo-signals.webp" alt="Live signals: a post scored 8 out of 10 with a drafted promotional DM ready to copy" width="1400" height="800" loading="lazy"></div></figure><figure><p class="tag">keywords</p><div class="pic"><img src="../assets/works/filo-keywords.webp" alt="Picking the keywords Filo should look for, grouped by lead finding, competitor analysis and market research" width="1400" height="800" loading="lazy"></div></figure><figure><p class="tag">onboarding</p><div class="pic"><img src="../assets/works/filo-onboard.webp" alt="Onboarding: a company tells Filo what it sells and who its competitors are" width="1400" height="800" loading="lazy"></div></figure></div></section>
-<div class="cs-end">
-<p class="cs-hi">want the longer story? <a href="mailto:pavnilabade07@gmail.com">say hi</a></p>
-<p class="cs-next"><span>next</span><a href="mochi.html" style="--tone: #a84a72">Mochi →</a></p>
-</div>
-</article>
-</main>
-<script>
-/* ?notes on the address shows the notes for pavni. the list in the sidebar marks the section you are reading */
-if (new URLSearchParams(location.search).has("notes")) document.documentElement.classList.add("notes");
-(() => { const links = [...document.querySelectorAll(".cs-toc a[href^='#']")];
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }), { rootMargin: "-20% 0px -65% 0px" });
-  document.querySelectorAll(".cs-body section").forEach(s => io.observe(s)); })();
-</script>
-                <script src="motion.js?v=158"></script>
-<script src="fun.js?v=158"></script>
-    <script src="edit.js?v=158"></script>
+    <main class="st wrap plain">
+      <div class="st-head">
+        <div>
+          <p class="cap back"><a class="sq" href="index.html#work">← work</a></p>
+          <h1>Filo</h1>
+          <p>A buyer intent finder on X.</p>
+          <dl class="st-meta">
+            <div><dt>role</dt><dd>Designer &amp; developer</dd></div>
+            <div><dt>timeline</dt><dd>72 hours</dd></div>
+            <div><dt>built with</dt><dd class="tech-row">
+              <button class="tech" type="button"><img src="../assets/works/case/logo-nextjs.svg" width="20" height="20" alt="" /><span class="tip" role="tooltip"><b>Next.js</b> the web app</span></button>
+              <button class="tech" type="button"><img src="../assets/works/case/logo-supabase.svg" width="20" height="20" alt="" /><span class="tip" role="tooltip"><b>Supabase</b> accounts and the leads it finds</span></button>
+              <button class="tech" type="button"><span class="name" aria-hidden="true">Groq</span><span class="tip" role="tooltip"><b>Groq</b> scores each post for buying intent and drafts the reply</span></button>
+              <button class="tech" type="button"><img src="../assets/works/case/logo-playwright.svg" width="20" height="20" alt="" /><span class="tip" role="tooltip"><b>Playwright</b> scrapes X for posts with buyer intent</span></button>
+            </dd></div>
+          </dl>
+        </div>
+        <aside class="st-spec" aria-label="In the first test">
+          <p class="cap">In the first test</p>
+          <dl>
+            <div><dt>Real X posts scraped</dt><dd>1,000</dd></div>
+            <div><dt>Buying signals found</dt><dd>100+</dd></div>
+            <div><dt>Cost to run each reply</dt><dd>$0.003</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <figure class="st-hero panel">
+        <img class="win" src="../assets/works/case/filo-dashboard.webp" width="2080" height="1028" alt="The Filo dashboard: signals found this week, how many are high intent, the average score and saved leads" />
+      </figure>
+
+      <div class="st-over">
+        <p class="cap">overview</p>
+        <div><p>X has the highest concentration of founders and buyers of any social platform. I wanted to build a growth signal finder that helps founders spot buyer intent on X faster.</p></div>
+      </div>
+
+      <section class="st-row" id="problem">
+        <div class="st-text">
+          <p class="cap">01 problem</p>
+          <h2>Founders spend hours scrolling X for their first customers.</h2>
+          <p>Most founders post and hope someone sees it, and almost no one does (0.029% engagement). Replying to someone who's already looking works 15 times better. The catch is finding them, which takes 2–3 hours a week by hand.</p>
+        </div>
+        <figure class="panel">
+          <div class="stack">
+            <img src="../assets/works/case/filo-post-1.webp" width="898" height="200" loading="lazy" alt="A post: Founders, we all struggle with distribution. How did you get your first 100 users?" />
+            <img src="../assets/works/case/filo-post-2.webp" width="898" height="297" loading="lazy" alt="A post: the worst outcome isn't a failed product, it's a good product that nobody ever found" />
+            <img src="../assets/works/case/filo-post-3.webp" width="1199" height="269" loading="lazy" alt="A post to founders: how did you get your first 10 users?" />
+          </div>
+        </figure>
+      </section>
+
+      <section class="st-row" id="how">
+        <div class="st-text">
+          <p class="cap">02 how it works</p>
+          <h2>People tell you when they're ready to buy.</h2>
+          <p>Filo scrapes X using Playwright to find the posts with <strong>buyer intent</strong>.</p>
+        </div>
+        <figure class="panel"><video class="win" data-dip data-src="../assets/works/case/filo-setup.mp4" poster="../assets/works/case/filo-setup-poster.webp" width="1600" height="900" preload="none" muted playsinline aria-label="Setting up Filo: adding the phrase first 100 users to what it listens for, then start finding leads"></video></figure>
+      </section>
+
+      <section class="st-row" id="scoring">
+        <div class="st-text">
+          <p class="cap">03 scoring</p>
+          <h2>Filo rates how ready each person is to buy.</h2>
+          <p>To score a post from 1 to 10, Filo asks three questions:</p>
+          <ol>
+            <li>Are they using buying words?</li>
+            <li>Are they unhappy with their current tool?</li>
+            <li>Are they ready to buy now?</li>
+          </ol>
+        </div>
+        <figure class="panel"><video class="win" data-dip data-src="../assets/works/case/filo-signals.mp4" poster="../assets/works/case/filo-signals-poster.webp" width="1600" height="900" preload="none" muted playsinline aria-label="Live signals arrive one by one, each with its score; one opens: 9 out of 10, and the three reasons why"></video></figure>
+      </section>
+
+      <section class="st-row" id="replies">
+        <div class="st-text">
+          <p class="cap">04 replies</p>
+          <h2>Filo writes the reply for you.</h2>
+          <p>Filo reads what the person actually needs and writes a reply in the tone you pick. Then you can use the one you like and hit post.</p>
+        </div>
+        <figure class="panel"><img class="win" src="../assets/works/case/filo-reply.webp" width="664" height="694" loading="lazy" alt="A reply Filo drafted, ready to copy" style="max-width: 470px" /></figure>
+      </section>
+
+      <section class="st-row" id="reflections">
+        <div class="st-text">
+          <p class="cap">reflections</p>
+          <h2>Intent beats reach.</h2>
+          <p>A reply to one person who's ready to buy is worth more than a post to thousands who aren't. When I work on growth projects, I look for ways to build intent into the design, so the product gives people the most value.</p>
+        </div>
+      </section>
+
+      <div class="st-end">
+        <p>want the longer story? <a class="sq" href="about.html#socials">say hi</a></p>
+        <p class="next"><span class="cap">next</span><a class="sq" href="mochi.html" style="--tone: #a84a72">Mochi →</a></p>
+      </div>
+    </main>
+    <script src="study.js?v=13"></script>
+    <script src="fun.js?v=164"></script>
+    <script src="edit.js?v=163"></script>
   </body>
 </html>
