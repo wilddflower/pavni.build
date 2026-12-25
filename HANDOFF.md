@@ -121,6 +121,8 @@ Her global instructions say: when spawning Claude Code sessions for coding work,
 
 Fonts: Inter Tight and Commit Mono (both SIL Open Font License) are hosted in `fonts/` and declared at the top of `site.css`. The `fonts/` folder must travel with `site.css`.
 
+Link preview: the home page's Open Graph and Twitter tags are in `_build/home_template.html` and point at `assets/og-home.png` (1200 by 630). The picture is a screenshot of the home page at a 1200 by 630 window, at 1x, with everything under the hero hidden (`main > section:not(.hero), footer, main ~ * { display: none }`). If the hero changes, take it again and raise the `?v=` on `og:image` and `twitter:image`. Only the home page has preview tags so far.
+
 ## The shared garden (Supabase)
 
 `api/garden.js` stores drawn flowers in a Supabase table. Until the table and the two Vercel environment variables exist, drawn flowers stay in the visitor's own browser.
